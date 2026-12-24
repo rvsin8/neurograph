@@ -54,10 +54,10 @@ function Stimulate({ what }: { what: string }) {
   const { setStimulus, stimulate } = useLab.getState();
   return (
     <section className="stimulate" aria-label="Stimulate">
-      <Slider live label="Current" value={amplitude} min={20} max={1000} step={20} format={(v) => `${v} pA`} onChange={(v) => setStimulus({ amplitude: v })} />
-      <Slider live label="Duration" value={duration} min={1} max={100} step={1} format={(v) => `${v} ms`} onChange={(v) => setStimulus({ duration: v })} />
-      <Button kind="primary" onClick={stimulate}>
-        Stimulate {what}
+      <Slider live label="Current" value={amplitude} min={-400} max={1000} step={20} mark={0} format={(v) => `${num(v, 0)} pA`} onChange={(v) => setStimulus({ amplitude: v })} />
+      <Slider live label="Duration" value={duration} min={1} max={500} step={1} format={(v) => `${v} ms`} onChange={(v) => setStimulus({ duration: v })} />
+      <Button kind="primary" disabled={amplitude === 0} onClick={stimulate}>
+        {amplitude < 0 ? 'Silence' : 'Stimulate'} {what}
       </Button>
     </section>
   );

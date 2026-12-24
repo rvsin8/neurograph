@@ -1,11 +1,13 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Assets } from '../../src/render/geometry/assets.ts';
 import { POP_INDEX } from '../../src/sim/cells.ts';
+import { replicate } from '../../src/sim/experiments.ts';
+import type { BatchMessage, BatchRequest } from '../../src/sim/replicate.worker.ts';
 import { Session } from '../../src/sim/session.ts';
-import { decodeSetup, encodeSetup, runRecord } from '../../src/state/share.ts';
-import { useLab, type LabActions, type LabState } from '../../src/state/store.ts';
+import { batchCSV, decodeSetup, encodeSetup, runRecord } from '../../src/state/share.ts';
+import { useLab, type LabActions, type LabState, type Replicates, type Sweep } from '../../src/state/store.ts';
 import type { Intervention } from '../../src/sim/interventions.ts';
-import { circuit } from './fixture.ts';
+import { cellsOf, circuit } from './fixture.ts';
 
 const c = circuit();
 const lab = (): LabState & LabActions => useLab.getState();
@@ -117,6 +119,29 @@ describe('intervening', () => {
     expect(session().log).toHaveLength(before);
   });
 
+  it('offers a current and a duration that make any cell fire', () => {
+    const { amplitude, duration } = lab();
+    const s = new Session(c, 1);
+    for (const { id, label } of c.cells) {
+      s.reset(1, [{ kind: 'stimulus', at: 0, duration: duration * 10, amplitude, targets: [id], arm: 'test' }]);
+      s.advance((duration + 5) * 10);
+      expect(s.rec.byCell[id].length, label).toBeGreaterThan(0);
+    }
+  });
+
+  it('silences with a negative current', () => {
+    lab().openExperiment(null);
+    lab().select({ kind: 'population', pop: POP_INDEX.L23SST });
+    lab().setStimulus({ amplitude: -200, duration: 500 });
+    lab().stimulate();
+    const from = session().head;
+    watch(520);
+    const { rec, ctl } = session();
+    const spikes = (r: typeof rec): number => cellsOf(c, 'L23SST').reduce((n, i) => n + r.byCell[i].filter((t) => t >= from && t < from + 5000).length, 0);
+    expect(spikes(ctl)).toBeGreaterThan(4);
+    expect(spikes(rec)).toBeLessThan(spikes(ctl) / 4);
+  });
+
   it('continues from the moment on screen and says what was discarded', () => {
     lab().run();
     watch(400);
@@ -179,6 +204,76 @@ describe('links', () => {
     expect(decodeSetup(new URLSearchParams('experiment=free'), fresh).experiment).toBeNull();
     const path = decodeSetup(new URLSearchParams('experiment=connectivity&pre=99&post=2'), fresh).values.connectivity;
     expect(path).toMatchObject({ pre: POP_INDEX.L4E, post: 2 });
+    const cells = decodeSetup(new URLSearchParams('experiment=silencing&cells=6&current=-9000'), fresh).values.silencing;
+    expect(cells).toEqual({ cells: 6, current: -200 });
+  });
+});
+
+describe('batches', () => {
+  const done = { status: 'done', done: 0, total: 0, rows: [] } as Replicates & Sweep;
+
+  it('are kept only as long as they describe the set-up on screen', () => {
+    lab().openExperiment('silencing');
+    const put = (): void => useLab.setState({ replicates: done, sweep: done });
+    const kept = (): boolean[] => [lab().replicates.status === 'done', lab().sweep.status === 'done'];
+    put();
+    lab().run();
+    lab().reset();
+    expect(kept()).toEqual([true, true]);
+    // A sweep already covers other values of its own parameter.
+    lab().setValue('current', -40);
+    expect(kept()).toEqual([false, true]);
+    put();
+    lab().setValue('cells', POP_INDEX.L4PV);
+    expect(kept()).toEqual([false, false]);
+    put();
+    lab().setNoiseSeed(9);
+    expect(kept()).toEqual([false, false]);
+    put();
+    lab().openExperiment('evoked');
+    expect(kept()).toEqual([false, false]);
+  });
+
+  it('stop when the set-up changes, and nothing they still send is shown', () => {
+    const workers: { onmessage: (e: { data: BatchMessage }) => void; request?: BatchRequest; stopped: boolean }[] = [];
+    class FakeWorker {
+      onmessage = (): void => {};
+      request?: BatchRequest;
+      stopped = false;
+      constructor() {
+        workers.push(this);
+      }
+      postMessage(request: BatchRequest): void {
+        this.request = request;
+      }
+      terminate(): void {
+        this.stopped = true;
+      }
+    }
+    vi.stubGlobal('Worker', FakeWorker);
+    lab().repeat();
+    const [w] = workers;
+    expect(w.request).toMatchObject({ circuitSeed: 7, experiment: 'evoked', firstSeed: 1, count: 20, values: { amplitude: 320, duration: 15 } });
+    w.onmessage({ data: { done: 3, total: 20 } });
+    expect(lab().replicates).toMatchObject({ status: 'running', done: 3, total: 20 });
+
+    lab().setValue('amplitude', 200);
+    expect(w.stopped).toBe(true);
+    expect(lab().replicates.status).toBe('idle');
+    w.onmessage({ data: { rows: replicate(c, 'evoked', lab().values.evoked, 1, 2) } });
+    expect(lab().replicates).toMatchObject({ status: 'idle', rows: [] });
+    vi.unstubAllGlobals();
+  });
+  it('are saved as a table that names everything needed to repeat them', () => {
+    lab().openExperiment('silencing');
+    lab().setValue('cells', POP_INDEX.L23SST);
+    const rows = replicate(c, 'silencing', lab().values.silencing, 1, 3);
+    const [head, ...lines] = batchCSV(lab(), [{ value: -60, rows }]).trimEnd().split('\n').map((l) => l.split(','));
+    expect(head).toEqual(['experiment', 'circuit_seed', 'first_noise_seed', 'runs', 'current', 'cells', 'measure', 'unit', 'control', 'test', 'difference', 'ci95_half_width']);
+    expect(lines).toHaveLength(rows.length);
+    expect(lines[0].slice(0, 8)).toEqual(['silencing', '7', '1', '3', '-60', 'L23SST', 'L2/3 Martinotti', 'Hz']);
+    expect(Number(lines[0][10])).toBeCloseTo(rows[0].diff, 4);
+    for (const l of lines) expect(l).toHaveLength(head.length);
   });
 });
 

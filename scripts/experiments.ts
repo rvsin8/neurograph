@@ -1,4 +1,4 @@
-/** Run the three experiments headless and print the paired results. */
+/** Run the experiments headless at their default settings and print the paired results. */
 import { buildCircuit } from '../src/sim/circuit/build.ts';
 import { defaults, EXPERIMENT_ORDER, EXPERIMENTS, replicate } from '../src/sim/experiments.ts';
 

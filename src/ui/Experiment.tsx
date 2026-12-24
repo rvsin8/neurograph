@@ -5,27 +5,37 @@ import { POPULATIONS } from '../sim/cells.ts';
 import type { Circuit } from '../sim/circuit/build.ts';
 import { EXPERIMENTS, type ExperimentId, type Table } from '../sim/experiments.ts';
 import { ms } from '../sim/metrics.ts';
-import type { ReplicateMessage, ReplicateRequest } from '../sim/replicate.worker.ts';
 import { useLab } from '../state/store.ts';
 import { Button, Disclosure, Icon, Slider } from './controls.tsx';
 import { num, signed } from './format.ts';
 import { useSampled } from './live.tsx';
-import { NARROW, STILL } from './media.ts';
+import { NARROW } from './media.ts';
+import { Repeats } from './Repeats.tsx';
+import { reveal } from './reveal.ts';
+import { CellPicker, isPublished, Published } from './Silencing.tsx';
 
-export const EXPERIMENT_TABS: { id: ExperimentId | null; label: string }[] = [
-  { id: 'evoked', label: 'Evoked response' },
+/** `more` is left out where the row is short of room. */
+const EXPERIMENT_TABS: { id: ExperimentId | null; label: string; more?: string }[] = [
+  { id: 'evoked', label: 'Evoked', more: 'response' },
   { id: 'connectivity', label: 'Connectivity' },
   { id: 'inhibition', label: 'Inhibition' },
+  { id: 'silencing', label: 'Silencing' },
   { id: null, label: 'Free run' },
 ];
 
 export function ExperimentTabs() {
   const current = useLab((s) => s.experiment);
+  const list = useRef<HTMLDivElement>(null);
+  // On the narrowest screens the row scrolls sideways.
+  useEffect(() => {
+    list.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }, [current]);
   return (
-    <div className="tabs" role="tablist" aria-label="Experiment">
+    <div ref={list} className="tabs" role="tablist" aria-label="Experiment">
       {EXPERIMENT_TABS.map((t) => (
         <button key={t.label} type="button" role="tab" aria-selected={t.id === current} onClick={() => useLab.getState().openExperiment(t.id)}>
           {t.label}
+          {t.more && <span className="tab-more"> {t.more}</span>}
         </button>
       ))}
     </div>
@@ -84,11 +94,6 @@ function usePinned() {
   return [ref, pinned] as const;
 }
 
-/** Scrolls the panel just far enough to show the whole of a block. */
-function reveal(block: Element | null): void {
-  block?.scrollIntoView({ block: 'nearest', behavior: matchMedia(STILL).matches ? 'auto' : 'smooth' });
-}
-
 /** Brings the outcome of a run into view once, when the run reaches its end. */
 function useOutcome(finding: string, playing: boolean) {
   const ref = useRef<HTMLDivElement>(null);
@@ -108,6 +113,7 @@ function Running({ id }: { id: ExperimentId }) {
   const values = useLab((s) => s.values[id]);
   const circuit = useLab((s) => s.assets?.circuit);
   const playing = useLab((s) => s.playing);
+  const batches = useLab((s) => s.replicates.status !== 'idle' || s.sweep.status !== 'idle');
   const { setValue, run } = useLab.getState();
   const end = ms(e.onset) + ms(e.window[1]);
   const progress = useSampled<Progress>(
@@ -131,6 +137,7 @@ function Running({ id }: { id: ExperimentId }) {
     <>
       <h2 className="question">{e.question}</h2>
       {id === 'connectivity' && circuit && <PathwayMatrix circuit={circuit} pre={values.pre} post={values.post} scale={values.scale} />}
+      {id === 'silencing' && <CellPicker value={values.cells} />}
       <div className="controls">
         {e.params.map((p) => (
           <Slider
@@ -140,8 +147,8 @@ function Running({ id }: { id: ExperimentId }) {
             min={p.min}
             max={p.max}
             step={p.step}
-            mark={p.key === 'scale' ? 100 : undefined}
-            format={(v) => (p.unit === '%' ? `${v}%` : `${v} ${p.unit}`)}
+            mark={p.key === 'scale' ? 100 : p.min < 0 ? 0 : undefined}
+            format={(v) => (p.unit === '%' ? `${v}%` : `${num(v, 0)} ${p.unit}`)}
             onChange={(v) => setValue(p.key, v)}
           />
         ))}
@@ -157,7 +164,8 @@ function Running({ id }: { id: ExperimentId }) {
         </div>
         {progress.table && <Results table={progress.table} caption={`${id === 'inhibition' ? 'After the change' : 'Mean rate per cell, Hz'}${progress.manual ? ' (this run includes changes you made by hand)' : ''}`} latency={id === 'evoked'} />}
       </div>
-      {progress.finding && !progress.manual && <Replicates id={id} />}
+      {id === 'silencing' && <Published pop={values.cells} />}
+      {(batches || (progress.finding && !progress.manual)) && <Repeats id={id} offered={id !== 'silencing' || !isPublished(values.cells)} />}
       <Disclosure title="Method and limits">
         <dl className="prose">
           <dt>Initial conditions</dt>
@@ -201,76 +209,6 @@ function Results({ table, caption, latency }: { table: Table; caption: string; l
         ))}
       </tbody>
     </table>
-  );
-}
-
-const RUNS = 20;
-
-/** The same experiment over many noise seeds, computed in a worker. */
-function Replicates({ id }: { id: ExperimentId }) {
-  const rep = useLab((s) => s.replicates);
-  const worker = useRef<Worker | null>(null);
-  const block = useRef<HTMLDivElement>(null);
-  const before = useRef(rep.status);
-  useEffect(() => () => worker.current?.terminate(), []);
-  useEffect(() => {
-    const el = block.current;
-    // Leave the panel alone if the reader has scrolled elsewhere in the meantime.
-    if (el && before.current === 'running' && rep.status === 'done' && el.getBoundingClientRect().top < el.closest('.scroller')!.getBoundingClientRect().bottom) reveal(el);
-    before.current = rep.status;
-  }, [rep.status]);
-  const start = (): void => {
-    const s = useLab.getState();
-    worker.current?.terminate();
-    const w = new Worker(new URL('../sim/replicate.worker.ts', import.meta.url), { type: 'module' });
-    worker.current = w;
-    s.setReplicates({ status: 'running', done: 0, total: RUNS, rows: [] });
-    w.onmessage = (e: MessageEvent<ReplicateMessage>) => {
-      if ('done' in e.data) s.setReplicates({ status: 'running', done: e.data.done, total: RUNS, rows: [] });
-      else {
-        s.setReplicates({ status: 'done', done: RUNS, total: RUNS, rows: e.data.rows });
-        w.terminate();
-      }
-    };
-    w.onerror = () => s.setReplicates({ status: 'failed', done: 0, total: RUNS, rows: [] });
-    const request: ReplicateRequest = { circuitSeed: s.circuitSeed, experiment: id, values: s.values[id], firstSeed: s.noiseSeed, count: RUNS };
-    w.postMessage(request);
-  };
-  if (rep.status === 'idle' || rep.status === 'failed') {
-    return (
-      <div className="replicates">
-        <p>One run is one sample of noise.</p>
-        <Button onClick={start}>Repeat with {RUNS} noise seeds</Button>
-        {rep.status === 'failed' && <p role="alert">The repeats could not be computed in this browser.</p>}
-      </div>
-    );
-  }
-  if (rep.status === 'running') {
-    return (
-      <div className="replicates">
-        <p role="status">
-          Run {Math.min(rep.done + 1, rep.total)} of {rep.total}
-        </p>
-        <div className="progress" style={{ '--at': rep.done / rep.total } as CSSProperties} />
-      </div>
-    );
-  }
-  return (
-    <div ref={block} className="replicates">
-      <table className="data">
-        <caption>{RUNS} paired runs, mean difference from control with 95% confidence interval</caption>
-        <tbody>
-          {rep.rows.map((r) => (
-            <tr key={r.label}>
-              <th scope="row">{r.label}</th>
-              <td>
-                {signed(r.diff, r.digits)} ± {num(r.ci, r.digits)} {r.unit}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
   );
 }
 

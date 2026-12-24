@@ -459,6 +459,10 @@ button:disabled {
   width: calc(4px + (100% - 8px) * var(--at));
   background: var(--ink);
 }
+.slider-track[data-signed]::after {
+  left: calc(4px + (100% - 8px) * var(--from));
+  width: calc((100% - 8px) * (var(--at) - var(--from)));
+}
 .slider-track[data-marked] {
   background: linear-gradient(var(--hair-strong), var(--hair-strong)) calc(4px + (100% - 8px) * var(--mark)) 5px / 1px 12px no-repeat;
 }
@@ -950,11 +954,110 @@ button:disabled {
   color: var(--ink) !important;
 }
 
+/* The choice of cells to silence uses the same marks, wider and with a count. */
+.picker {
+  width: calc(100% + 4px);
+  table-layout: fixed;
+}
+.picker thead th {
+  padding-bottom: 4px;
+}
+.picker .matrix-label {
+  padding: 0 0 4px;
+  text-align: left;
+}
+.picker td {
+  width: auto;
+  height: 30px;
+}
+.picker button {
+  width: 100%;
+  height: 30px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  --weight: 0.36;
+}
+.picker button[aria-pressed='true'] {
+  --weight: 0.8;
+  font-weight: 600;
+}
+.picker button::before {
+  z-index: -1;
+}
+.picker button {
+  isolation: isolate;
+}
+
+.published {
+  display: grid;
+  gap: 8px;
+  border-top: 1px solid var(--hair);
+  padding-top: 12px;
+}
+.published svg {
+  width: 100%;
+}
+.published text,
+.sweep text {
+  font: 12px var(--text);
+  fill: var(--ink-2);
+}
+.published .dot {
+  margin-right: 7px;
+}
+.published-verdict {
+  color: var(--ink) !important;
+}
+
+.sweep {
+  width: 100%;
+}
+.sweep figcaption {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.sweep figcaption strong {
+  color: var(--ink);
+  font-weight: 400;
+}
+.sweep-plots {
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+.sweep-plots p {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.sweep-plots output {
+  color: var(--ink);
+}
+.sweep-plots svg {
+  display: block;
+  width: 100%;
+}
+.sweep-axis {
+  display: flex;
+  justify-content: space-between;
+  /* The curves end where the labels of the scale begin. */
+  padding-right: 12%;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.sweep:has(input:focus-visible) .sweep-plots {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
 /* Key and model ---------------------------------------------------------- */
 
 .key,
 .model {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 .voltage-scale {
@@ -1018,6 +1121,56 @@ button:disabled {
   width: 7px;
   height: 1px;
   background: var(--ink-2);
+}
+.verdicts {
+  display: grid;
+  gap: 2px;
+  color: var(--ink-2);
+}
+.verdict {
+  flex: none;
+  color: var(--ink);
+  vertical-align: -1px;
+}
+.verdicts .verdict {
+  margin-right: 6px;
+}
+.comparisons {
+  font-size: 13.5px;
+}
+.comparisons td {
+  vertical-align: top;
+  white-space: nowrap;
+}
+.comparisons small {
+  display: block;
+  color: var(--ink-2);
+  font-size: 12.5px;
+}
+.comparisons tbody th {
+  color: var(--ink-2);
+  line-height: 1.35;
+  white-space: normal;
+  vertical-align: top;
+}
+.comparisons a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--hair-strong);
+  text-underline-offset: 3px;
+}
+.comparisons a:hover {
+  color: var(--ink);
+}
+.comparisons .comparisons-group {
+  border-top: 0;
+}
+.comparisons .comparisons-group th {
+  padding-top: 14px;
+  color: var(--ink);
+}
+.comparisons-group span {
+  color: var(--ink-2);
 }
 .keys {
   display: grid;
@@ -1343,6 +1496,11 @@ kbd {
     display: none;
   }
 }
+@media (max-width: 1240px) {
+  .tab-more {
+    display: none;
+  }
+}
 @media (max-width: 1240px) and (min-width: 900px) {
   .dock-bar {
     gap: 18px;
@@ -1453,10 +1611,13 @@ kbd {
     height: 28px;
   }
   .setup .tabs {
+    flex: none;
     justify-content: space-between;
     margin: -8px 0 14px;
     border-bottom: 1px solid var(--hair);
-    gap: 0;
+    gap: 11px;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
   .setup .tabs button {
     height: 42px;
@@ -1531,6 +1692,15 @@ kbd {
   }
 }
 
+@media (max-width: 359px) {
+  .transport .icon-button {
+    width: 36px;
+  }
+  .clock {
+    margin-left: 4px;
+    column-gap: 6px;
+  }
+}
 @media (max-height: 520px) {
   .scrim-bottom {
     height: 170px;

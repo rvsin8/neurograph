@@ -71,6 +71,57 @@ test('switches experiments, and their controls change the model', async ({ page 
   expect(await read(page, ({ store }) => store.getState().session!.plan.length)).toBe(0);
 });
 
+test('silences one type of cell and sets the effect beside a recording', async ({ page }) => {
+  await open(page, '?experiment=silencing');
+  await page.getByRole('button', { name: 'L4 spiny stellate, 24 cells' }).click();
+  await expect(page.getByText('No published experiment to compare with was found')).toBeVisible();
+  await page.getByRole('button', { name: 'L2/3 Martinotti, 4 cells' }).click();
+  await expect(page.getByRole('link', { name: 'Xu et al. 2013' })).toHaveAttribute('href', /^https:/);
+  const published = page.getByRole('table', { name: /Xu et al\. 2013/ });
+  await expect(published.getByRole('row', { name: /Recorded/ })).toContainText('−88%');
+  await page.getByRole('button', { name: 'Match the recorded dose' }).click();
+  const [plan, labels] = await read(page, ({ store }) => {
+    const s = store.getState().session!;
+    const iv = s.plan[0] as { amplitude: number; targets: number[] };
+    return [iv.amplitude, iv.targets.map((i) => s.circuit.cells[i].label)] as const;
+  });
+  expect(plan).toBe(-52);
+  expect(labels).toEqual(['L23SST-01', 'L23SST-02', 'L23SST-03', 'L23SST-04']);
+
+  await read(page, ({ store }) => store.getState().setSpeed(1000));
+  await page.getByRole('button', { name: 'Run experiment' }).click();
+  await expect(page.getByText(/L2\/3 Martinotti cells fired at 0\.0\sHz instead of/)).toBeVisible({ timeout: 40_000 });
+  await page.getByRole('button', { name: 'Repeat with 20 noise seeds' }).click();
+  await expect(published.getByRole('row', { name: /Model/ })).toContainText('−90%', { timeout: 40_000 });
+  await expect(page.getByText('The model changes in the same direction, but by a different amount.')).toBeVisible();
+  // Another dose is another experiment: what was measured no longer applies.
+  await page.getByRole('slider', { name: 'Current', exact: true }).press('ArrowRight');
+  await expect(published.getByRole('row', { name: /Model/ })).not.toContainText('%');
+});
+
+test('sweeps a parameter and saves the numbers', async ({ page }) => {
+  await open(page, '?experiment=inhibition');
+  await read(page, ({ store }) => store.getState().setSpeed(1000));
+  await page.getByRole('button', { name: 'Run experiment' }).click();
+  await page.getByRole('button', { name: 'Sweep the inhibition' }).click({ timeout: 40_000 });
+  const chart = page.locator('.sweep');
+  await expect(chart).toContainText('Difference from control at 25%', { timeout: 45_000 });
+  // Read another value with the keyboard.
+  const at = page.getByRole('slider', { name: 'Inhibition to read the results at' });
+  await at.press('End');
+  await expect(chart).toContainText('at 200%');
+  await expect(at).toHaveAttribute('aria-valuetext', /200%: Excitatory −/);
+  const saved = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download the sweep (CSV)' }).click();
+  const file = await saved;
+  expect(file.suggestedFilename()).toBe('neurograph-inhibition-sweep-circuit7-noise1.csv');
+  const lines = (await readFile(await file.path(), 'utf8')).trimEnd().split('\n');
+  expect(lines).toHaveLength(1 + 9 * 4);
+  expect(lines[0]).toMatch(/^experiment,circuit_seed,first_noise_seed,runs,scale,measure/);
+  // Unchanged inhibition changes nothing.
+  for (const l of lines.filter((q) => q.split(',')[4] === '100')) expect(l.split(',')[9]).toBe('0');
+});
+
 test('keeps the run button in reach and brings the outcome into view', async ({ page }) => {
   // A laptop window, too short for the whole panel.
   await page.setViewportSize({ width: 1440, height: 780 });
@@ -139,7 +190,7 @@ test('inspects a cell clicked in the scene, then acts on it', async ({ page }) =
   await inspector.getByRole('button', { name: 'Stimulate this cell' }).click();
   const id = await read(page, ({ store }) => (store.getState().selection as { id: number }).id);
   await expect.poll(() => read(page, ({ store }) => store.getState().session!.rec.byCell[(store.getState().selection as { id: number }).id].length), { timeout: 20_000 }).toBeGreaterThan(0);
-  expect(await read(page, ({ store }) => store.getState().session!.log[0])).toMatchObject({ kind: 'stimulus', targets: [id], amplitude: 400, duration: 100 });
+  expect(await read(page, ({ store }) => store.getState().session!.log[0])).toMatchObject({ kind: 'stimulus', targets: [id], amplitude: 500, duration: 200 });
   await page.getByRole('button', { name: 'Pause' }).click();
 
   await inspector.getByText('Show only connected cells').click();

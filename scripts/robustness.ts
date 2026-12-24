@@ -1,9 +1,10 @@
 /**
  * Do the findings hold in other circuits, or only in the one on show?
- * Runs all three experiments at their default settings in a range of circuits.
+ * Runs every experiment in a range of circuits, the first three at their default
+ * settings, and silences three types of interneuron in turn.
  *   node scripts/robustness.ts [first circuit] [last circuit] [noise seeds]
  */
-import { POP_INDEX } from '../src/sim/cells.ts';
+import { POP_INDEX, POPULATIONS } from '../src/sim/cells.ts';
 import { buildCircuit } from '../src/sim/circuit/build.ts';
 import { defaults, EXPERIMENTS, replicate } from '../src/sim/experiments.ts';
 import { ms, recruitment } from '../src/sim/metrics.ts';
@@ -43,17 +44,24 @@ for (let seed = first; seed <= last; seed++) {
   };
   const [, l23, l5] = replicate(c, 'connectivity', defaults(connectivity), 1, n);
   const [e, i, chi] = replicate(c, 'inhibition', defaults(inhibition), 1, n);
+  // Change of the pyramidal cells of the layer when one interneuron type there is held silent, percent.
+  const without = (key: string, readout: string): number => {
+    const rows = replicate(c, 'silencing', { cells: POP_INDEX[key], current: -100 }, 1, n);
+    const r = rows.find((q) => q.label === POPULATIONS[POP_INDEX[readout]].name)!;
+    return (100 * r.diff) / r.control;
+  };
   console.log(
     [
       `circuit ${String(seed).padStart(3)}`,
       `L4, L2/3, L5 in order ${ok}/${n}, after ${note('latency L4', median(latency[0]))} ${note('latency L2/3', median(latency[1]))} ${note('latency L5', median(latency[2]))}`,
       `pathway cut: L2/3 ${note('L2/3 intact', l23.control)} > ${note('L2/3 cut', l23.test)}, L5 ${note('L5 intact', l5.control)} > ${note('L5 cut', l5.test)}`,
       `inhibition 25%: E ${note('E unchanged', e.control)} > ${note('E rescaled', e.test)}, I ${note('I unchanged', i.control)} > ${note('I rescaled', i.test)}, synchrony ${note('synchrony unchanged', chi.control, 2)} > ${note('synchrony rescaled', chi.test, 2)}`,
+      `silencing: L2/3 E ${note('% L2/3 E without L2/3 SST', without('L23SST', 'L23E'))}% without L2/3 SST, L4 E ${note('% L4 E without L4 PV', without('L4PV', 'L4E'))}% without L4 PV, L5 E ${note('% L5 E without L5 SST', without('L5SST', 'L5E'))}% without L5 SST`,
     ].join(' | '),
   );
 }
 console.log(`\nIn order in ${inOrder} of ${(last - first + 1) * n} runs. Smallest and largest circuit mean:`);
 for (const [name, v] of Object.entries(all)) {
   const d = name.startsWith('synchrony') ? 2 : 1;
-  console.log(`  ${name.padEnd(20)} ${Math.min(...v).toFixed(d)} to ${Math.max(...v).toFixed(d)}`);
+  console.log(`  ${name.padEnd(28)} ${Math.min(...v).toFixed(d)} to ${Math.max(...v).toFixed(d)}`);
 }

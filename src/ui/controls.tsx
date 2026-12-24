@@ -61,6 +61,8 @@ export function Slider({ label, value, min, max, step, format, onChange, live = 
   const [draft, setDraft] = useState<number | null>(null);
   const shown = draft ?? value;
   const at = (v: number): number => (v - min) / (max - min);
+  // A signed value is drawn from its mark, which stands at zero.
+  const from = min < 0 && mark !== undefined ? at(mark) : 0;
   const commit = (): void => {
     if (draft === null) return;
     onChange(draft);
@@ -70,7 +72,7 @@ export function Slider({ label, value, min, max, step, format, onChange, live = 
     <div className="slider" data-disabled={disabled || undefined}>
       <label htmlFor={id}>{label}</label>
       <output htmlFor={id}>{format(shown)}</output>
-      <div className="slider-track" style={{ '--at': at(shown), ...(mark === undefined ? {} : { '--mark': at(mark) }) } as CSSProperties} data-marked={mark !== undefined || undefined}>
+      <div className="slider-track" style={{ '--from': Math.min(from, at(shown)), '--at': Math.max(from, at(shown)), ...(mark === undefined ? {} : { '--mark': at(mark) }) } as CSSProperties} data-marked={mark !== undefined || undefined} data-signed={from > 0 || undefined}>
         <input
           id={id}
           type="range"

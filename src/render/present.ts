@@ -62,7 +62,7 @@ export function present(data: Pick<SceneData, 'display' | 'frame' | 'uniforms'>,
     const rest = linked.has(i) ? (isolated ? 1 : CONNECTED) : isolated ? 0 : OTHER;
     ease(o, !selection || chosen ? 1 : rest);
     ease(o + 1, Math.max(chosen ? 1 : 0, hover === i ? 0.55 : 0));
-    const stim = data.frame.state[o + 3];
+    const stim = Math.abs(data.frame.state[o + 3]);
     mark(o, stim > 0 ? 0.35 + 0.65 * Math.min(1, stim / 400) : 0);
     mark(o + 1, chosen && selection?.kind === 'cell' ? 1 : 0);
     mark(o + 2, hover === i && !chosen ? 1 : 0);

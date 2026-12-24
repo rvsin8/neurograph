@@ -12,6 +12,8 @@ import { num } from './format.ts';
 
 /** Traces show this much time up to the playhead, in steps (120 ms). */
 const SPAN = 1200;
+/** Room for the numbers of the scale, up to four digits or a sign and three */
+const LEFT = 34;
 
 const windowAt = (view: number): number => Math.max(0, view - SPAN);
 
@@ -34,7 +36,7 @@ function drawRows({ g, w }: Surface, rows: Row[], rec: Recorder, view: number, c
   const a = windowAt(view);
   const f0 = Math.max(rec.firstFrame, Math.floor(a / FRAME_STEPS));
   const f1 = Math.min(rec.frameCount - 1, Math.floor(view / FRAME_STEPS));
-  const left = 30;
+  const left = LEFT;
   const X = (step: number): number => left + ((step - a) / SPAN) * (w - left);
   let y = 0;
   g.font = `12px ${FONT}`;
@@ -102,9 +104,9 @@ function Plot({ heights, label, build, describe }: { heights: number[]; label: s
     if (!session || !playback) return;
     const r = e.currentTarget.getBoundingClientRect();
     const x = e.clientX - r.left;
-    const step = windowAt(playback.view) + ((x - 30) / (r.width - 30)) * SPAN;
+    const step = windowAt(playback.view) + ((x - LEFT) / (r.width - LEFT)) * SPAN;
     const frame = Math.round(step / FRAME_STEPS);
-    if (x < 30 || step > playback.view || frame < session.rec.firstFrame || frame >= session.rec.frameCount) {
+    if (x < LEFT || step > playback.view || frame < session.rec.firstFrame || frame >= session.rec.frameCount) {
       cursor.current = null;
       setTip(null);
       return;
@@ -139,11 +141,15 @@ export function CellTraces({ id }: { id: number }) {
     const f0 = Math.max(rec.firstFrame, Math.floor(windowAt(playback.view) / FRAME_STEPS));
     const f1 = Math.min(rec.frameCount - 1, Math.floor(playback.view / FRAME_STEPS));
     let g = 4;
-    let i = 100;
+    let i = 0;
+    let down = 0;
     for (let f = f0; f <= f1; f++) {
       g = Math.max(g, rec.sample(id, CH.gE, f), rec.sample(id, CH.gI, f));
       i = Math.max(i, rec.sample(id, CH.stim, f));
+      down = Math.min(down, rec.sample(id, CH.stim, f));
     }
+    const top = i > 0 || down === 0 ? niceMax(Math.max(100, i)) : 0;
+    const bottom = down < 0 ? -niceMax(-down) : 0;
     const c = assets.circuit.cells[id];
     const colour = c.sign > 0 ? INK.excitatory : INK.inhibitory;
     return [
@@ -175,9 +181,9 @@ export function CellTraces({ id }: { id: number }) {
         title: 'Injected current',
         unit: 'pA',
         height: CELL_HEIGHTS[2],
-        min: 0,
-        max: niceMax(i),
-        marks: [0, niceMax(i)],
+        min: bottom,
+        max: top,
+        marks: bottom < 0 && top > 0 ? [bottom, 0, top] : [bottom, top],
         lines: [{ colour: INK.stimulus, width: 1.5, read: (f) => rec.sample(id, CH.stim, f) }],
       },
     ];

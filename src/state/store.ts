@@ -2,24 +2,32 @@ import { create } from 'zustand';
 import type { Assets, GeometryDetail } from '../render/geometry/assets.ts';
 import { POPULATIONS } from '../sim/cells.ts';
 import { DT } from '../sim/circuit/build.ts';
-import { defaults, EXPERIMENTS, type ExperimentId, type ReplicateRow, type Values } from '../sim/experiments.ts';
+import { defaults, EXPERIMENT_ORDER, EXPERIMENTS, type ExperimentId, type ReplicateRow, type SweepPoint, type Values } from '../sim/experiments.ts';
 import type { Intervention } from '../sim/interventions.ts';
 import { ms } from '../sim/metrics.ts';
 import { Playback } from '../sim/playback.ts';
 import { Session } from '../sim/session.ts';
+import { startBatch, stopBatch } from './batches.ts';
 
 export type Selection = { kind: 'cell'; id: number } | { kind: 'population'; pop: number };
 /** The panel on the right-hand side */
 export type Panel = 'none' | 'inspect' | 'simulation' | 'display' | 'key' | 'model';
 
-export interface Replicates {
+/** A batch of runs computed in the background, and what came of it. */
+export interface Batch<T> {
   status: 'idle' | 'running' | 'done' | 'failed';
   done: number;
   total: number;
-  rows: ReplicateRow[];
+  rows: T[];
 }
+export type Replicates = Batch<ReplicateRow>;
+export type Sweep = Batch<SweepPoint>;
 
-const NO_REPLICATES: Replicates = { status: 'idle', done: 0, total: 0, rows: [] };
+/** Runs behind a mean with its confidence interval, and behind each point of a sweep */
+export const REPEATS = 20;
+export const SWEEP_REPEATS = 10;
+
+const NOTHING_YET: Batch<never> = { status: 'idle', done: 0, total: 0, rows: [] };
 
 export interface LabState {
   status: 'loading' | 'ready' | 'failed';
@@ -41,7 +49,10 @@ export interface LabState {
 
   experiment: ExperimentId | null;
   values: Record<ExperimentId, Values>;
+  /** The set-up on screen, repeated with other noise */
   replicates: Replicates;
+  /** The same, at a series of values of its first parameter */
+  sweep: Sweep;
 
   selection: Selection | null;
   hover: number | null;
@@ -97,7 +108,10 @@ export interface LabActions {
   setPanel(p: Panel): void;
   setSetup(open: boolean): void;
   setNotice(text: string | null): void;
-  setReplicates(r: Replicates): void;
+  /** Repeat the set-up on screen with other noise, in the background */
+  repeat(): void;
+  /** Do the same at a series of values of the first parameter */
+  sweepParameter(): void;
   /** Called by the clock when playback stops by itself or changes liveness */
   sync(): void;
 }
@@ -128,7 +142,16 @@ export const useLab = create<LabState & LabActions>()((set, get) => {
     playback.reset();
     playback.stopAt = endOf(s);
     playback.playing = playing;
-    set({ playing, live: true, revision: s.revision + 1, notice: null, replicates: NO_REPLICATES });
+    set({ playing, live: true, revision: s.revision + 1, notice: null });
+  };
+
+  /** Results of earlier batches describe a set-up that is about to change. */
+  const forget = (keepSweep = false): void => {
+    stopBatch('replicates');
+    set({ replicates: NOTHING_YET });
+    if (keepSweep) return;
+    stopBatch('sweep');
+    set({ sweep: NOTHING_YET });
   };
 
   /** Act on the state under the playhead, dropping any recording after it. */
@@ -160,17 +183,15 @@ export const useLab = create<LabState & LabActions>()((set, get) => {
     speed: 10,
     live: true,
     experiment: 'evoked',
-    values: {
-      evoked: defaults(EXPERIMENTS.evoked),
-      connectivity: defaults(EXPERIMENTS.connectivity),
-      inhibition: defaults(EXPERIMENTS.inhibition),
-    },
-    replicates: NO_REPLICATES,
+    values: Object.fromEntries(EXPERIMENT_ORDER.map((id) => [id, defaults(EXPERIMENTS[id])])) as Record<ExperimentId, Values>,
+    replicates: NOTHING_YET,
+    sweep: NOTHING_YET,
     selection: null,
     hover: null,
     isolated: false,
-    amplitude: 400,
-    duration: 10,
+    // Enough for a spike in every cell. Layer 5 pyramidal cells need the longest.
+    amplitude: 500,
+    duration: 20,
     structure: true,
     activity: true,
     field: true,
@@ -182,11 +203,12 @@ export const useLab = create<LabState & LabActions>()((set, get) => {
     notice: null,
 
     receive(assets) {
+      forget();
       const s = { ...get(), assets };
       const session = new Session(assets.circuit, s.noiseSeed, planFor(s));
       const playback = new Playback(session, s.speed);
       playback.stopAt = endOf(s);
-      set({ assets, session, playback, status: 'ready', error: null, playing: false, live: true, selection: null, hover: null, isolated: false, panel: s.panel === 'inspect' ? 'none' : s.panel, revision: s.revision + 1, replicates: NO_REPLICATES });
+      set({ assets, session, playback, status: 'ready', error: null, playing: false, live: true, selection: null, hover: null, isolated: false, panel: s.panel === 'inspect' ? 'none' : s.panel, revision: s.revision + 1 });
     },
     fail: (error) => set({ status: 'failed', error }),
 
@@ -230,6 +252,7 @@ export const useLab = create<LabState & LabActions>()((set, get) => {
     },
     reset: () => restart(false),
     setNoiseSeed(noiseSeed) {
+      if (noiseSeed !== get().noiseSeed) forget();
       set({ noiseSeed });
       restart(get().playing);
     },
@@ -241,12 +264,15 @@ export const useLab = create<LabState & LabActions>()((set, get) => {
     },
 
     openExperiment(experiment) {
+      if (experiment !== get().experiment) forget();
       set({ experiment, setup: true });
       restart(false);
     },
     setValue(key, value) {
       const { experiment, values } = get();
       if (!experiment || values[experiment][key] === value) return;
+      // A sweep covers every value of its own parameter.
+      forget(key === EXPERIMENTS[experiment].params[0].key);
       set({ values: { ...values, [experiment]: { ...values[experiment], [key]: value } } });
       restart(false);
     },
@@ -288,7 +314,20 @@ export const useLab = create<LabState & LabActions>()((set, get) => {
     },
     setSetup: (setup) => set({ setup }),
     setNotice: (notice) => set({ notice }),
-    setReplicates: (replicates) => set({ replicates }),
+    repeat() {
+      const s = get();
+      if (!s.experiment) return;
+      startBatch<ReplicateRow>('replicates', { circuitSeed: s.circuitSeed, experiment: s.experiment, values: s.values[s.experiment], firstSeed: s.noiseSeed, count: REPEATS }, (replicates) => set({ replicates }));
+    },
+    sweepParameter() {
+      const s = get();
+      if (!s.experiment) return;
+      startBatch<SweepPoint>(
+        'sweep',
+        { circuitSeed: s.circuitSeed, experiment: s.experiment, values: s.values[s.experiment], firstSeed: s.noiseSeed, count: SWEEP_REPEATS, sweep: EXPERIMENTS[s.experiment].params[0].key },
+        (sweep) => set({ sweep }),
+      );
+    },
     sync() {
       const { playback, playing, live } = get();
       if (!playback) return;

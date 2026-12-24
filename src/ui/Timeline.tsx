@@ -184,7 +184,13 @@ function draw({ g, w, h }: Surface, { a, span }: { a: number; span: number }, cu
     g.fillRect(x0, top, x1 - x0, bottom - top);
     g.fillStyle = INK.stimulus;
     g.globalAlpha = applied ? 1 : 0.45;
-    g.fillRect(x0, 2, Math.max(2, x1 - x0), 4);
+    // Current that silences is drawn hollow.
+    if (iv.amplitude > 0) g.fillRect(x0, 2, Math.max(2, x1 - x0), 4);
+    else {
+      g.strokeStyle = INK.stimulus;
+      g.lineWidth = 1;
+      g.strokeRect(x0 + 0.5, 2.5, Math.max(1, x1 - x0 - 1), 3);
+    }
     g.globalAlpha = 1;
   }
   // Changes to the wiring.
@@ -229,13 +235,17 @@ function draw({ g, w, h }: Surface, { a, span }: { a: number; span: number }, cu
   g.fillStyle = 'rgba(236,232,223,0.5)';
   if (headX > 0) g.fillRect(Math.max(0, X(session.tail)), bottom, Math.min(w, headX) - Math.max(0, X(session.tail)), 1);
   const every = span * DT > 320 ? 100 : 50;
+  const crowded = ((every / DT) * w) / span < 58;
   for (let t = Math.ceil((a * DT) / every) * every; t <= b * DT + 1e-6; t += every) {
     const x = X(t / DT);
     g.fillStyle = 'rgba(236,232,223,0.35)';
     g.fillRect(Math.min(w - 1, Math.round(x)), bottom, 1, 4);
     g.fillStyle = TEXT.secondary;
     g.textAlign = x < 14 ? 'left' : x > w - 24 ? 'right' : 'center';
-    g.fillText(x > w - 60 ? `${t} ms` : `${t}`, Math.min(w, Math.max(0, x)), h - 3);
+    // The unit stands at the last tick. It needs the room of the label before it on a narrow screen.
+    const after = Math.floor((b * DT + 1e-6 - t) / every);
+    if (after === 1 && crowded) continue;
+    g.fillText(after === 0 ? `${t} ms` : `${t}`, Math.min(w, Math.max(0, x)), h - 3);
   }
 
   if (cursor !== null) {

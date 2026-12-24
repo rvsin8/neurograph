@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { POP_INDEX, POPULATIONS } from '../../src/sim/cells.ts';
-import { defaults, EXPERIMENT_ORDER, EXPERIMENTS, replicate, type ExperimentId, type Values } from '../../src/sim/experiments.ts';
+import { defaults, EXPERIMENT_ORDER, EXPERIMENTS, PUBLISHED_DOSE, replicate, sweep, type ExperimentId, type Values } from '../../src/sim/experiments.ts';
 import { ms } from '../../src/sim/metrics.ts';
+import { PERTURBATIONS } from '../../src/sim/published.ts';
 import { Session } from '../../src/sim/session.ts';
 import { circuit } from './fixture.ts';
 
@@ -24,6 +25,9 @@ describe.each(EXPERIMENT_ORDER)('%s', (id) => {
     for (const p of e.params) {
       expect(p.value).toBeGreaterThanOrEqual(p.min);
       expect(p.value).toBeLessThanOrEqual(p.max);
+      expect(p.sweep).toEqual([...p.sweep].sort((a, b) => a - b));
+      expect(p.sweep[0]).toBeGreaterThanOrEqual(p.min);
+      expect(p.sweep[p.sweep.length - 1]).toBeLessThanOrEqual(p.max);
     }
   });
 
@@ -95,6 +99,56 @@ describe('excitation and inhibition', () => {
     expect(strong).toBeLessThan(intact);
     expect(half).toBeGreaterThan(intact);
     expect(weak).toBeGreaterThan(half);
+  });
+});
+
+describe('silencing', () => {
+  it('holds down the chosen cells and leaves the circuit alone until then', () => {
+    const s = run('silencing', { cells: POP_INDEX.L5E });
+    const [chosen] = EXPERIMENTS.silencing.effects(s);
+    expect(chosen.label).toBe('L5 pyramidal');
+    expect(chosen.control).toBeGreaterThan(1);
+    expect(chosen.test).toBeLessThan(chosen.control / 4);
+    const early = new Session(c, 1, s.plan);
+    early.advance(ms(100));
+    expect(early.test.fingerprint).toBe(early.control.fingerprint);
+    expect(early.test.spikeCount).toBeGreaterThan(0);
+  });
+
+  it('is nothing at all without current, and drives the cells with a positive one', () => {
+    const none = run('silencing', { current: 0 });
+    expect(none.test.fingerprint).toBe(none.control.fingerprint);
+    const [driven] = EXPERIMENTS.silencing.effects(run('silencing', { current: 70 }));
+    expect(driven.test).toBeGreaterThan(driven.control * 2);
+  });
+
+  it('frees excitatory cells when their inhibition goes', () => {
+    const rows = replicate(c, 'silencing', { current: -52, cells: POP_INDEX.L23SST }, 1, 12);
+    const e = rows.find((r) => r.label === 'L2/3 pyramidal')!;
+    expect(e.diff - e.ci).toBeGreaterThan(0);
+  });
+
+  it.each(Object.entries(PUBLISHED_DOSE))('takes the published share of spikes from %s cells', (key, { id, current }) => {
+    const p = PERTURBATIONS.find((q) => q.id === id)!;
+    expect(p.target).toBe(key);
+    const [target] = replicate(c, 'silencing', { current, cells: POP_INDEX[key] }, 1, 40);
+    expect(Math.abs(target.diff / target.control - p.dose)).toBeLessThan(0.05);
+  });
+});
+
+describe('sweeps', () => {
+  it('repeat the runs at every value, with the same noise, and count them', () => {
+    const v = { ...defaults(EXPERIMENTS.connectivity), duration: 5 };
+    const seen: number[] = [];
+    const points = sweep(c, 'connectivity', v, 'scale', 4, 2, (done, total) => {
+      seen.push(done);
+      expect(total).toBe(18);
+    });
+    expect(points.map((p) => p.value)).toEqual(EXPERIMENTS.connectivity.params[0].sweep);
+    expect(seen).toEqual(Array.from({ length: 18 }, (_, i) => i + 1));
+    expect(points[2].rows).toEqual(replicate(c, 'connectivity', { ...v, scale: 50 }, 4, 2));
+    const intact = points.find((p) => p.value === 100)!;
+    for (const r of intact.rows) expect(r.diff).toBe(0);
   });
 });
 

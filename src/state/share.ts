@@ -1,4 +1,4 @@
-import { EXPERIMENTS, type ExperimentId } from '../sim/experiments.ts';
+import { EXPERIMENTS, type ExperimentId, type SweepPoint } from '../sim/experiments.ts';
 import { POPULATIONS } from '../sim/cells.ts';
 import { DT } from '../sim/circuit/build.ts';
 import type { Recorder } from '../sim/recorder.ts';
@@ -11,6 +11,9 @@ export function encodeSetup(s: Pick<LabState, 'circuitSeed' | 'noiseSeed' | 'exp
   if (s.experiment) for (const [k, v] of Object.entries(s.values[s.experiment])) q.set(k, String(v));
   return q;
 }
+
+/** Values that name a population, stored as its index */
+const POPULATION_VALUES = ['pre', 'post', 'cells'];
 
 const seed = (text: string | null, fallback: number): number => {
   const v = Number(text);
@@ -28,7 +31,7 @@ export function decodeSetup(q: URLSearchParams, s: Pick<LabState, 'circuitSeed' 
       const v = Number(q.get(p.key));
       if (q.has(p.key) && Number.isFinite(v)) next[p.key] = Math.min(p.max, Math.max(p.min, v));
     }
-    for (const k of ['pre', 'post']) {
+    for (const k of POPULATION_VALUES) {
       const v = Number(q.get(k));
       if (k in next && q.has(k) && Number.isInteger(v) && v >= 0 && v < POPULATIONS.length) next[k] = v;
     }
@@ -63,4 +66,31 @@ export function runRecord(s: Pick<LabState, 'circuitSeed' | 'noiseSeed' | 'exper
     cells: session.circuit.cells.map((c) => c.label),
     spikes: { test: spikes(session.rec), control: spikes(session.ctl) },
   };
+}
+
+/** Repeated runs as a spreadsheet: one line per measure and per value tried. */
+export function batchCSV(s: Pick<LabState, 'circuitSeed' | 'noiseSeed' | 'experiment' | 'values'>, points: SweepPoint[]): string {
+  if (!s.experiment) return '';
+  const values = s.values[s.experiment];
+  const swept = EXPERIMENTS[s.experiment].params[0].key;
+  const keys = Object.keys(values);
+  const quote = (x: string | number): string => (/[",]/.test(String(x)) ? `"${x}"` : String(x));
+  const round = (x: number): string => (Number.isFinite(x) ? String(Number(x.toPrecision(6))) : '');
+  const lines = points.flatMap(({ value, rows }) =>
+    rows.map((r) => [
+      s.experiment!,
+      s.circuitSeed,
+      s.noiseSeed,
+      r.n,
+      ...keys.map((k) => (k === swept ? value : POPULATION_VALUES.includes(k) ? POPULATIONS[values[k]].key : values[k])),
+      r.label,
+      r.unit,
+      round(r.control),
+      round(r.test),
+      round(r.diff),
+      round(r.ci),
+    ]),
+  );
+  const head = ['experiment', 'circuit_seed', 'first_noise_seed', 'runs', ...keys, 'measure', 'unit', 'control', 'test', 'difference', 'ci95_half_width'];
+  return [head, ...lines].map((l) => l.map(quote).join(',')).join('\n') + '\n';
 }
