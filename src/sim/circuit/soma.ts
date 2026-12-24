@@ -1,0 +1,108 @@
+import type { Morphology } from '../cells.ts';
+import type { Tree, Vec3 } from './tree.ts';
+
+/**
+ * Soma shape as a signed distance field: a body plus the first stretch of
+ * every neurite, blended smoothly. The circuit builder uses it to seat boutons
+ * on the membrane; the renderer meshes the same field, so the two agree.
+ */
+export interface SomaField {
+  center: Vec3;
+  radius: number;
+  pyramid: boolean;
+  /** Capsules: ax ay az ra bx by bz rb */
+  stems: Float64Array;
+}
+
+const BLEND = 0.42;
+
+/** Smooth minimum (quadratic, Quilez). */
+function smin(a: number, b: number, k: number): number {
+  const h = Math.max(k - Math.abs(a - b), 0) / k;
+  return Math.min(a, b) - h * h * k * 0.25;
+}
+
+/** Capsule whose radius varies linearly along its length. */
+function taperedCapsule(px: number, py: number, pz: number, s: Float64Array, o: number): number {
+  const bax = s[o + 4] - s[o];
+  const bay = s[o + 5] - s[o + 1];
+  const baz = s[o + 6] - s[o + 2];
+  const pax = px - s[o];
+  const pay = py - s[o + 1];
+  const paz = pz - s[o + 2];
+  const l2 = bax * bax + bay * bay + baz * baz || 1;
+  let t = (pax * bax + pay * bay + paz * baz) / l2;
+  t = t < 0 ? 0 : t > 1 ? 1 : t;
+  const dx = pax - bax * t;
+  const dy = pay - bay * t;
+  const dz = paz - baz * t;
+  return Math.sqrt(dx * dx + dy * dy + dz * dz) - (s[o + 3] + (s[o + 7] - s[o + 3]) * t);
+}
+
+export function bodyDistance(f: SomaField, x: number, y: number, z: number): number {
+  const dx = x - f.center.x;
+  const dy = y - f.center.y;
+  const dz = z - f.center.z;
+  const r = f.radius;
+  if (f.pyramid) {
+    // Rounded cone: broad base, narrowing into the apical trunk.
+    const lo = -0.18 * r;
+    const hi = 1.5 * r;
+    let t = (dy - lo) / (hi - lo);
+    t = t < 0 ? 0 : t > 1 ? 1 : t;
+    const cy = lo + (hi - lo) * t;
+    const rr = r * (0.94 - 0.6 * t);
+    return Math.sqrt(dx * dx + (dy - cy) * (dy - cy) + dz * dz) - rr;
+  }
+  const ey = dy / 1.14;
+  return Math.sqrt(dx * dx + ey * ey + dz * dz) - r * 0.95;
+}
+
+export function somaDistance(f: SomaField, x: number, y: number, z: number): number {
+  let d = bodyDistance(f, x, y, z);
+  const k = f.radius * BLEND;
+  for (let o = 0; o < f.stems.length; o += 8) d = smin(d, taperedCapsule(x, y, z, f.stems, o), k);
+  return d;
+}
+
+/** How far past the soma surface the blended stems extend, micrometres. */
+export const STEM_REACH = 13;
+
+export function buildSomaField(type: Morphology, center: Vec3, radius: number, trees: Tree[]): SomaField {
+  const stems: number[] = [];
+  for (const t of trees) {
+    for (let p = 0; p < t.paths.length; p += 3) {
+      if (t.paths[p] !== 0) continue; // only paths that start at the root
+      const first = t.paths[p + 1];
+      const count = t.paths[p + 2];
+      let px = center.x;
+      let py = center.y;
+      let pz = center.z;
+      let pr = Math.min(radius * 0.4, t.radius[first] * 2.6);
+      for (let i = first; i < first + count; i++) {
+        const reach = t.path[i];
+        const u = Math.min(1, reach / (radius + STEM_REACH));
+        // Swells near the body, meets the drawn tube at its own calibre.
+        const r = t.radius[i] * (1.02 + 1.15 * (1 - u) * (1 - u));
+        stems.push(px, py, pz, pr, t.x[i], t.y[i], t.z[i], r);
+        px = t.x[i];
+        py = t.y[i];
+        pz = t.z[i];
+        pr = r;
+        if (reach > radius + STEM_REACH) break;
+      }
+    }
+  }
+  return { center, radius, pyramid: type.startsWith('pyramid'), stems: Float64Array.from(stems) };
+}
+
+/** Walk outward from the soma centre along a direction until the body surface. */
+export function surfacePoint(f: SomaField, d: Vec3, lift: number): Vec3 {
+  let t = f.radius * 0.6;
+  for (let i = 0; i < 24; i++) {
+    const s = bodyDistance(f, f.center.x + d.x * t, f.center.y + d.y * t, f.center.z + d.z * t) - lift;
+    t -= s * 0.9;
+    if (Math.abs(s) < 1e-3) break;
+  }
+  return { x: f.center.x + d.x * t, y: f.center.y + d.y * t, z: f.center.z + d.z * t };
+}
