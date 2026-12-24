@@ -29,7 +29,7 @@ test('runs the evoked response and reports what was measured', async ({ page }) 
   await open(page);
   await read(page, ({ store }) => store.getState().setSpeed(400));
   await page.getByRole('button', { name: 'Run experiment' }).click();
-  await expect(page.getByText(/Half of layer 4 had fired/)).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(/Half of layer 4 had fired/)).toBeVisible();
   await expect(page.locator('.clock-time')).toHaveText('260.0');
   const table = page.getByRole('table', { name: /Mean rate per cell/ });
   await expect(table.getByRole('row')).toHaveCount(4);
@@ -48,11 +48,11 @@ test('runs the evoked response and reports what was measured', async ({ page }) 
   const run = (): Promise<number[]> => read(page, ({ store }) => [store.getState().revision, store.getState().session!.head]);
   const [first] = await run();
   await page.getByRole('button', { name: 'Run again' }).click();
-  await expect.poll(run, { timeout: 30_000 }).toEqual([first + 1, evoked.duration * 10]);
+  await expect.poll(run).toEqual([first + 1, evoked.duration * 10]);
   expect(await read(page, ({ store }) => store.getState().session!.test.fingerprint)).toBe(digest);
 
   await page.getByRole('button', { name: 'Repeat with 20 noise seeds' }).click();
-  await expect(page.getByRole('table', { name: /20 paired runs/ })).toContainText(/Layer 2\/3|L2\/3/, { timeout: 40_000 });
+  await expect(page.getByRole('table', { name: /20 paired runs/ })).toContainText(/Layer 2\/3|L2\/3/);
 });
 
 test('switches experiments, and their controls change the model', async ({ page }) => {
@@ -93,9 +93,9 @@ test('silences one type of cell and sets the effect beside a recording', async (
 
   await read(page, ({ store }) => store.getState().setSpeed(1000));
   await page.getByRole('button', { name: 'Run experiment' }).click();
-  await expect(page.getByText(/L2\/3 Martinotti cells fired at 0\.0\sHz instead of/)).toBeVisible({ timeout: 40_000 });
+  await expect(page.getByText(/L2\/3 Martinotti cells fired at 0\.0\sHz instead of/)).toBeVisible();
   await page.getByRole('button', { name: 'Repeat with 20 noise seeds' }).click();
-  await expect(published.getByRole('row', { name: /Model/ })).toContainText('−90%', { timeout: 40_000 });
+  await expect(published.getByRole('row', { name: /Model/ })).toContainText('−90%');
   await expect(page.getByText('The model changes in the same direction, but by a different amount.')).toBeVisible();
   // Another dose is another experiment: what was measured no longer applies.
   await page.getByRole('slider', { name: 'Current', exact: true }).press('ArrowRight');
@@ -106,9 +106,9 @@ test('sweeps a parameter and saves the numbers', async ({ page }) => {
   await open(page, '?experiment=inhibition');
   await read(page, ({ store }) => store.getState().setSpeed(1000));
   await page.getByRole('button', { name: 'Run experiment' }).click();
-  await page.getByRole('button', { name: 'Sweep the inhibition' }).click({ timeout: 40_000 });
+  await page.getByRole('button', { name: 'Sweep the inhibition' }).click();
   const chart = page.locator('.sweep');
-  await expect(chart).toContainText('Difference from control at 25%', { timeout: 45_000 });
+  await expect(chart).toContainText('Difference from control at 25%');
   // Read another value with the keyboard.
   const at = page.getByRole('slider', { name: 'Inhibition to read the results at' });
   await at.press('End');
@@ -151,18 +151,16 @@ test('keeps the run button in reach and brings the outcome into view', async ({ 
 
   await read(page, ({ store }) => store.getState().setSpeed(500));
   await start.click();
-  await expect(page.getByText(/connections cut, L2\/3 pyramidal cells fired at/)).toBeInViewport({ ratio: 1, timeout: 20_000 });
+  await expect(page.getByText(/connections cut, L2\/3 pyramidal cells fired at/)).toBeInViewport({ ratio: 1 });
   await expect(page.getByRole('row', { name: /^All inhibitory/ })).toBeInViewport({ ratio: 1 });
   await expect(page.locator('.run-row[data-pinned]')).toHaveCount(0);
   // The panel fades out over its last 30 pixels. What it brings into view stays clear of that.
   const clear = (block: string): Promise<number> =>
     page.locator(block).evaluate((el) => el.closest('.scroller')!.getBoundingClientRect().bottom - el.getBoundingClientRect().bottom);
-  await page.waitForTimeout(800);
-  expect(await clear('.outcome')).toBeGreaterThan(29);
+  await expect.poll(() => clear('.outcome')).toBeGreaterThan(29);
   await page.getByRole('button', { name: 'Repeat with 20 noise seeds' }).click();
-  await expect(page.getByRole('table', { name: /20 paired runs/ })).toBeVisible({ timeout: 40_000 });
-  await page.waitForTimeout(800);
-  expect(await clear('.replicates')).toBeGreaterThan(29);
+  await expect(page.getByRole('table', { name: /20 paired runs/ })).toBeVisible();
+  await expect.poll(() => clear('.replicates')).toBeGreaterThan(29);
 });
 
 test('orbits, zooms and returns to the overview', async ({ page }) => {
@@ -202,9 +200,10 @@ test('inspects a cell clicked in the scene, then acts on it', async ({ page }) =
   await expect(inspector.getByRole('heading', { name: 'L5E-09' })).toBeVisible();
   await expect(inspector).toContainText('L5 pyramidal, excitatory');
 
+  await read(page, ({ store }) => store.getState().setSpeed(100));
   await inspector.getByRole('button', { name: 'Stimulate this cell' }).click();
   const id = await read(page, ({ store }) => (store.getState().selection as { id: number }).id);
-  await expect.poll(() => read(page, ({ store }) => store.getState().session!.rec.byCell[(store.getState().selection as { id: number }).id].length), { timeout: 20_000 }).toBeGreaterThan(0);
+  await expect.poll(() => read(page, ({ store }) => store.getState().session!.rec.byCell[(store.getState().selection as { id: number }).id].length)).toBeGreaterThan(0);
   expect(await read(page, ({ store }) => store.getState().session!.log[0])).toMatchObject({ kind: 'stimulus', targets: [id], amplitude: 500, duration: 200 });
   await page.getByRole('button', { name: 'Pause' }).click();
 
@@ -240,7 +239,7 @@ test('finds cells and populations by name', async ({ page }) => {
 test('pauses, steps and scrubs through recorded states only', async ({ page }) => {
   await open(page);
   await page.getByRole('button', { name: 'Play', exact: true }).click();
-  await expect.poll(async () => Number(await page.evaluate(time)), { timeout: 20_000 }).toBeGreaterThan(4);
+  await expect.poll(async () => Number(await page.evaluate(time))).toBeGreaterThan(4);
   await page.getByRole('button', { name: 'Pause' }).click();
   const head = await read(page, ({ store }) => store.getState().session!.head);
   await page.waitForTimeout(250);
@@ -269,7 +268,7 @@ test('view switches change what is drawn, and the key explains it', async ({ pag
   const scene = { x: 420, y: 80, width: 600, height: 560 };
   const before = await litShare(page, scene);
   await page.getByRole('switch', { name: 'Activity' }).locator('..').click();
-  await expect.poll(() => litShare(page, scene), { timeout: 20_000 }).toBeLessThan(before * 0.9);
+  await expect.poll(() => litShare(page, scene)).toBeLessThan(before * 0.9);
   await page.getByRole('navigation', { name: 'Panels' }).getByRole('button', { name: 'Key' }).click();
   await expect(page.getByText('Everything that glows is a number from the simulation.')).toBeVisible();
 });

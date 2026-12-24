@@ -14,7 +14,7 @@ export function read<T>(page: Page, f: (h: Handle) => T): Promise<T> {
 
 export async function open(page: Page, query = ''): Promise<void> {
   await page.goto(`/${query}`);
-  await page.locator('body[data-ready]').waitFor({ state: 'attached', timeout: 45_000 });
+  await page.locator('body[data-ready]').waitFor({ state: 'attached' });
 }
 
 /** Any console error, failed request or uncaught exception fails the test. */

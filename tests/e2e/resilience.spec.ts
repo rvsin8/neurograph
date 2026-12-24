@@ -11,7 +11,7 @@ test('without WebGL 2 the simulation, plots and experiments still work', async (
   await expect(page.getByText(/This browser cannot draw the 3D view/)).toBeVisible();
   await read(page, ({ store }) => store.getState().setSpeed(500));
   await page.getByRole('button', { name: 'Run experiment' }).click();
-  await expect(page.getByText(/Half of layer 4 had fired 11\.2\sms/)).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText(/Half of layer 4 had fired 11\.2\sms/)).toBeVisible();
 });
 
 test('without half-float rendering it says so instead of showing a black scene', async ({ page }) => {
@@ -39,7 +39,7 @@ test('a lost graphics context keeps the recording and can be recovered', async (
   });
   await expect(page.getByText(/The graphics driver dropped the 3D view/)).toBeVisible();
   await page.getByRole('button', { name: 'Reload the 3D view' }).click();
-  await expect(page.locator('.stage[data-visible] canvas')).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator('.stage[data-visible] canvas')).toBeVisible();
   expect(await read(page, ({ store }) => [store.getState().session!.head, store.getState().session!.test.fingerprint])).toEqual([1400, digest]);
 });
 
@@ -55,7 +55,7 @@ test('lowers the resolution when frames run long, unless a quality was asked for
   };
   const frame = await play('');
   test.skip(frame < 30, 'This machine draws fast enough even without a GPU.');
-  await expect.poll(scale, { timeout: 25_000 }).toBeLessThan(1);
+  await expect.poll(scale).toBeLessThan(1);
   await play('?quality=low');
   expect(await scale()).toBe(1);
 });
@@ -67,6 +67,6 @@ test.describe('with motion allowed', () => {
     await open(page);
     expect(await read(page, ({ store }) => store.getState().playing)).toBe(true);
     await read(page, ({ store }) => store.getState().setSpeed(300));
-    await expect.poll(() => read(page, ({ store }) => [store.getState().playing, store.getState().playback!.time]), { timeout: 40_000 }).toEqual([false, 260]);
+    await expect.poll(() => read(page, ({ store }) => [store.getState().playing, store.getState().playback!.time])).toEqual([false, 260]);
   });
 });

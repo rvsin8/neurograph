@@ -4,16 +4,16 @@ const PORT = 3217;
 
 export default defineConfig({
   testDir: 'tests/e2e',
-  timeout: 60_000,
-  expect: { timeout: 10_000 },
-  // Each page renders a 3D scene, on the CPU where there is no GPU.
+  // Without a GPU one frame of the scene takes a quarter of a second here and over a second on a small machine.
+  // So the tests wait for results, however long they take. These limits only end a test that hangs.
+  timeout: 240_000,
+  expect: { timeout: 60_000 },
   workers: 2,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   reporter: [['list']],
   use: {
-    // Fail fast when a control is missing.
-    actionTimeout: 12_000,
+    actionTimeout: 60_000,
     baseURL: `http://localhost:${PORT}`,
     // Software rendering for WebGL alone. With --use-angle=swiftshader the browser draws everything that way,
     // and a second page may wait half a minute for its first frame.

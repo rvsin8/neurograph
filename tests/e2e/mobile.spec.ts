@@ -21,7 +21,7 @@ test('chooses and runs an experiment from the sheet', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'What does inhibition hold in check?' })).toBeVisible();
   await read(page, ({ store }) => store.getState().setSpeed(500));
   await page.getByRole('button', { name: 'Run experiment' }).tap();
-  await expect(page.getByText(/With inhibition at 25%, excitatory cells fired at/)).toBeVisible({ timeout: 40_000 });
+  await expect(page.getByText(/With inhibition at 25%, excitatory cells fired at/)).toBeVisible();
   // The scene stays visible above the sheet.
   const sheet = (await page.locator('.setup').boundingBox())!;
   expect(sheet.y).toBeGreaterThan(200);
