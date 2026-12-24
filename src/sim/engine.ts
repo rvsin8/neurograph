@@ -39,8 +39,8 @@ export interface Snapshot {
  * per call has no effect on the result.
  *
  * Events (synaptic arrivals, noise, spikes) live on a 0.1 ms grid. Within a
- * step the membrane is integrated with a semi-implicit scheme, explicit in the
- * quadratic current and implicit in the synaptic conductances.
+ * step the membrane is integrated with a second-order scheme and the mean of
+ * the decaying conductances. scripts/brian2 checks the result against Brian2.
  */
 export class Engine {
   readonly circuit: Circuit;
@@ -80,6 +80,9 @@ export class Engine {
   private readonly pI: Uint32Array;
   private readonly decayE: number;
   private readonly decayI: number;
+  /** Mean of a decaying conductance over one step, relative to its value at the start */
+  private readonly meanE: number;
+  private readonly meanI: number;
   private hash = FNV_OFFSET | 0;
   private spikes = 0;
 
@@ -113,6 +116,8 @@ export class Engine {
     this.pI = new Uint32Array(n);
     this.decayE = dexp(-DT / SYNAPSE.tauE);
     this.decayI = dexp(-DT / SYNAPSE.tauI);
+    this.meanE = (1 - this.decayE) / (DT / SYNAPSE.tauE);
+    this.meanI = (1 - this.decayI) / (DT / SYNAPSE.tauI);
     for (let i = 0; i < n; i++) {
       const bg = BACKGROUND[circuit.cells[i].dynamics];
       this.noiseKey[i] = mix32((noiseSeed | 0) + Math.imul(i + 1, 0x9e3779b9));
@@ -128,6 +133,11 @@ export class Engine {
   silenceBackground(): void {
     this.pE.fill(0);
     this.pI.fill(0);
+  }
+
+  /** Scale the inhibitory background of every cell. For testing explanations in scripts/recordings.ts. */
+  scaleBackgroundInhibition(factor: ArrayLike<number>): void {
+    for (let i = 0; i < this.n; i++) this.bgI[i] *= factor[i];
   }
 
   /**
@@ -233,7 +243,7 @@ export class Engine {
       for (const i of q.targets) stim[i] += q.amplitude;
     }
 
-    // 4. Integrate. Conductances are held for the step, then decay exactly.
+    // 4. Integrate with the mean conductance of the step, then decay exactly.
     for (let i = 0; i < n; i++) {
       if (this.integrate(i)) {
         // 5. Spike: hand the event to the axon.
@@ -256,10 +266,11 @@ export class Engine {
   /**
    * Advance one cell by DT. Returns true if it fired.
    *
-   * Two sub-steps suffice below threshold. During the spike upstroke, where
-   * the quadratic term blows up, twenty are taken and the moment of reset is
-   * interpolated inside the sub-step. A plain 0.1 ms Euler step would lose
-   * about a fifth of the spikes of the fast-spiking cells.
+   * Heun's method, second order. Two sub-steps suffice until the cell is well
+   * past threshold. During the spike upstroke, where the quadratic term blows
+   * up, twenty are taken and the moment of reset is interpolated inside the
+   * sub-step. A plain 0.1 ms Euler step would lose about a fifth of the spikes
+   * of the fast-spiking cells.
    */
   private integrate(i: number): boolean {
     const P = this.circuit.neurons;
@@ -271,30 +282,33 @@ export class Engine {
     const a = P.a[i];
     const b = P.b[i];
     const dyn = P.dyn[i];
-    const gE = this.gE[i];
-    const gI = this.gI[i];
+    const gE = this.gE[i] * this.meanE;
+    const gI = this.gI[i] * this.meanI;
     const g = gE + gI;
     const drive = this.stim[i] + gE * eE + gI * eI;
     let v = this.v[i];
     let u = this.u[i];
     let spiked = false;
 
-    const m = (v > vt - 4 ? 20 : 2) * this.refine;
+    const fs = dyn === FS;
+
+    const m = (v > vt + 8 ? 20 : 2) * this.refine;
     const h = DT / m;
-    const hc = h / C;
-    const damp = 1 / (1 + hc * g);
     for (let q = 0; q < m; q++) {
-      const next = (v + hc * (k * (v - vr) * (v - vt) - u + drive)) * damp;
-      const peak = dyn === LTS ? P.vpeak[i] - 0.1 * u : P.vpeak[i];
-      if (next < peak) {
-        const mid = 0.5 * (v + next);
-        u += h * a * ((dyn === FS ? cubic(mid) : b * (mid - vr)) - u);
-        v = next;
+      const dv = (k * (v - vr) * (v - vt) - u + drive - g * v) / C;
+      const du = a * ((fs ? cubic(v) : b * (v - vr)) - u);
+      const v1 = v + h * dv;
+      const u1 = u + h * du;
+      const nextV = v + 0.5 * h * (dv + (k * (v1 - vr) * (v1 - vt) - u1 + drive - g * v1) / C);
+      const nextU = u + 0.5 * h * (du + a * ((fs ? cubic(v1) : b * (v1 - vr)) - u1));
+      const peak = dyn === LTS ? P.vpeak[i] - 0.1 * nextU : P.vpeak[i];
+      if (nextV < peak) {
+        v = nextV;
+        u = nextU;
         continue;
       }
-      const f = (peak - v) / (next - v);
-      const mid = 0.5 * (v + peak);
-      u += f * h * a * ((dyn === FS ? cubic(mid) : b * (mid - vr)) - u);
+      const f = (peak - v) / (nextV - v);
+      u += f * (nextU - u);
       if (dyn === LTS) {
         v = P.c[i] + 0.04 * u;
         u = u + P.d[i] < 670 ? u + P.d[i] : 670;
@@ -302,9 +316,11 @@ export class Engine {
         v = P.c[i];
         u += P.d[i];
       }
+      // What is left of the sub-step, a few microseconds, from the reset point.
       const rest = (1 - f) * h;
-      v += (rest / C) * (k * (v - vr) * (v - vt) - u + drive - g * v);
-      u += rest * a * ((dyn === FS ? cubic(v) : b * (v - vr)) - u);
+      const dr = (k * (v - vr) * (v - vt) - u + drive - g * v) / C;
+      u += rest * a * ((fs ? cubic(v) : b * (v - vr)) - u);
+      v += rest * dr;
       spiked = true;
     }
     this.v[i] = v;

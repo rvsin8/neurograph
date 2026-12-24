@@ -13,9 +13,9 @@ describe('determinism', () => {
   // Also produced by JavaScriptCore: bun scripts/validate.ts. If a change to the
   // model is intended, regenerate these and the tables in docs/MODEL.md.
   it.each([
-    [7, '000b14ab', 346],
-    [1, 'ba60557f', 343],
-    [42, '722c155d', 272],
+    [7, '51f7a24a', 324],
+    [1, '93da6573', 335],
+    [42, '2e29fa96', 262],
   ])('reproduces the published spike train of circuit %i', (seed, digest, spikes) => {
     const c = circuit(seed);
     const e = new Engine(c, 2024);
@@ -90,6 +90,61 @@ describe('membrane model', () => {
     expect(got.length).toBeGreaterThan(3);
     expect(got.length).toBe(reference.length);
     expect(Math.abs(got[0] - reference[0])).toBeLessThanOrEqual(0.2);
+  });
+
+  // An independent solution of the same equations, fourth order at 2 us, not a finer run of the engine.
+  it.each(['L4E', 'L5E', 'L23SST', 'L23PV'])('%s follows its equations through a volley of synaptic input', (key) => {
+    const c = silenced(circuit());
+    const [i] = cellsOf(c, key);
+    const { C, k, vr, vt, a, b, dyn } = c.neurons;
+    const e = new Engine(c, 1);
+    e.silenceBackground();
+    let v = e.v[i];
+    let u = e.u[i];
+    const g0 = { E: 1.5, I: 1 };
+    e.gE[i] = g0.E;
+    e.gI[i] = g0.I;
+    const slope = (t: number, v: number, u: number): [number, number] => {
+      const gE = g0.E * Math.exp(-t / SYNAPSE.tauE);
+      const gI = g0.I * Math.exp(-t / SYNAPSE.tauI);
+      const U = dyn[i] === 3 ? (v > -55 ? 0.025 * (v + 55) ** 3 : 0) : b[i] * (v - vr[i]);
+      return [(k[i] * (v - vr[i]) * (v - vt[i]) - u + gE * (SYNAPSE.eE - v) + gI * (SYNAPSE.eI - v)) / C[i], a[i] * (U - u)];
+    };
+    const h = 0.002;
+    let peak = 0;
+    for (let s = 0; s < 300; s++) {
+      e.step();
+      for (let q = 0; q < 50; q++) {
+        const t = s * DT + q * h;
+        const [v1, u1] = slope(t, v, u);
+        const [v2, u2] = slope(t + h / 2, v + (h / 2) * v1, u + (h / 2) * u1);
+        const [v3, u3] = slope(t + h / 2, v + (h / 2) * v2, u + (h / 2) * u2);
+        const [v4, u4] = slope(t + h, v + h * v3, u + h * u3);
+        v += (h / 6) * (v1 + 2 * v2 + 2 * v3 + v4);
+        u += (h / 6) * (u1 + 2 * u2 + 2 * u3 + u4);
+      }
+      peak = Math.max(peak, v - vr[i]);
+      expect(Math.abs(e.v[i] - v)).toBeLessThan(0.005);
+    }
+    expect(peak).toBeGreaterThan(1);
+  });
+
+  it('fires with noisy input when a 16 times finer integration does', () => {
+    const c = silenced(circuit());
+    const spikes = (refine: number): { cell: number; step: number }[] => {
+      const e = new Engine(c, 5, refine);
+      const out: { cell: number; step: number }[] = [];
+      for (let s = 0; s < 6000; s++) {
+        e.step();
+        for (let j = 0; j < e.firedCount; j++) out.push({ cell: e.fired[j], step: s });
+      }
+      return out;
+    };
+    const got = spikes(1);
+    const reference = spikes(16);
+    expect(reference.length).toBeGreaterThan(100);
+    expect(got.length).toBe(reference.length);
+    for (const r of reference) expect(got.some((q) => q.cell === r.cell && Math.abs(q.step - r.step) <= 1)).toBe(true);
   });
 
   it('fires regular-spiking cells with adaptation and bursting cells in bursts', () => {

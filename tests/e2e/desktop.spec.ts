@@ -1,5 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import type { Locator } from '@playwright/test';
+import { buildCircuit } from '../../src/sim/circuit/build.ts';
+import { EXPERIMENTS, defaults } from '../../src/sim/experiments.ts';
+import { Session } from '../../src/sim/session.ts';
 import { expect, litShare, open, overlap, read, test, type Box } from './lab.ts';
 
 const time = (): string => window.document.querySelector('.clock-time')!.textContent!;
@@ -26,13 +29,21 @@ test('runs the evoked response and reports what was measured', async ({ page }) 
   await open(page);
   await read(page, ({ store }) => store.getState().setSpeed(400));
   await page.getByRole('button', { name: 'Run experiment' }).click();
-  await expect(page.getByText(/Half of layer 4 had fired 11\.2\sms/)).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(/Half of layer 4 had fired/)).toBeVisible({ timeout: 30_000 });
   await expect(page.locator('.clock-time')).toHaveText('260.0');
   const table = page.getByRole('table', { name: /Mean rate per cell/ });
   await expect(table.getByRole('row')).toHaveCount(4);
-  await expect(table.getByRole('row', { name: /Layer 2\/3/ })).toContainText('26.1 ms');
-  // The same table comes out of the model that is on screen.
+
+  // The browser shows what the engine gives when it runs here, without a browser.
+  const { evoked } = EXPERIMENTS;
+  const circuit = buildCircuit(7);
+  const here = new Session(circuit, 1, evoked.plan(circuit, defaults(evoked)));
+  here.advance(evoked.duration * 10);
+  for (const { label, cells } of evoked.table(here).rows) {
+    await expect(table).toContainText(`Layer ${label.split(' ')[0].slice(1)}${cells.map((x) => (x as number).toFixed(1)).join('')} ms`);
+  }
   const digest = await read(page, ({ store }) => store.getState().session!.test.fingerprint);
+  expect(digest).toBe(here.test.fingerprint);
   await page.getByRole('button', { name: 'Run again' }).click();
   await expect(page.locator('.clock-time')).toHaveText('260.0', { timeout: 30_000 });
   expect(await read(page, ({ store }) => store.getState().session!.test.fingerprint)).toBe(digest);
