@@ -1,0 +1,66 @@
+import { expect, litShare, open, overlap, read, test, type Box } from './lab.ts';
+
+test('fits a phone, with every control in reach', async ({ page }) => {
+  await open(page);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+  expect(await litShare(page, { x: 0, y: 120, width: 390, height: 420 })).toBeGreaterThan(0.08);
+  // Finger-sized targets for everything that is on screen.
+  for (const b of await page.getByRole('button').all()) {
+    if (!(await b.isVisible())) continue;
+    const box = (await b.boundingBox())!;
+    expect(Math.max(box.height, box.width), await b.innerText()).toBeGreaterThanOrEqual(40);
+  }
+  const box = async (s: string): Promise<Box> => (await page.locator(s).boundingBox())!;
+  expect(overlap(await box('.identity'), await box('.menu'))).toBeLessThanOrEqual(0);
+});
+
+test('chooses and runs an experiment from the sheet', async ({ page }) => {
+  await open(page);
+  await page.getByRole('button', { name: 'Experiment' }).tap();
+  await page.getByRole('tab', { name: 'Inhibition' }).tap();
+  await expect(page.getByRole('heading', { name: 'What does inhibition hold in check?' })).toBeVisible();
+  await read(page, ({ store }) => store.getState().setSpeed(500));
+  await page.getByRole('button', { name: 'Run experiment' }).tap();
+  await expect(page.getByText(/With inhibition at 25%, excitatory cells fired at/)).toBeVisible();
+  // The scene stays visible above the sheet.
+  const sheet = (await page.locator('.setup').boundingBox())!;
+  expect(sheet.y).toBeGreaterThan(200);
+});
+
+test('keeps a selected cell visible above the inspector sheet', async ({ page }) => {
+  await open(page);
+  await read(page, ({ store }) => {
+    const s = store.getState();
+    s.select({ kind: 'cell', id: s.assets!.circuit.cells.find((c) => c.label === 'L5E-14')!.id });
+  });
+  await expect(page.getByRole('heading', { name: 'L5E-14' })).toBeVisible();
+  const spot = (): Promise<{ x: number; y: number }> =>
+    page.evaluate(() => {
+      const { store, viewport } = (window as never as { neurograph: never }).neurograph as {
+        store: { getState(): { selection: { id: number }; assets: { circuit: { cells: { soma: { x: number; y: number; z: number } }[] } } } };
+        viewport: { camera: { matrixWorldInverse: { elements: number[] }; projectionMatrix: { elements: number[] } } };
+      };
+      const s = store.getState();
+      const { soma } = s.assets.circuit.cells[s.selection.id];
+      const mul = (e: number[], [x, y, z, w]: number[]) => [0, 1, 2, 3].map((r) => e[r] * x + e[r + 4] * y + e[r + 8] * z + e[r + 12] * w);
+      const p = mul(viewport.camera.projectionMatrix.elements, mul(viewport.camera.matrixWorldInverse.elements, [soma.x, soma.y, soma.z, 1]));
+      return { x: ((p[0] / p[3]) * 0.5 + 0.5) * innerWidth, y: (0.5 - (p[1] / p[3]) * 0.5) * innerHeight };
+    });
+  const sheet = (await page.locator('.side').boundingBox())!;
+  await expect.poll(async () => (await spot()).y).toBeLessThan(sheet.y - 20);
+  const at = await spot();
+  expect(at.y).toBeGreaterThan(66);
+  expect(at.x).toBeGreaterThan(20);
+  expect(at.x).toBeLessThan(370);
+});
+
+test('works on a phone held sideways', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await open(page);
+  expect(await litShare(page, { x: 270, y: 60, width: 320, height: 150 })).toBeGreaterThan(0.08);
+  await page.getByRole('button', { name: 'Experiment' }).tap();
+  const sheet = (await page.locator('.setup').boundingBox())!;
+  expect(sheet.x).toBeGreaterThan(400);
+  // The slice moves over to the part of the screen that is still free.
+  await expect.poll(() => litShare(page, { x: 100, y: 60, width: 300, height: 150 })).toBeGreaterThan(0.08);
+});
