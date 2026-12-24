@@ -44,8 +44,11 @@ test('runs the evoked response and reports what was measured', async ({ page }) 
   }
   const digest = await read(page, ({ store }) => store.getState().session!.test.fingerprint);
   expect(digest).toBe(here.test.fingerprint);
+  // Ask the second run itself. Until the next frame is drawn, the clock on screen still shows the end of the first.
+  const run = (): Promise<number[]> => read(page, ({ store }) => [store.getState().revision, store.getState().session!.head]);
+  const [first] = await run();
   await page.getByRole('button', { name: 'Run again' }).click();
-  await expect(page.locator('.clock-time')).toHaveText('260.0', { timeout: 30_000 });
+  await expect.poll(run, { timeout: 30_000 }).toEqual([first + 1, evoked.duration * 10]);
   expect(await read(page, ({ store }) => store.getState().session!.test.fingerprint)).toBe(digest);
 
   await page.getByRole('button', { name: 'Repeat with 20 noise seeds' }).click();

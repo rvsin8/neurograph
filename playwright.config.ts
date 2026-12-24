@@ -15,7 +15,9 @@ export default defineConfig({
     // Fail fast when a control is missing.
     actionTimeout: 12_000,
     baseURL: `http://localhost:${PORT}`,
-    launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] },
+    // Software rendering for WebGL alone. With --use-angle=swiftshader the browser draws everything that way,
+    // and a second page may wait half a minute for its first frame.
+    launchOptions: { args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] },
     contextOptions: { reducedMotion: 'reduce' },
   },
   projects: [

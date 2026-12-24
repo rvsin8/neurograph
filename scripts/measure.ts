@@ -63,7 +63,7 @@ declare const window: { neurograph: Handle };
 const server = spawn(process.execPath, ['scripts/serve.ts', String(PORT)], { stdio: 'ignore' });
 const browser = await chromium.launch({
   headless: !gpu,
-  args: gpu ? ['--enable-gpu', '--ignore-gpu-blocklist'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
+  args: gpu ? ['--enable-gpu', '--ignore-gpu-blocklist'] : ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
 });
 
 async function watch(name: string, width: number, height: number, dpr: number, touch: boolean): Promise<void> {
