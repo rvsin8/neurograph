@@ -37,7 +37,7 @@ Playback normally shows 10 simulated milliseconds per second. That is 100 steps,
 | Frame time, 95th percentile | 483–510 ms | 250–262 ms |
 | Resolution it settled on, per side | 70–85% | 48–85% |
 
-At two to six frames per second the simulation still runs at the right speed and gives the same spikes, because it does not depend on frames.
+At two to six frames per second the spikes are the same, but playback falls behind: a frame moves a run by at most 0.1 s of playing time, so that nothing is skipped. The status line says so, and the clock shows the time that really passed.
 
 ## GPU memory
 

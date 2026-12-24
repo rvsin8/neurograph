@@ -1,6 +1,6 @@
 # Screenshots
 
-From the production build at high quality, with the default circuit and noise. Nothing is retouched. Desktop is 1440 × 900 at 2×, the phone 390 × 844 at 3×. All were drawn by a software renderer.
+From the production build at high quality, with the default circuit and noise. Nothing is retouched. Desktop is 1440 × 900 at 2×, the phone 390 × 844 at 3×. All were drawn by a software renderer, with the clock advanced as at 60 frames per second.
 
 ## Desktop
 

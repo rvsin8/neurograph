@@ -19,13 +19,20 @@ function frame(now: number): void {
   for (const l of listeners) l(now);
 }
 
+/** A hidden page gets no frames, and the time it was away was not spent playing. */
+function forgetGap(): void {
+  last = 0;
+}
+
 export function startClock(): () => void {
   if (!handle) {
     last = 0;
     handle = requestAnimationFrame(frame);
+    document.addEventListener('visibilitychange', forgetGap);
   }
   return () => {
     cancelAnimationFrame(handle);
+    document.removeEventListener('visibilitychange', forgetGap);
     handle = 0;
   };
 }

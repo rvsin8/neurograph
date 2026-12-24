@@ -40,7 +40,7 @@ Behind the newest state the playhead replays the recording. At the newest state 
 
 If you act on the circuit while looking at an earlier moment, that moment becomes the present. The session restores the last checkpoint before it (one is kept every 25 ms), steps forward to it, which reproduces the original trajectory bit for bit, and drops what came after. The interface says how much was dropped.
 
-A tick honours at most 100 ms of wall time and computes at most 600 steps. A hidden tab does not leap ahead when it returns, and a slow machine falls behind instead of freezing.
+A tick moves the playhead by at most 100 ms of wall time and computes at most 600 steps. Below ten frames per second a run therefore plays in slow motion instead of skipping or freezing. The status line then says *Running as fast as this device allows*, and the clock beside the play button keeps counting the time that really passed. A hidden tab waits.
 
 ## Two circuits
 
@@ -106,6 +106,7 @@ Repeats over 20 noise seeds run in a second worker, so the view stays responsive
 |---|---|
 | Equal seeds give equal runs, on published fingerprints | `engine`, `numerics` |
 | 144, 60, 24 or an erratic number of frames per second give the same spikes | `playback` |
+| Simulated and real time are told apart, on a slow machine as well | `playback`, `clock` |
 | Stimulation drives the chosen cells, for the chosen time | `session`, `state` |
 | Reset reproduces the run | `session`, `state` |
 | Cutting or scaling a connection changes only its synapses | `engine`, `session` |

@@ -108,15 +108,30 @@ describe('transport', () => {
     expect(p.view).toBeCloseTo(600, 6);
   });
 
-  it('does not jump after a hidden tab, and lags instead of freezing when overloaded', () => {
-    const p = start(100);
-    p.tick(60000);
+  it('plays in slow motion when frames are slow, says so, and still tells the real time', () => {
+    const p = start(10);
+    play(p, 4000, () => 400);
+    expect(p.elapsed).toBeCloseTo(4000, 6);
     expect(p.time).toBeCloseTo(10, 6);
+    expect(p.lagging).toBe(true);
+    // One long frame among short ones is a hiccup, not a slow machine.
+    const q = start(10);
+    play(q, 1000, () => 16);
+    q.tick(250);
+    expect(q.lagging).toBe(false);
+  });
+
+  it('does not jump after a long gap, and lags instead of freezing when overloaded', () => {
+    const p = start(100);
+    p.tick(3_600_000);
+    expect(p.time).toBeCloseTo(10, 6);
+    expect(p.elapsed).toBeLessThan(10_000);
     const q = start(5000);
     q.tick(100);
-    expect(q.lagging).toBe(true);
     expect(q.session.head).toBe(MAX_STEPS);
     expect(q.view).toBe(MAX_STEPS);
+    play(q, 1000, () => 100);
+    expect(q.lagging).toBe(true);
   });
 });
 

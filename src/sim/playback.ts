@@ -1,8 +1,10 @@
 import { DT } from './circuit/build.ts';
 import type { Session } from './session.ts';
 
-/** Longest wall-clock gap honoured in one tick, ms. Keeps a hidden tab from jumping. */
+/** Most wall-clock time that moves the playhead in one tick, ms. Slower frames play in slow motion, so nothing is skipped. */
 const MAX_GAP = 100;
+/** A longer gap is a machine that slept, not a frame, ms */
+const ASLEEP = 5000;
 /** Most steps computed in one tick, so a slow machine lags instead of freezing. */
 export const MAX_STEPS = 600;
 
@@ -24,8 +26,8 @@ export class Playback {
   stopAt: number | null = null;
   /** Wall-clock milliseconds spent playing since the last reset */
   elapsed = 0;
-  /** True when the last tick could not keep up with the requested speed */
-  lagging = false;
+  /** Share of the requested speed lost over the last second or so, 0..1 */
+  private lost = 0;
 
   constructor(session: Session, speed = 10) {
     this.session = session;
@@ -42,13 +44,23 @@ export class Playback {
     return this.view > this.session.head - 1;
   }
 
+  /** True when the device cannot draw or compute as fast as was asked. */
+  get lagging(): boolean {
+    return this.lost > 0.2;
+  }
+
   /** Advance by a slice of wall-clock time. Returns true if the playhead moved. */
   tick(wallMs: number): boolean {
     if (!this.playing) return false;
-    const dt = Math.min(Math.max(wallMs, 0), MAX_GAP);
-    if (dt === 0) return false;
-    this.elapsed += dt;
-    this.moveTo(this.view + (dt * this.speed) / 1000 / DT);
+    const wall = Math.min(Math.max(wallMs, 0), ASLEEP);
+    if (wall === 0) return false;
+    this.elapsed += wall;
+    const asked = (wall * this.speed) / 1000 / DT;
+    const due = asked * Math.min(1, MAX_GAP / wall);
+    // Recorded states are there already. Only new ones take time to compute.
+    const able = Math.min(due, Math.max(0, this.session.head - this.view) + MAX_STEPS);
+    this.lost += (1 - able / asked - this.lost) * Math.min(1, wall / 1000);
+    this.moveTo(this.view + due);
     return true;
   }
 
@@ -61,7 +73,6 @@ export class Playback {
     }
     // Summing frame times leaves rounding error, which must not cost a step.
     const need = Math.ceil(next - 1e-6) - this.session.head;
-    this.lagging = need > MAX_STEPS;
     if (need > 0) this.session.advance(Math.min(need, MAX_STEPS));
     this.view = Math.max(Math.min(next, this.session.head), this.session.tail);
   }
@@ -102,6 +113,6 @@ export class Playback {
   reset(): void {
     this.view = 0;
     this.elapsed = 0;
-    this.lagging = false;
+    this.lost = 0;
   }
 }
