@@ -15,7 +15,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test --trace off"
+    "test:e2e": "playwright test --trace off",
+    "validate": "node scripts/validate.ts --convergence",
+    "measure": "node scripts/measure.ts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

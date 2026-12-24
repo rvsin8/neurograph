@@ -123,12 +123,10 @@ function Rig({ insets, still }: { insets: Insets; still: boolean }) {
   const size = useThree((s) => s.size);
   const camera = useThree((s) => s.camera) as PerspectiveCamera;
   const shift = useRef<{ x: number; y: number } | null>(null);
-  const placed = useRef(false);
 
   useEffect(() => {
     const c = ref.current;
-    if (!c || placed.current) return;
-    placed.current = true;
+    if (!c) return;
     c.mouseButtons.wheel = 16; // dolly
     const p = overview(size.width, size.height, insets);
     void c.setLookAt(...posePosition(p), ...p.target, false);
@@ -253,6 +251,14 @@ function Output({ data, boutonScale, marks, backdrop, samples, onReady }: Output
   const eye = useMemo(() => ({ now: new Matrix4(), before: new Matrix4(), inverse: new Matrix4(), target: new Vector3() }), []);
 
   useEffect(() => () => pipeline.dispose(), [pipeline]);
+  useEffect(() => {
+    // One frame is several passes: count them together.
+    gl.info.autoReset = false;
+    viewport.renderer = gl;
+    return () => {
+      viewport.renderer = null;
+    };
+  }, [gl]);
 
   useFrame((_, delta) => {
     const lab = useLab.getState();
@@ -299,7 +305,9 @@ function Output({ data, boutonScale, marks, backdrop, samples, onReady }: Output
       const dist = camera.position.distanceTo(eye.target);
       u.uHaze.value.set(Math.max(0, dist - Math.min(dist * 0.35, 230)), 0.00165, 0, 0);
       backdrop.uniforms.uInverse.value = eye.inverse.copy(eye.now).invert();
+      gl.info.reset();
       pipeline.render(scene, camera);
+      viewport.drawn++;
       if (!l.ready) {
         l.ready = true;
         onReady?.();

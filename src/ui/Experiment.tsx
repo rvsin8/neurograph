@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { POPULATIONS } from '../sim/cells.ts';
 import type { Circuit } from '../sim/circuit/build.ts';
 import { EXPERIMENTS, type ExperimentId, type Table } from '../sim/experiments.ts';
@@ -10,7 +10,7 @@ import { useLab } from '../state/store.ts';
 import { Button, Disclosure, Icon, Slider } from './controls.tsx';
 import { num, signed } from './format.ts';
 import { useSampled } from './live.tsx';
-import { NARROW } from './media.ts';
+import { NARROW, STILL } from './media.ts';
 
 export const EXPERIMENT_TABS: { id: ExperimentId | null; label: string }[] = [
   { id: 'evoked', label: 'Evoked response' },
@@ -67,6 +67,37 @@ interface Progress {
 }
 const NOTHING: Progress = { started: false, table: null, finding: '', manual: false };
 
+/** True while a sticky footer is held at the end of its scroller, with content behind it. */
+function usePinned() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [pinned, setPinned] = useState(false);
+  useEffect(() => {
+    const el = ref.current!;
+    // A held footer stands one pixel past the edge (see the style sheet), so it is never wholly in view.
+    const watch = new IntersectionObserver(([e]) => setPinned(e.intersectionRatio < 1 && e.boundingClientRect.bottom > e.rootBounds!.bottom), {
+      root: el.closest('.scroller'),
+      threshold: [0, 1],
+    });
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, []);
+  return [ref, pinned] as const;
+}
+
+/** Brings the outcome of a run into view once, when the run reaches its end. */
+function useOutcome(finding: string, playing: boolean) {
+  const ref = useRef<HTMLDivElement>(null);
+  const due = useRef(false);
+  useEffect(() => {
+    if (playing && !finding) due.current = true;
+    else if (!playing && finding && due.current) {
+      due.current = false;
+      ref.current?.scrollIntoView({ block: 'nearest', behavior: matchMedia(STILL).matches ? 'auto' : 'smooth' });
+    }
+  }, [finding, playing]);
+  return ref;
+}
+
 function Running({ id }: { id: ExperimentId }) {
   const e = EXPERIMENTS[id];
   const values = useLab((s) => s.values[id]);
@@ -88,6 +119,8 @@ function Running({ id }: { id: ExperimentId }) {
     160,
     NOTHING,
   );
+  const [footer, pinned] = usePinned();
+  const outcome = useOutcome(progress.finding, playing);
 
   return (
     <>
@@ -108,15 +141,17 @@ function Running({ id }: { id: ExperimentId }) {
           />
         ))}
       </div>
-      <div className="row">
+      <div ref={footer} className="run-row" data-pinned={pinned || undefined}>
         <Button kind="primary" onClick={run}>
           {progress.started ? 'Run again' : 'Run experiment'}
         </Button>
       </div>
-      <div className="results" aria-live="polite">
-        {progress.finding && !playing && !progress.manual && <p className="finding">{progress.finding}</p>}
+      <div ref={outcome} className="outcome">
+        <div className="results" aria-live="polite">
+          {progress.finding && !playing && !progress.manual && <p className="finding">{progress.finding}</p>}
+        </div>
+        {progress.table && <Results table={progress.table} caption={`${id === 'inhibition' ? 'After the change' : 'Mean rate per cell, Hz'}${progress.manual ? ' (this run includes changes you made by hand)' : ''}`} latency={id === 'evoked'} />}
       </div>
-      {progress.table && <Results table={progress.table} caption={`${id === 'inhibition' ? 'After the change' : 'Mean rate per cell, Hz'}${progress.manual ? ' (this run includes changes you made by hand)' : ''}`} latency={id === 'evoked'} />}
       {progress.finding && !progress.manual && <Replicates id={id} />}
       <Disclosure title="Method and limits">
         <dl className="prose">
@@ -244,11 +279,17 @@ function PathwayMatrix({ circuit, pre, post, scale }: { circuit: Circuit; pre: n
   const type = (i: number): string => POPULATIONS[i].short.split(' ')[1];
   return (
     <div className="matrix-block">
-      <p id="matrix-label">Pathway to change</p>
       <table className="matrix" aria-labelledby="matrix-label">
+        <colgroup>
+          <col />
+          <col />
+          <col span={n} />
+        </colgroup>
         <thead>
           <tr>
-            <td colSpan={2} />
+            <td colSpan={2} rowSpan={2} id="matrix-label" className="matrix-label">
+              Pathway to change
+            </td>
             <th scope="colgroup" colSpan={3}>
               to L2/3
             </th>
@@ -260,7 +301,6 @@ function PathwayMatrix({ circuit, pre, post, scale }: { circuit: Circuit; pre: n
             </th>
           </tr>
           <tr>
-            <td colSpan={2} />
             {POPULATIONS.map((p, j) => (
               <th key={p.key} scope="col">
                 {type(j)}

@@ -24,7 +24,7 @@ import { SceneLabels } from './SceneLabels.tsx';
 import { SimulationPanel } from './SimulationPanel.tsx';
 import { TabBar } from './TabBar.tsx';
 import { useKeyboard } from './keyboard.ts';
-import { COMPACT, NARROW, useMedia } from './media.ts';
+import { COMPACT, NARROW, STILL, useMedia } from './media.ts';
 
 const World = dynamic(() => import('../render/World.tsx'), { ssr: false });
 
@@ -39,7 +39,7 @@ const never = (): (() => void) => () => {};
 export function Lab() {
   const compact = useMedia(COMPACT);
   const narrow = useMedia(NARROW);
-  const still = useMedia('(prefers-reduced-motion: reduce)');
+  const still = useMedia(STILL);
   // Known only in the browser, and fixed for the life of the page.
   const device = useSyncExternalStore(never, deviceQuality, () => null);
   const quality = device?.quality;

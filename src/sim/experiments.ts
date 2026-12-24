@@ -150,7 +150,7 @@ export const EXPERIMENTS: Record<ExperimentId, Experiment> = {
   connectivity: {
     id: 'connectivity',
     title: 'Connectivity perturbation',
-    question: 'Which pathway carries the response from one layer to the next?',
+    question: 'Which pathway carries the response between layers?',
     initial: 'Every cell starts at rest, followed by 200 ms of discarded background activity. The chosen pathway is rescaled at time zero.',
     protocol: 'Both circuits receive the same layer 4 current step at 100 ms. Only the test circuit has the pathway changed.',
     measures: 'Rates are averages per cell over the 60 ms that follow the start of the current.',
@@ -212,7 +212,8 @@ export const EXPERIMENTS: Record<ExperimentId, Experiment> = {
       const t = popRates(s.rec, s.circuit, a, b)[v.post];
       const c = popRates(s.ctl, s.circuit, a, b)[v.post];
       const { pre, post } = { pre: POPULATIONS[v.pre].name, post: POPULATIONS[v.post].name };
-      return `With ${pre} to ${post} at ${v.scale}%, ${post} cells fired at ${t.toFixed(1)} Hz instead of ${c.toFixed(1)} Hz in the 60 ms after the input.`;
+      const state = v.scale === 0 ? 'cut' : `at ${v.scale}%`;
+      return `With the ${pre} to ${post} connections ${state}, ${post} cells fired at ${t.toFixed(1)} Hz instead of ${c.toFixed(1)} Hz in the 60 ms after the input.`;
     },
   },
 

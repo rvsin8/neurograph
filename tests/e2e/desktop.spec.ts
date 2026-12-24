@@ -56,6 +56,25 @@ test('switches experiments, and their controls change the model', async ({ page 
   expect(await read(page, ({ store }) => store.getState().session!.plan.length)).toBe(0);
 });
 
+test('keeps the run button in reach and brings the outcome into view', async ({ page }) => {
+  // A laptop window, too short for the whole panel.
+  await page.setViewportSize({ width: 1440, height: 780 });
+  await open(page, '?experiment=connectivity');
+  const start = page.getByRole('button', { name: 'Run experiment' });
+  await expect(start).toBeInViewport({ ratio: 1 });
+  // Nothing of the panel shows through beside or below the held button.
+  await expect(page.locator('.run-row[data-pinned]')).toBeVisible();
+  const row = (await page.locator('.run-row').boundingBox())!;
+  const on = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.className, [row.x + row.width - 12, row.y + row.height / 2]);
+  expect(on).toBe('run-row');
+
+  await read(page, ({ store }) => store.getState().setSpeed(500));
+  await start.click();
+  await expect(page.getByText(/connections cut, L2\/3 pyramidal cells fired at/)).toBeInViewport({ ratio: 1, timeout: 20_000 });
+  await expect(page.getByRole('row', { name: /^All inhibitory/ })).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.run-row[data-pinned]')).toHaveCount(0);
+});
+
 test('orbits, zooms and returns to the overview', async ({ page }) => {
   await open(page);
   const pose = () => read(page, ({ viewport: v }) => [v.controls!.azimuthAngle, v.controls!.distance]);
@@ -177,8 +196,9 @@ test('fits every window size, with the scene never squeezed out', async ({ page 
   for (const [width, height] of [[1920, 1080], [1280, 720], [1024, 768], [900, 700]]) {
     await page.setViewportSize({ width, height });
     await expect(page.locator('.side')).toBeVisible();
-    const wide = await page.evaluate(() => [...document.querySelectorAll('.dock *, .menu *, .side, .setup')].filter((e) => e.getBoundingClientRect().right > innerWidth + 0.5).map((e) => e.className || e.tagName));
-    expect(wide, `${width} px`).toEqual([]);
+    // Polled, because media queries settle a frame after the window has changed.
+    const wide = (): Promise<string[]> => page.evaluate(() => [...document.querySelectorAll('.dock *, .menu *, .side, .setup')].filter((e) => e.getBoundingClientRect().right > innerWidth + 0.5).map((e) => e.className || e.tagName));
+    await expect.poll(wide, { message: `${width} px` }).toEqual([]);
     const free = await page.evaluate(() => document.querySelector('.side')!.getBoundingClientRect().left - (document.querySelector('.setup .scroller')?.getBoundingClientRect().right ?? 0));
     expect(free, `${width} px`).toBeGreaterThan(480);
   }

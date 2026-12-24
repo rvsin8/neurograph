@@ -3,6 +3,7 @@ import { fitDistance, FOV, overview, type Insets, type Pose } from '../render/vi
 import { goTo, viewport } from '../render/viewport.ts';
 import { SLICE } from '../sim/cells.ts';
 import { useLab } from '../state/store.ts';
+import { STILL } from './media.ts';
 
 /**
  * Interface margins the scene is centred between, kept current by `Lab`.
@@ -10,7 +11,7 @@ import { useLab } from '../state/store.ts';
  */
 export const layout: { insets: Insets; compact: boolean; frame: boolean } = { insets: { top: 0, right: 0, bottom: 0, left: 0 }, compact: false, frame: false };
 
-const still = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still = (): boolean => matchMedia(STILL).matches;
 
 export type Preset = 'slice' | 'front' | 'pia' | 'edge';
 
