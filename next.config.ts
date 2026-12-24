@@ -5,9 +5,11 @@ const config: NextConfig = {
   // A static export can be hosted anywhere and opened offline once loaded.
   output: 'export',
   reactStrictMode: true,
-  agentRules: false,
   devIndicators: false,
-  // Relative asset URLs let the export run from a sub-path.
+  // Keep the toolchain from writing its own files into the repository.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
+  // Set when the export is served from somewhere other than the site root.
   assetPrefix: process.env.NEUROGRAPH_ASSET_PREFIX || undefined,
 };
 

@@ -384,11 +384,13 @@ export function buildCircuit(seed: number): Circuit {
     growSpanningTree(nodes, carriers, A.sign > 0 ? 0.32 : 0.26);
     const axon = refineTree(nodes, new Rng(seed, 4000 + id), {
       step: 6.5,
-      tipRadius: 0.42,
+      tipRadius: 0.32,
       power: 0.2,
-      maxRadius: 0.95,
-      wander: A.sign > 0 ? 2.1 : 1.6,
-      sweep: 0.22,
+      maxRadius: 0.68,
+      wander: A.sign > 0 ? 2.6 : 2,
+      sweep: 0.3,
+      rough: 0.06,
+      beads: 0,
       sites: mine.length,
       avoid: avoid(id),
       self: { ...A.soma, r: A.radius + 2 },

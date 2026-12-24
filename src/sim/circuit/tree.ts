@@ -162,6 +162,10 @@ export interface RefineOptions {
   /** How sharply side branches leave their parent, 0 = direct, 1 = tangential */
   sweep: number;
   sites: number;
+  /** Relative variation of calibre along a branch */
+  rough: number;
+  /** Chance per node of a swelling. Interneuron dendrites are characteristically beaded. */
+  beads: number;
   /** Pushes a point out of any obstacle it lands in */
   avoid?: (x: number, y: number, z: number) => Vec3 | null;
   /** The tree's own soma: branches that return to it are kept outside */
@@ -379,6 +383,9 @@ export function refineTree(nodes: GrowNode[], rng: Rng, o: RefineOptions): Tree 
     paths.push(attach, first, X.length - first);
   }
 
+  relax(X, Y, Z, P, R, S, siteNode, o);
+  roughen(R, P, S, rng, o);
+
   let length = 0;
   for (let i = 1; i < X.length; i++) length += S[i] - S[P[i]];
 
@@ -396,6 +403,77 @@ export function refineTree(nodes: GrowNode[], rng: Rng, o: RefineOptions): Tree 
     length,
     tips: tips[0],
   };
+}
+
+const RELAX_PASSES = 20;
+
+/**
+ * Relax the fitted curves so that branches bend like living neurites, not
+ * wire. Each node moves toward the average of its neighbours, which rounds off
+ * corners and opens T-junctions into Y-shaped forks. Synapses, tips and the
+ * exits from the soma stay where they are, and path lengths are measured again
+ * afterwards because conduction delays depend on them.
+ */
+function relax(X: number[], Y: number[], Z: number[], P: number[], R: number[], S: number[], siteNode: Int32Array, o: RefineOptions): void {
+  const n = X.length;
+  const fixed = new Uint8Array(n).fill(1);
+  for (let i = 1; i < n; i++) fixed[P[i]] = 0; // everything that has a child may move
+  fixed[0] = 1;
+  const collar = o.self ? o.self.r * 1.2 : 9;
+  for (let i = 1; i < n; i++) if (S[i] < collar) fixed[i] = 1;
+  for (const s of siteNode) if (s >= 0) fixed[s] = 1;
+
+  const weight = new Float64Array(n);
+  for (let i = 1; i < n; i++) weight[P[i]] += R[i] * R[i];
+  const cx = new Float64Array(n);
+  const cy = new Float64Array(n);
+  const cz = new Float64Array(n);
+  for (let pass = 0; pass < RELAX_PASSES; pass++) {
+    cx.fill(0);
+    cy.fill(0);
+    cz.fill(0);
+    for (let i = 1; i < n; i++) {
+      const p = P[i];
+      const w = (R[i] * R[i]) / weight[p]; // thick daughters steer the fork
+      cx[p] += X[i] * w;
+      cy[p] += Y[i] * w;
+      cz[p] += Z[i] * w;
+    }
+    for (let i = n - 1; i > 0; i--) {
+      if (fixed[i]) continue;
+      const p = P[i];
+      let x = X[i] * 0.5 + (X[p] + cx[i]) * 0.25;
+      let y = Y[i] * 0.5 + (Y[p] + cy[i]) * 0.25;
+      let z = Z[i] * 0.5 + (Z[p] + cz[i]) * 0.25;
+      const out = o.avoid?.(x, y, z);
+      if (out) {
+        x = out.x;
+        y = out.y;
+        z = out.z;
+      }
+      X[i] = x;
+      Y[i] = y;
+      Z[i] = z;
+    }
+  }
+  for (let i = 1; i < n; i++) {
+    const p = P[i];
+    const dx = X[i] - X[p];
+    const dy = Y[i] - Y[p];
+    const dz = Z[i] - Z[p];
+    S[i] = S[p] + Math.sqrt(dx * dx + dy * dy + dz * dz);
+  }
+}
+
+/** Give calibre the irregularity of real branches: slow variation plus beads. */
+function roughen(R: number[], P: number[], S: number[], rng: Rng, o: RefineOptions): void {
+  const e = new Float64Array(R.length);
+  for (let i = 1; i < R.length; i++) {
+    e[i] = 0.62 * e[P[i]] + 0.78 * rng.normal();
+    const u = e[i] > 2 ? 2 : e[i] < -2 ? -2 : e[i];
+    R[i] *= 1 + o.rough * u;
+    if (S[i] > 34 && rng.next() < o.beads) R[i] *= rng.range(1.4, 1.85);
+  }
 }
 
 /** Uniform direction within a polar band about +y (cosines given). */

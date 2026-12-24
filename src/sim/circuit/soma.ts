@@ -65,6 +65,34 @@ export function somaDistance(f: SomaField, x: number, y: number, z: number): num
   return d;
 }
 
+/**
+ * Stems that can influence the field anywhere within `reach` of a point.
+ *
+ * The smooth minimum has compact support, so a stem whose distance exceeds the
+ * nearest primitive by more than the blend width contributes exactly nothing.
+ */
+export function nearbyStems(f: SomaField, x: number, y: number, z: number, reach: number, scratch: Float64Array): number[] {
+  const m = f.stems.length / 8;
+  let nearest = bodyDistance(f, x, y, z);
+  for (let i = 0; i < m; i++) {
+    const d = taperedCapsule(x, y, z, f.stems, i * 8);
+    scratch[i] = d;
+    if (d < nearest) nearest = d;
+  }
+  const limit = nearest + 2 * reach + f.radius * BLEND;
+  const out: number[] = [];
+  for (let i = 0; i < m; i++) if (scratch[i] < limit) out.push(i * 8);
+  return out;
+}
+
+/** `somaDistance` restricted to a precomputed set of stems. */
+export function somaDistanceNear(f: SomaField, stems: number[], x: number, y: number, z: number): number {
+  let d = bodyDistance(f, x, y, z);
+  const k = f.radius * BLEND;
+  for (let i = 0; i < stems.length; i++) d = smin(d, taperedCapsule(x, y, z, f.stems, stems[i]), k);
+  return d;
+}
+
 /** How far past the soma surface the blended stems extend, micrometres. */
 export const STEM_REACH = 13;
 
@@ -79,17 +107,21 @@ export function buildSomaField(type: Morphology, center: Vec3, radius: number, t
       let py = center.y;
       let pz = center.z;
       let pr = Math.min(radius * 0.4, t.radius[first] * 2.6);
+      let from = 0;
       for (let i = first; i < first + count; i++) {
         const reach = t.path[i];
+        const done = reach > radius + STEM_REACH || i === first + count - 1;
+        if (!done && reach - from < 6) continue;
+        from = reach;
         const u = Math.min(1, reach / (radius + STEM_REACH));
-        // Swells near the body, meets the drawn tube at its own calibre.
-        const r = t.radius[i] * (1.02 + 1.15 * (1 - u) * (1 - u));
+        // Swells near the body, then slips inside the drawn tube at its far end.
+        const r = t.radius[i] * (done ? 0.92 : 1 + 1.1 * (1 - u) * (1 - u));
         stems.push(px, py, pz, pr, t.x[i], t.y[i], t.z[i], r);
         px = t.x[i];
         py = t.y[i];
         pz = t.z[i];
         pr = r;
-        if (reach > radius + STEM_REACH) break;
+        if (done) break;
       }
     }
   }

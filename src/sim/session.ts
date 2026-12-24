@@ -39,6 +39,8 @@ export class Session {
   /** Interventions scheduled for a later step */
   pending: Intervention[] = [];
   epochs: WeightEpoch[] = [];
+  /** The protocol this run was started with */
+  plan: Intervention[] = [];
   private checkpoints: Checkpoint[] = [];
   private settled: Snapshot | null = null;
 
@@ -87,7 +89,8 @@ export class Session {
     this.rec.begin(this.test);
     this.ctl.begin(this.control);
     this.log = [];
-    this.pending = plan.slice().sort((a, b) => a.at - b.at);
+    this.plan = plan.slice().sort((a, b) => a.at - b.at);
+    this.pending = this.plan.slice();
     this.checkpoints = [];
     this.epochs = [];
     this.noteWeights();
@@ -154,7 +157,8 @@ export class Session {
    * Discard everything after `step` and continue from exactly that state.
    *
    * The state is recovered by restoring the nearest checkpoint and stepping
-   * forward again, which reproduces the original trajectory bit for bit.
+   * forward again, which reproduces the original trajectory bit for bit. The
+   * protocol stays in force; interventions made by hand after `step` are gone.
    */
   branch(step: number): void {
     const target = Math.max(this.tail, Math.min(Math.round(step), this.head));
@@ -164,7 +168,7 @@ export class Session {
     this.checkpoints = this.checkpoints.filter((q) => q.step <= c.step);
     const replay = this.log.filter((iv) => iv.at >= c.step && iv.at < target);
     this.log = this.log.filter((iv) => iv.at < target);
-    this.pending = [];
+    this.pending = this.plan.filter((iv) => iv.at >= target);
     this.epochs = this.epochs.filter((e, i) => i === 0 || e.step < target);
     this.test.restore(c.test);
     this.control.restore(c.control);

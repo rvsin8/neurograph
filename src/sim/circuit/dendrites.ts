@@ -39,11 +39,11 @@ export const SOMA_RADIUS: Record<Morphology, number> = {
 };
 
 const REFINE: Record<Morphology, Omit<RefineOptions, 'sites'>> = {
-  'pyramid-tufted': { step: 5, tipRadius: 0.5, power: 0.56, maxRadius: 3.1, wander: 0.4, sweep: 0.3 },
-  'pyramid-small': { step: 4.5, tipRadius: 0.46, power: 0.56, maxRadius: 2.3, wander: 0.5, sweep: 0.3 },
-  stellate: { step: 4.5, tipRadius: 0.44, power: 0.56, maxRadius: 1.8, wander: 0.55, sweep: 0.3 },
-  basket: { step: 4.5, tipRadius: 0.42, power: 0.6, maxRadius: 1.7, wander: 0.35, sweep: 0.35 },
-  martinotti: { step: 4.5, tipRadius: 0.42, power: 0.6, maxRadius: 1.7, wander: 0.4, sweep: 0.35 },
+  'pyramid-tufted': { step: 5, tipRadius: 0.5, power: 0.56, maxRadius: 3.1, wander: 0.55, sweep: 0.4, rough: 0.08, beads: 0 },
+  'pyramid-small': { step: 4.5, tipRadius: 0.46, power: 0.56, maxRadius: 2.3, wander: 0.65, sweep: 0.4, rough: 0.08, beads: 0 },
+  stellate: { step: 4.5, tipRadius: 0.44, power: 0.56, maxRadius: 1.8, wander: 0.7, sweep: 0.4, rough: 0.08, beads: 0 },
+  basket: { step: 4.5, tipRadius: 0.42, power: 0.6, maxRadius: 1.7, wander: 0.5, sweep: 0.4, rough: 0.07, beads: 0.17 },
+  martinotti: { step: 4.5, tipRadius: 0.42, power: 0.6, maxRadius: 1.7, wander: 0.55, sweep: 0.4, rough: 0.07, beads: 0.17 },
 };
 
 /** Stems leave the soma in evenly spread directions within a polar band. */
