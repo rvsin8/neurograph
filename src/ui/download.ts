@@ -5,5 +5,6 @@ export function download(name: string, text: string, type = 'text/plain'): void 
   a.href = url;
   a.download = name;
   a.click();
-  URL.revokeObjectURL(url);
+  // Some browsers fetch the data only after this function has returned.
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }

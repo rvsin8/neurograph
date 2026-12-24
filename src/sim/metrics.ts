@@ -81,8 +81,9 @@ export function recruitment(rec: Recorder, circuit: Circuit, a: number, b: numbe
 }
 
 /**
- * Golomb-Rinzel synchrony of membrane potential, 0 (independent) to 1 (locked):
- * the variance of the population mean over the mean of the single-cell variances.
+ * Synchrony of membrane potential, 0 (independent) to 1 (locked), after Golomb
+ * and Rinzel (1994): the square root of the variance of the population mean over
+ * the mean of the single-cell variances.
  */
 export function synchrony(rec: Recorder, cells: number[], a: number, b: number): number {
   const f0 = Math.max(rec.firstFrame, Math.ceil(a / FRAME_STEPS));

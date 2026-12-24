@@ -4,7 +4,7 @@ import type { LabActions, LabState } from '../../src/state/store.ts';
 type Store = { getState(): LabState & LabActions };
 interface Handle {
   store: Store;
-  viewport: { controls: { distance: number; azimuthAngle: number; polarAngle: number } | null; camera: { position: { x: number; y: number; z: number } } | null };
+  viewport: { scale: number; drawn: number; controls: { distance: number; azimuthAngle: number; polarAngle: number } | null; camera: { position: { x: number; y: number; z: number } } | null };
 }
 
 /** The live application state, for checking that a control reached the model. */

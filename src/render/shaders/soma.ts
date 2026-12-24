@@ -43,15 +43,17 @@ void main() {
   vec3 V = toEye / dist;
   vec3 N = normalize(vNormal);
 
+  // Out along a dendrite the surface takes on the look of the tube it runs into.
+  float stem = smoothstep(0.21, 0.36, vBake.z);
   float height;
   float detail = smoothstep(2.2, 8., uPixels / dist);
-  N = relief(vWorld, N, detail, 1.9, height);
-  float ambient = vBake.x * mix(1., 0.7 + 0.6 * height, detail);
+  N = relief(vWorld, N, detail, mix(1.9, 1.05, stem), height);
+  float ambient = vBake.x * mix(1., mix(0.7 + 0.6 * height, 0.74 + 0.52 * height, stem), detail);
   vec3 lit = tissue(N, V, uTissue * (1. + 0.45 * vCell.y), ambient, vBake.y) + spotlight(N, V, uTissue, vCell.y);
 
   float facing = clamp(dot(N, V), 0., 1.);
   float core = exp(-vBake.z * 1.6);
-  vec3 emit = vEmit * (0.22 + 0.78 * facing * facing) * mix(0.55, 1.25, core);
+  vec3 emit = vEmit * mix((0.22 + 0.78 * facing * facing) * mix(0.55, 1.25, core), (0.35 + 0.65 * facing) * 0.91, stem);
 
   float seen = mix(0.16, 1., vCell.x);
   float h = haze(dist);

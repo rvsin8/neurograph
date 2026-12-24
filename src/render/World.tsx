@@ -91,6 +91,7 @@ function Tissue({ assets, insets, quality, still, onReady }: { assets: Assets } 
         marks={meshes.markers.getAttribute('aMark') as InstancedBufferAttribute}
         backdrop={materials.backdrop}
         samples={quality.samples}
+        adaptive={quality.adaptive}
         onReady={onReady}
       />
     </>
@@ -236,11 +237,12 @@ interface OutputProps {
   marks: InstancedBufferAttribute;
   backdrop: { uniforms: Record<string, { value: unknown }> };
   samples: number;
+  adaptive: boolean;
   onReady?: () => void;
 }
 
 /** Copies recorded state to the GPU and draws. Runs last in every frame. */
-function Output({ data, boutonScale, marks, backdrop, samples, onReady }: OutputProps) {
+function Output({ data, boutonScale, marks, backdrop, samples, adaptive, onReady }: OutputProps) {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const camera = useThree((s) => s.camera) as PerspectiveCamera;
@@ -283,7 +285,7 @@ function Output({ data, boutonScale, marks, backdrop, samples, onReady }: Output
     dirty = present(data, marks.array as Float32Array, lab, Math.min(delta, 0.1)) || dirty;
     if (dirty) marks.needsUpdate = true;
 
-    if (l.drawn) scale.sample(delta * 1000);
+    if (adaptive && l.drawn) scale.sample(delta * 1000);
     const w = Math.max(2, Math.round(gl.domElement.width * scale.value));
     const h = Math.max(2, Math.round(gl.domElement.height * scale.value));
     if (w !== l.w || h !== l.h) {
@@ -308,6 +310,7 @@ function Output({ data, boutonScale, marks, backdrop, samples, onReady }: Output
       gl.info.reset();
       pipeline.render(scene, camera);
       viewport.drawn++;
+      viewport.scale = scale.value;
       if (!l.ready) {
         l.ready = true;
         onReady?.();

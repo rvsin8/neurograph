@@ -11,9 +11,11 @@ export interface Quality {
   maxDpr: number;
   /** Triangles in a bouton: subdivision level of an octahedron */
   bouton: number;
+  /** Trade resolution for speed when frames run long */
+  adaptive: boolean;
 }
 
-const QUALITY: Record<Tier, Omit<Quality, 'tier' | 'detail'>> = {
+const QUALITY: Record<Tier, Omit<Quality, 'tier' | 'detail' | 'adaptive'>> = {
   low: { samples: 2, maxDpr: 1.5, bouton: 1 },
   medium: { samples: 4, maxDpr: 2, bouton: 1 },
   high: { samples: 4, maxDpr: 2, bouton: 2 },
@@ -53,19 +55,22 @@ export function chooseTier(d: Device): Tier {
   return 'high';
 }
 
-export function qualityFor(tier: Tier): Quality {
-  return { tier, detail: DETAIL[tier], ...QUALITY[tier] };
+export function qualityFor(tier: Tier, adaptive = true): Quality {
+  return { tier, detail: DETAIL[tier], adaptive, ...QUALITY[tier] };
 }
 
 let settled: { quality: Quality; supported: boolean } | null = null;
 
-/** Quality for this device, decided once. `?quality=` in the address overrides it. */
+/**
+ * Quality for this device, decided once. `?quality=` in the address overrides
+ * it and also holds the resolution: who asks for a quality by name gets it.
+ */
 export function deviceQuality(): { quality: Quality; supported: boolean } {
   if (settled) return settled;
   const device = inspectDevice();
   const wish = new URLSearchParams(location.search).get('quality');
-  const tier = wish !== null && Object.hasOwn(DETAIL, wish) ? (wish as Tier) : chooseTier(device);
-  settled = { quality: qualityFor(tier), supported: device.gpu !== null };
+  const asked = wish !== null && Object.hasOwn(DETAIL, wish);
+  settled = { quality: qualityFor(asked ? (wish as Tier) : chooseTier(device), !asked), supported: device.gpu !== null };
   return settled;
 }
 

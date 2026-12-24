@@ -56,7 +56,7 @@ line('fonts', weigh('.woff2'));
 
 interface Handle {
   store: { getState(): Record<string, never> & { run(): void; pause(): void; setSpeed(v: number): void; setCircuitSeed(v: number): void; status: string; playing: boolean } };
-  viewport: { drawn: number; renderer: { info: { memory: { geometries: number; textures: number }; render: { calls: number; triangles: number } } } };
+  viewport: { drawn: number; scale: number; renderer: { info: { memory: { geometries: number; textures: number }; render: { calls: number; triangles: number } } } };
 }
 declare const window: { neurograph: Handle };
 
@@ -100,10 +100,11 @@ async function watch(name: string, width: number, height: number, dpr: number, t
     }
     gaps.sort((a, b) => a - b);
     const { calls, triangles } = viewport.renderer.info.render;
-    return { drawn: viewport.drawn - from, median: gaps[gaps.length >> 1], p95: gaps[Math.floor(gaps.length * 0.95)], calls, triangles };
+    return { scale: viewport.scale, drawn: viewport.drawn - from, median: gaps[gaps.length >> 1], p95: gaps[Math.floor(gaps.length * 0.95)], calls, triangles };
   });
   const cost = (await script()) - before;
   line('frame time, playing, median / p95', `${seen.median.toFixed(1)} / ${seen.p95.toFixed(1)} ms`);
+  line('resolution it settled on', `${Math.round(seen.scale * 100)}% of full, per side`);
   line('script time per drawn frame', `${(cost / seen.drawn).toFixed(2)} ms`);
   line('per frame', `${seen.calls} draw calls, ${(seen.triangles / 1000).toFixed(0)}k triangles`);
 

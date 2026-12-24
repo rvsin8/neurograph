@@ -1,7 +1,7 @@
 import type { BufferGeometry } from 'three';
 import type { Circuit } from '../sim/circuit/build.ts';
 import type { Occlusion } from './geometry/occlusion.ts';
-import { TubeBuilder } from './geometry/neurites.ts';
+import { roundCorners, TubeBuilder } from './geometry/neurites.ts';
 import { tubeGeometry } from './meshes.ts';
 
 /**
@@ -47,6 +47,7 @@ export function wiringGeometry(c: Circuit, cell: number, light: Occlusion, only:
         pr.push(t.radius[m] * 1.15 + 0.05);
         ps.push(t.path[m]);
       }
+      roundCorners(px, py, pz, pr, ps);
       b.sweep(pre, px, py, pz, pr, ps, 1);
     }
   }

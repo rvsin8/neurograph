@@ -17,7 +17,8 @@ export interface SomaMesh {
  * Mesh every cell body with naive surface nets over its distance field.
  *
  * Because soma, dendrite stems and axon hillock are one smooth-blended field,
- * the surface flows from body into branch with no seam to hide.
+ * the surface flows from the body into each branch. A few micrometres out it
+ * slips inside the tube drawn along that branch, which takes over from there.
  */
 export function buildSomata(c: Circuit, occ: Occlusion, voxel: number): SomaMesh {
   const position: number[] = [];

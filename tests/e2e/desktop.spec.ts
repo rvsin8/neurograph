@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises';
+import type { Locator } from '@playwright/test';
 import { expect, litShare, open, overlap, read, test, type Box } from './lab.ts';
 
 const time = (): string => window.document.querySelector('.clock-time')!.textContent!;
@@ -188,6 +190,33 @@ test('a link restores the whole set-up', async ({ page }) => {
   await open(page, '?circuit=7&noise=41&experiment=inhibition&scale=60');
   await expect(page.getByRole('tab', { name: 'Inhibition' })).toHaveAttribute('aria-selected', 'true');
   expect(await read(page, ({ store }) => [store.getState().noiseSeed, store.getState().session!.plan[0]])).toMatchObject([41, { kind: 'inhibition', scale: 0.6 }]);
+});
+
+test('saves the run and the morphology as files that can be read back', async ({ page }) => {
+  const saved = async (button: Locator): Promise<{ name: string; text: string }> => {
+    const [file] = await Promise.all([page.waitForEvent('download'), button.click()]);
+    return { name: file.suggestedFilename(), text: await readFile(await file.path(), 'utf8') };
+  };
+  await open(page);
+  await read(page, ({ store }) => {
+    store.getState().playback!.skipTo(1500);
+    store.getState().sync();
+  });
+  await page.getByRole('navigation', { name: 'Panels' }).getByRole('button', { name: 'Simulation' }).click();
+  const run = await saved(page.getByRole('button', { name: 'Download this run (JSON)' }));
+  expect(run.name).toBe('neurograph-evoked-circuit7-noise1.json');
+  const record = JSON.parse(run.text);
+  expect(record).toMatchObject({ format: 'neurograph-run-1', circuitSeed: 7, noiseSeed: 1, simulatedMs: 150 });
+  expect(record.fingerprint.test).toBe(await read(page, ({ store }) => store.getState().session!.test.fingerprint));
+  expect(record.spikes.test.cell).toEqual(await read(page, ({ store }) => store.getState().session!.rec.spikeCell));
+
+  await read(page, ({ store }) => store.getState().select({ kind: 'cell', id: 3 }));
+  await page.getByText('Anatomy', { exact: true }).click();
+  const shape = await saved(page.getByRole('button', { name: 'Download morphology (SWC)' }));
+  expect(shape.name).toBe('L23E-04.swc');
+  const rows = shape.text.split('\n').filter((l) => l && !l.startsWith('#')).map((l) => l.split(' ').map(Number));
+  expect(rows.length).toBeGreaterThan(500);
+  expect(rows.every(([id, , , , , , parent], i) => id === i + 1 && parent < id)).toBe(true);
 });
 
 test('fits every window size, with the scene never squeezed out', async ({ page }) => {

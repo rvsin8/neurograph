@@ -12,9 +12,21 @@ export interface SomaField {
   pyramid: boolean;
   /** Capsules: ax ay az ra bx by bz rb */
   stems: Float64Array;
+  /** Neurite each capsule belongs to. Those of one neurite follow each other. */
+  neurite: Uint8Array;
 }
 
+/** Widest blend between two surfaces, as a share of the soma radius */
 const BLEND = 0.42;
+
+/**
+ * Blend width at a given distance from the body. Generous where neurites leave
+ * it, slight farther out, where it would only thicken and web them.
+ */
+function blendAt(f: SomaField, body: number): number {
+  const t = body < 1 ? 0 : body > 11 ? 1 : (body - 1) / 10;
+  return f.radius * BLEND * (1 - 0.85 * t * t * (3 - 2 * t));
+}
 
 /** Smooth minimum (quadratic, Quilez). */
 function smin(a: number, b: number, k: number): number {
@@ -59,10 +71,7 @@ export function bodyDistance(f: SomaField, x: number, y: number, z: number): num
 }
 
 export function somaDistance(f: SomaField, x: number, y: number, z: number): number {
-  let d = bodyDistance(f, x, y, z);
-  const k = f.radius * BLEND;
-  for (let o = 0; o < f.stems.length; o += 8) d = smin(d, taperedCapsule(x, y, z, f.stems, o), k);
-  return d;
+  return somaDistanceNear(f, Array.from(f.neurite, (_, i) => i * 8), x, y, z);
 }
 
 /**
@@ -85,11 +94,18 @@ export function nearbyStems(f: SomaField, x: number, y: number, z: number, reach
   return out;
 }
 
-/** `somaDistance` restricted to a precomputed set of stems. */
+/** `somaDistance` restricted to a precomputed set of stems, in ascending order. */
 export function somaDistanceNear(f: SomaField, stems: number[], x: number, y: number, z: number): number {
   let d = bodyDistance(f, x, y, z);
-  const k = f.radius * BLEND;
-  for (let i = 0; i < stems.length; i++) d = smin(d, taperedCapsule(x, y, z, f.stems, stems[i]), k);
+  const k = blendAt(f, d);
+  for (let i = 0; i < stems.length; ) {
+    // Capsules of one neurite meet at equal radii. Blending them with each
+    // other would raise a knuckle at every joint.
+    const id = f.neurite[stems[i] / 8];
+    let own = Infinity;
+    for (; i < stems.length && f.neurite[stems[i] / 8] === id; i++) own = Math.min(own, taperedCapsule(x, y, z, f.stems, stems[i]));
+    d = smin(d, own, k);
+  }
   return d;
 }
 
@@ -98,9 +114,12 @@ export const STEM_REACH = 13;
 
 export function buildSomaField(type: Morphology, center: Vec3, radius: number, trees: Tree[]): SomaField {
   const stems: number[] = [];
+  const neurite: number[] = [];
+  let id = -1;
   for (const t of trees) {
     for (let p = 0; p < t.paths.length; p += 3) {
       if (t.paths[p] !== 0) continue; // only paths that start at the root
+      id++;
       const first = t.paths[p + 1];
       const count = t.paths[p + 2];
       let px = center.x;
@@ -113,10 +132,13 @@ export function buildSomaField(type: Morphology, center: Vec3, radius: number, t
         const done = reach > radius + STEM_REACH || i === first + count - 1;
         if (!done && reach - from < 6) continue;
         from = reach;
-        const u = Math.min(1, reach / (radius + STEM_REACH));
-        // Swells near the body, then slips inside the drawn tube at its far end.
-        const r = t.radius[i] * (done ? 0.92 : 1 + 1.1 * (1 - u) * (1 - u));
+        // Swells toward the body. About 8 um out it slips inside the tube that
+        // is drawn along the branch, so the two surfaces meet without a step,
+        // and at 12 um it has no surface left.
+        const s = Math.min(STEM_REACH, Math.max(0, reach - radius));
+        const r = t.radius[i] * (1.95 - s * (0.05 + 0.009 * s));
         stems.push(px, py, pz, pr, t.x[i], t.y[i], t.z[i], r);
+        neurite.push(id);
         px = t.x[i];
         py = t.y[i];
         pz = t.z[i];
@@ -125,7 +147,7 @@ export function buildSomaField(type: Morphology, center: Vec3, radius: number, t
       }
     }
   }
-  return { center, radius, pyramid: type.startsWith('pyramid'), stems: Float64Array.from(stems) };
+  return { center, radius, pyramid: type.startsWith('pyramid'), stems: Float64Array.from(stems), neurite: Uint8Array.from(neurite) };
 }
 
 /** Walk outward from the soma centre along a direction until the body surface. */

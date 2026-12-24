@@ -31,6 +31,20 @@ test('a lost graphics context keeps the recording and can be recovered', async (
   expect(await read(page, ({ store }) => [store.getState().session!.head, store.getState().session!.test.fingerprint])).toEqual([1400, digest]);
 });
 
+test('lowers the resolution when frames run long, unless a quality was asked for', async ({ page }) => {
+  const play = async (query: string): Promise<{ frame: number; scale: number }> => {
+    await open(page, query);
+    await read(page, ({ store }) => store.getState().run());
+    const from = await read(page, ({ viewport }) => viewport.drawn);
+    await page.waitForTimeout(3000);
+    return { frame: 3000 / Math.max(1, (await read(page, ({ viewport }) => viewport.drawn)) - from), scale: await read(page, ({ viewport }) => viewport.scale) };
+  };
+  const auto = await play('');
+  test.skip(auto.frame < 30, 'This machine draws fast enough even without a GPU.');
+  expect(auto.scale).toBeLessThan(1);
+  expect((await play('?quality=low')).scale).toBe(1);
+});
+
 test.describe('with motion allowed', () => {
   test.use({ contextOptions: { reducedMotion: 'no-preference' } });
 

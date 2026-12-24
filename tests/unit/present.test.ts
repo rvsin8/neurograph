@@ -73,6 +73,7 @@ describe('quality', () => {
     expect(chooseTier(device({ gpu: 'Google SwiftShader' }))).toBe('low');
     expect(chooseTier(device({ cores: 2 }))).toBe('low');
     expect(qualityFor('high').detail.spines).toBeGreaterThan(qualityFor('low').detail.spines);
+    expect([qualityFor('low').adaptive, qualityFor('low', false).adaptive]).toEqual([true, false]);
   });
 
   /** Frame time when `fixed` ms do not depend on resolution and `fill` ms do. */
