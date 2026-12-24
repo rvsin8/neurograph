@@ -3,8 +3,9 @@
 import { useState, type FormEvent } from 'react';
 import { DT } from '../sim/circuit/build.ts';
 import { useLab } from '../state/store.ts';
-import { shareLink } from '../state/share.ts';
+import { runRecord, shareLink } from '../state/share.ts';
 import { Button, Slider } from './controls.tsx';
+import { download } from './download.ts';
 import { pace } from './format.ts';
 import { Live } from './live.tsx';
 
@@ -60,6 +61,10 @@ export function SimulationPanel() {
       setCopied(link);
     }
   };
+  const save = (): void => {
+    const s = useLab.getState();
+    download(`neurograph-${s.experiment ?? 'free'}-circuit${s.circuitSeed}-noise${s.noiseSeed}.json`, JSON.stringify(runRecord(s)), 'application/json');
+  };
   return (
     <>
       <SpeedSlider />
@@ -86,6 +91,7 @@ export function SimulationPanel() {
       <div className="row">
         <Button onClick={reset}>Return to time zero</Button>
         <Button onClick={() => void copy()}>Copy link to this set-up</Button>
+        <Button onClick={save}>Download this run (JSON)</Button>
       </div>
       <p role="status" className="note">
         {copied}

@@ -9,8 +9,8 @@ import { viewport } from '../render/viewport.ts';
 import type { BuildMessage, BuildRequest } from '../render/worker.ts';
 import { startClock } from '../state/clock.ts';
 import { decodeSetup } from '../state/share.ts';
-import { useLab, type Panel } from '../state/store.ts';
-import { layout } from './camera.ts';
+import { useLab, type Panel, type Selection } from '../state/store.ts';
+import { frameSelection, layout, revealSelection } from './camera.ts';
 import { Button, PanelHeader } from './controls.tsx';
 import { DisplayPanel } from './DisplayPanel.tsx';
 import { Dock } from './Dock.tsx';
@@ -24,7 +24,7 @@ import { SceneLabels } from './SceneLabels.tsx';
 import { SimulationPanel } from './SimulationPanel.tsx';
 import { TabBar } from './TabBar.tsx';
 import { useKeyboard } from './keyboard.ts';
-import { useMedia } from './media.ts';
+import { COMPACT, NARROW, useMedia } from './media.ts';
 
 const World = dynamic(() => import('../render/World.tsx'), { ssr: false });
 
@@ -37,7 +37,8 @@ type SceneState = 'drawing' | 'visible' | 'unsupported' | 'lost' | 'broken';
 const never = (): (() => void) => () => {};
 
 export function Lab() {
-  const compact = useMedia('(max-width: 899px)');
+  const compact = useMedia(COMPACT);
+  const narrow = useMedia(NARROW);
   const still = useMedia('(prefers-reduced-motion: reduce)');
   // Known only in the browser, and fixed for the life of the page.
   const device = useSyncExternalStore(never, deviceQuality, () => null);
@@ -49,12 +50,13 @@ export function Lab() {
   const status = useLab((s) => s.status);
   const seed = useLab((s) => s.circuitSeed);
   const panel = useLab((s) => s.panel);
-  const setup = useLab((s) => s.setup);
+  // Two side panels would leave no room for the scene on a small window.
+  const setup = useLab((s) => s.setup) && !(narrow && !compact && panel !== 'none');
 
   // One-time start-up: read the link and start the clock.
   useEffect(() => {
     useLab.setState((s) => decodeSetup(new URLSearchParams(location.search), s));
-    if (matchMedia('(max-width: 899px)').matches) useLab.getState().setSetup(false);
+    if (matchMedia(COMPACT).matches) useLab.getState().setSetup(false);
     (window as unknown as { neurograph: unknown }).neurograph = { store: useLab, viewport };
     return startClock();
   }, []);
@@ -88,6 +90,7 @@ export function Lab() {
 
   useKeyboard(() => setFinding(true));
   const { insets, dock, left, right } = useInsets(compact, panel, setup);
+  useFollowSelection(insets);
   const sheet = compact ? (panel !== 'none' ? 'side' : setup ? 'setup' : 'none') : 'none';
 
   return (
@@ -126,17 +129,17 @@ export function Lab() {
       <Menu onFind={() => setFinding(true)} />
 
       <section className="setup" ref={left} aria-label="Experiment" hidden={compact && sheet !== 'setup'}>
-        {!compact && <SetupToggle />}
+        {!compact && <SetupToggle open={setup} />}
         {setup && (
           <div className="scroller">
-            <ExperimentPanel />
+            <ExperimentPanel tabs={compact} />
           </div>
         )}
       </section>
 
       <aside className="side" id="side-panel" ref={right} hidden={panel === 'none'} aria-label={TITLES[panel]}>
         <div className="scroller" key={panel}>
-          <Side panel={panel} />
+          <Side panel={panel} compact={compact} />
         </div>
       </aside>
 
@@ -153,14 +156,14 @@ export function Lab() {
 
 const TITLES: Record<Panel, string> = { none: '', inspect: 'Inspector', simulation: 'Simulation', display: 'View', key: 'What the light means', model: 'The model' };
 
-function Side({ panel }: { panel: Panel }) {
+function Side({ panel, compact }: { panel: Panel; compact: boolean }) {
   if (panel === 'none') return null;
   if (panel === 'inspect') return <Inspector />;
   return (
     <>
       <PanelHeader title={TITLES[panel]} onClose={() => useLab.getState().setPanel('none')} />
       {panel === 'simulation' && <SimulationPanel />}
-      {panel === 'display' && <DisplayPanel />}
+      {panel === 'display' && <DisplayPanel compact={compact} />}
       {panel === 'key' && <KeyPanel />}
       {panel === 'model' && <ModelPanel />}
     </>
@@ -178,9 +181,12 @@ function useInsets(compact: boolean, panel: Panel, setup: boolean) {
       const bottom = dock.current?.offsetHeight ?? 0;
       const l = setup ? (left.current?.getBoundingClientRect() ?? null) : null;
       const r = panel !== 'none' ? (right.current?.getBoundingClientRect() ?? null) : null;
-      const sheet = compact ? Math.max(l?.height ?? 0, r?.height ?? 0) : 0;
+      const open = l ?? r;
+      // Sheets rise from the bottom, or sit at the side on a phone held sideways.
+      const beside = open !== null && open.width < innerWidth * 0.7;
+      const sheet = open && !beside ? open.height : 0;
       const next: Insets = compact
-        ? { top: sheet ? 66 : 92, right: 0, bottom: bottom + sheet, left: 0 }
+        ? { top: innerHeight <= 520 ? 12 : sheet ? 66 : 92, right: beside ? open.width : 0, bottom: bottom + sheet, left: 0 }
         : { top: 72, right: r ? innerWidth - r.left + 8 : 0, bottom, left: l ? l.right + 8 : 0 };
       setInsets((now) => (now.top === next.top && now.right === next.right && now.bottom === next.bottom && now.left === next.left ? now : next));
     };
@@ -195,8 +201,28 @@ function useInsets(compact: boolean, panel: Panel, setup: boolean) {
   }, [compact, panel, setup]);
   useLayoutEffect(() => {
     layout.insets = insets;
-  }, [insets]);
+    layout.compact = compact;
+  }, [insets, compact]);
   return { insets, dock, left, right };
+}
+
+/** Once the inspector has opened, make sure it does not hide what it describes. */
+function useFollowSelection(insets: Insets): void {
+  const selection = useLab((s) => s.selection);
+  const asked = useRef<{ for: Selection | null; at: number }>({ for: null, at: 0 });
+  useEffect(() => {
+    const a = asked.current;
+    if (a.for !== selection) asked.current = { for: selection, at: performance.now() };
+    // The panel takes a moment to be measured. Later layout changes are the
+    // viewer's own business and must not move the camera.
+    if (!selection || performance.now() - asked.current.at > 400) return;
+    if (layout.frame) frameSelection();
+    else revealSelection();
+    const settled = setTimeout(() => {
+      layout.frame = false;
+    }, 400);
+    return () => clearTimeout(settled);
+  }, [selection, insets]);
 }
 
 function Notice() {

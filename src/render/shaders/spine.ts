@@ -1,4 +1,4 @@
-import { ATMOSPHERE, CELL_DATA, HEAD, LIGHTING } from './common.ts';
+import { ATMOSPHERE, CELL_DATA, CUTAWAY, HEAD, LIGHTING } from './common.ts';
 
 /** Spines grow in as the camera approaches, so they never pop. */
 export const spineVertex = /* glsl */ `${HEAD}${CELL_DATA}
@@ -11,6 +11,8 @@ in vec2 aBake;
 uniform mat4 viewMatrix;
 uniform mat4 projectionMatrix;
 uniform vec2 uReach;         // fully grown within x, gone beyond y
+uniform vec3 cameraPosition;
+${CUTAWAY}
 out vec3 vNormal;
 out vec3 vWorld;
 out vec2 vBake;
@@ -22,6 +24,8 @@ void main() {
   vec4 look = texelFetch(uDisplay, ivec2(cell, 0), 0);
   float depth = -(viewMatrix * vec4(aSeat.xyz, 1.)).z;
   float grown = (1. - smoothstep(uReach.x, uReach.y, depth)) * smoothstep(0., 0.2, look.x);
+  // A spine has nothing to sit on where its branch has been thinned.
+  if (look.y < 0.9) grown *= smoothstep(0.75, 1., cutaway(aSeat.xyz, 0.));
   vec3 b = normalize(aDirection);
   vec3 a = normalize(abs(b.y) < 0.9 ? cross(b, vec3(0., 1., 0.)) : cross(b, vec3(1., 0., 0.)));
   vec3 c = cross(a, b);
@@ -50,7 +54,7 @@ void main() {
   float dist = length(toEye);
   vec3 V = toEye / dist;
   vec3 N = normalize(vNormal);
-  vec3 lit = tissue(N, V, uTissue * (1. + 0.45 * vCell.y), vBake.x, vBake.y);
+  vec3 lit = tissue(N, V, uTissue * (1. + 0.45 * vCell.y), vBake.x, vBake.y) + spotlight(N, V, uTissue, vCell.y);
   float h = haze(dist);
   vec3 bg = backdrop(-V);
   float facing = clamp(dot(N, V), 0., 1.);

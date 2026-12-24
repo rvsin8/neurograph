@@ -3,7 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { POPULATIONS } from '../sim/cells.ts';
 import { useLab, type Selection } from '../state/store.ts';
-import { frameSelection } from './camera.ts';
+import { layout } from './camera.ts';
 import { Icon } from './controls.tsx';
 
 interface Entry {
@@ -60,8 +60,8 @@ export function Finder({ onClose }: { onClose: () => void }) {
 
   const choose = (e: Entry | undefined): void => {
     if (!e) return;
+    layout.frame = true;
     useLab.getState().select(e.selection);
-    frameSelection();
     onClose();
   };
 

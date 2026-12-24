@@ -9,20 +9,12 @@ import { toSWC } from '../sim/circuit/swc.ts';
 import { CH } from '../sim/recorder.ts';
 import { useLab } from '../state/store.ts';
 import { Button, Disclosure, Icon, IconButton, Slider, Toggle } from './controls.tsx';
+import { download } from './download.ts';
 import { num } from './format.ts';
 import { Live } from './live.tsx';
 import { CellTraces, PopulationTraces, TraceKey } from './Traces.tsx';
 
 const percent = (v: number): string => `${Math.round(v)}%`;
-
-function download(name: string, text: string): void {
-  const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = name;
-  a.click();
-  URL.revokeObjectURL(url);
-}
 
 function lookAt(points: { x: number; y: number; z: number }[], size: number): void {
   const { controls } = viewport;

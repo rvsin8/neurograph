@@ -43,7 +43,8 @@ export function wiringGeometry(c: Circuit, cell: number, light: Occlusion, only:
         px.push(t.x[m]);
         py.push(t.y[m]);
         pz.push(t.z[m]);
-        pr.push(Math.max(0.7, t.radius[m]));
+        // A little wider than the axon it covers, so the two never flicker.
+        pr.push(t.radius[m] * 1.15 + 0.05);
         ps.push(t.path[m]);
       }
       b.sweep(pre, px, py, pz, pr, ps, 1);

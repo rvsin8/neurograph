@@ -47,7 +47,7 @@ void main() {
   float detail = smoothstep(2.2, 8., uPixels / dist);
   N = relief(vWorld, N, detail, 1.9, height);
   float ambient = vBake.x * mix(1., 0.7 + 0.6 * height, detail);
-  vec3 lit = tissue(N, V, uTissue * (1. + 0.45 * vCell.y), ambient, vBake.y);
+  vec3 lit = tissue(N, V, uTissue * (1. + 0.45 * vCell.y), ambient, vBake.y) + spotlight(N, V, uTissue, vCell.y);
 
   float facing = clamp(dot(N, V), 0., 1.);
   float core = exp(-vBake.z * 1.6);

@@ -1,5 +1,10 @@
 import { useSyncExternalStore } from 'react';
 
+/** Phones, upright or sideways: panels become sheets. Matches the style sheet. */
+export const COMPACT = '(max-width: 899px), (max-height: 520px)';
+/** Room for the scene and one side panel, not two */
+export const NARROW = '(max-width: 1179px)';
+
 export function useMedia(query: string): boolean {
   return useSyncExternalStore(
     (changed) => {

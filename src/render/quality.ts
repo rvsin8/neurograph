@@ -64,7 +64,7 @@ export function deviceQuality(): { quality: Quality; supported: boolean } {
   if (settled) return settled;
   const device = inspectDevice();
   const wish = new URLSearchParams(location.search).get('quality');
-  const tier = wish !== null && wish in DETAIL ? (wish as Tier) : chooseTier(device);
+  const tier = wish !== null && Object.hasOwn(DETAIL, wish) ? (wish as Tier) : chooseTier(device);
   settled = { quality: qualityFor(tier), supported: device.gpu !== null };
   return settled;
 }
@@ -80,10 +80,10 @@ export function deviceQuality(): { quality: Quality; supported: boolean } {
 export class RenderScale {
   static readonly STEPS = [1, 0.85, 0.7, 0.58, 0.48] as const;
   private index = 0;
-  /** Smoothed frame time, ms */
-  private mean = 16;
   private slow = 0;
   private fast = 0;
+  /** Frames since things last ran well: what a drop has to improve on */
+  private streak = { sum: 0, frames: 0 };
   private wait = 4000;
   private sinceClimb = Infinity;
   private trial: { before: number; from: number; frames: number; sum: number } | null = null;
@@ -97,17 +97,22 @@ export class RenderScale {
   sample(frameMs: number): boolean {
     // Tab switches and long pauses say nothing about rendering cost.
     if (!(frameMs > 0) || frameMs > 400) return false;
-    this.mean += (frameMs - this.mean) * 0.08;
     this.sinceClimb += frameMs;
     if (this.trial) return this.judge(frameMs, this.trial);
     this.slow = frameMs > 24 ? this.slow + frameMs : Math.max(0, this.slow - frameMs * 2);
+    if (this.slow === 0) this.streak = { sum: 0, frames: 0 };
+    else {
+      this.streak.sum += frameMs;
+      this.streak.frames++;
+    }
     this.fast = frameMs < 17.8 ? this.fast + frameMs : 0;
     if (!this.settled && this.slow > 320 && this.index < RenderScale.STEPS.length - 1) {
       if (this.sinceClimb < 4000) this.wait *= 2;
-      this.trial = { before: this.mean, from: this.index, frames: 0, sum: 0 };
+      this.trial = { before: this.streak.sum / this.streak.frames, from: this.index, frames: 0, sum: 0 };
       this.index++;
       this.slow = 0;
       this.fast = 0;
+      this.streak = { sum: 0, frames: 0 };
       return true;
     }
     if (this.index > 0 && this.fast > this.wait) {
@@ -127,7 +132,6 @@ export class RenderScale {
     if (t.frames < 20) return false;
     this.trial = null;
     const after = t.sum / (t.frames - 4);
-    this.mean = after;
     if (after < t.before * 0.92 || after < 20) return false;
     this.index = t.from;
     this.settled = true;

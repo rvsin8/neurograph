@@ -54,7 +54,7 @@ void main() {
   vBake = aBake;
   vec3 c = signColor(s);
   vEmit = c * g * 2.5 * vis;
-  vTint = mix(vec3(1.), c * 0.8 + 0.25, 0.35 + 0.65 * focus) * (1. + 1.4 * focus);
+  vTint = mix(vec3(1.), c * 0.8 + 0.25, 0.35 + 0.65 * focus) * (1. + mix(1.4, 0.15, smoothstep(1.5, 6., px)) * focus);
   vSeen = min(1., px / minPx) * mix(0.16, 1., vis);
   gl_Position = projectionMatrix * viewMatrix * vec4(world, 1.);
 }

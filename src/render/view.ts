@@ -44,12 +44,14 @@ export function fitDistance(width: number, height: number, screenW: number, scre
 export function overview(screenW: number, screenH: number, insets: Insets): Pose {
   const portrait = screenW < screenH;
   const yaw = portrait ? 24 : 21;
-  // On a tall screen the slice is allowed to run off both sides.
+  // On a tall screen the slice is allowed to run off both sides, on a very
+  // short one (a phone held sideways) a little off the top and bottom.
   const width = portrait ? SLICE.width * 0.6 : SLICE.width * 0.97;
+  const height = screenH - insets.top - insets.bottom < 300 && !portrait ? SLICE.depth * 0.62 : SLICE.depth * 0.9;
   return {
     target: [0, -SLICE.depth * 0.47, 0],
     yaw,
     pitch: 5,
-    distance: fitDistance(width, SLICE.depth * 0.9, screenW, screenH, insets),
+    distance: fitDistance(width, height, screenW, screenH, insets),
   };
 }

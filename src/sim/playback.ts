@@ -59,7 +59,8 @@ export class Playback {
       this.stopAt = null;
       this.playing = false;
     }
-    const need = Math.ceil(next) - this.session.head;
+    // Summing frame times leaves rounding error, which must not cost a step.
+    const need = Math.ceil(next - 1e-6) - this.session.head;
     this.lagging = need > MAX_STEPS;
     if (need > 0) this.session.advance(Math.min(need, MAX_STEPS));
     this.view = Math.max(Math.min(next, this.session.head), this.session.tail);

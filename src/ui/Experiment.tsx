@@ -10,6 +10,7 @@ import { useLab } from '../state/store.ts';
 import { Button, Disclosure, Icon, Slider } from './controls.tsx';
 import { num, signed } from './format.ts';
 import { useSampled } from './live.tsx';
+import { NARROW } from './media.ts';
 
 export const EXPERIMENT_TABS: { id: ExperimentId | null; label: string }[] = [
   { id: 'evoked', label: 'Evoked response' },
@@ -31,9 +32,15 @@ export function ExperimentTabs() {
   );
 }
 
-export function ExperimentPanel() {
+/** `tabs` puts the choice of experiment in the panel, where the dock has no room for it. */
+export function ExperimentPanel({ tabs }: { tabs: boolean }) {
   const id = useLab((s) => s.experiment);
-  return id ? <Running key={id} id={id} /> : <FreeRun />;
+  return (
+    <>
+      {tabs && <ExperimentTabs />}
+      {id ? <Running key={id} id={id} /> : <FreeRun />}
+    </>
+  );
 }
 
 function FreeRun() {
@@ -297,10 +304,15 @@ function PathwayMatrix({ circuit, pre, post, scale }: { circuit: Circuit; pre: n
   );
 }
 
-export function SetupToggle() {
-  const open = useLab((s) => s.setup);
+/** Folds the experiment panel away. `open` is false while a side panel has taken its room. */
+export function SetupToggle({ open }: { open: boolean }) {
+  const toggle = (): void => {
+    const { setSetup, setPanel } = useLab.getState();
+    if (!open && matchMedia(NARROW).matches) setPanel('none');
+    setSetup(!open);
+  };
   return (
-    <button type="button" className="link setup-toggle" aria-expanded={open} onClick={() => useLab.getState().setSetup(!open)}>
+    <button type="button" className="link setup-toggle" aria-expanded={open} onClick={toggle}>
       <Icon name="back" />
       {open ? 'Hide' : 'Show experiment'}
     </button>

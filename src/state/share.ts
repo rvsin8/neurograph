@@ -1,4 +1,7 @@
 import { EXPERIMENTS, type ExperimentId } from '../sim/experiments.ts';
+import { DT } from '../sim/circuit/build.ts';
+import type { Recorder } from '../sim/recorder.ts';
+import { SETTLE_STEPS } from '../sim/session.ts';
 import type { LabState } from './store.ts';
 
 /** Everything needed to repeat a run, as URL parameters. */
@@ -16,7 +19,7 @@ const seed = (text: string | null, fallback: number): number => {
 /** Read a set-up back, ignoring anything unknown or out of range. */
 export function decodeSetup(q: URLSearchParams, s: Pick<LabState, 'circuitSeed' | 'noiseSeed' | 'experiment' | 'values'>): Pick<LabState, 'circuitSeed' | 'noiseSeed' | 'experiment' | 'values'> {
   const name = q.get('experiment');
-  const experiment = name === 'free' ? null : name && name in EXPERIMENTS ? (name as ExperimentId) : s.experiment;
+  const experiment = name === 'free' ? null : name && Object.hasOwn(EXPERIMENTS, name) ? (name as ExperimentId) : s.experiment;
   const values = { ...s.values };
   if (experiment) {
     const next = { ...values[experiment] };
@@ -35,4 +38,28 @@ export function decodeSetup(q: URLSearchParams, s: Pick<LabState, 'circuitSeed' 
 
 export function shareLink(s: LabState): string {
   return `${location.origin}${location.pathname}?${encodeSetup(s)}`;
+}
+
+const toMs = (step: number): number => Math.round(step * DT * 10) / 10;
+
+/** Everything that went into a run and every spike that came out of it. */
+export function runRecord(s: Pick<LabState, 'circuitSeed' | 'noiseSeed' | 'experiment' | 'values' | 'session'>) {
+  const { session } = s;
+  if (!session) return null;
+  const spikes = (r: Recorder) => ({ cell: [...r.spikeCell], ms: r.spikeStep.map(toMs) });
+  return {
+    format: 'neurograph-run-1',
+    circuitSeed: s.circuitSeed,
+    noiseSeed: s.noiseSeed,
+    stepMs: DT,
+    settledMs: toMs(SETTLE_STEPS),
+    experiment: s.experiment,
+    values: s.experiment ? s.values[s.experiment] : null,
+    simulatedMs: toMs(session.head),
+    recordedFromMs: toMs(session.rec.firstStep),
+    interventions: session.log.map(({ at, ...iv }) => ({ atMs: toMs(at), ...iv, ...('duration' in iv ? { duration: toMs(iv.duration) } : {}) })),
+    fingerprint: { test: session.test.fingerprint, control: session.control.fingerprint },
+    cells: session.circuit.cells.map((c) => c.label),
+    spikes: { test: spikes(session.rec), control: spikes(session.ctl) },
+  };
 }

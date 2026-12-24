@@ -33,6 +33,30 @@ float cellGlow(int cell) {
 }
 `;
 
+/**
+ * Branches of other cells that pass in front of the selected cell body are
+ * thinned to threads, so what was selected can always be seen. Returns the
+ * factor to apply to a radius. Needs `cameraPosition`.
+ */
+export const CUTAWAY = /* glsl */ `
+uniform vec4 uReveal;        // selected cell body, strength
+
+float cutaway(vec3 p, float r) {
+  if (uReveal.w <= 0.) return 1.;
+  vec3 axis = uReveal.xyz - cameraPosition;
+  float len = length(axis);
+  axis /= len;
+  vec3 q = p - cameraPosition;
+  float t = dot(q, axis);
+  // A cone from the eye, 24 um wide at the cell: constant width on screen.
+  float width = 24. * t / len;
+  float gap = length(q - axis * t) - r;
+  float keep = smoothstep(width * 0.7, width * 2.6, gap);
+  float ahead = smoothstep(14., 34., len - t) * step(0., t);
+  return mix(1., max(keep, 0.09), ahead * uReveal.w);
+}
+`;
+
 /** Backdrop and depth haze. Objects dissolve into exactly what is behind them. */
 export const ATMOSPHERE = /* glsl */ `
 uniform vec4 uHaze;          // start distance, density, glow, _
@@ -68,6 +92,12 @@ vec3 tissue(vec3 N, vec3 V, vec3 albedo, float ambient, float key) {
   vec3 H = normalize(uKeyDir + V);
   c += vec3(1.0, 0.96, 0.9) * pow(max(dot(N, H), 0.), 30.) * key * 0.05;
   return c;
+}
+
+/** Extra light on what is selected or pointed at, so it can be found in shadow. */
+vec3 spotlight(vec3 N, vec3 V, vec3 albedo, float emphasis) {
+  float facing = clamp(dot(N, V), 0., 1.);
+  return albedo * emphasis * (0.05 + 0.27 * pow(1. - facing, 2.2));
 }
 
 float hash(vec3 p) {

@@ -81,7 +81,7 @@ function draw({ g, w, h }: Surface): void {
 
 /** Layer boundaries along whichever edge of the slice is leftmost on screen. */
 function ruler(g: CanvasRenderingContext2D, w: number, h: number): void {
-  const { insets } = layout;
+  const { insets, compact } = layout;
   const X = SLICE.width / 2 + 34;
   const Z = SLICE.thickness / 2 + 10;
   let edge: [number, number] | null = null;
@@ -114,7 +114,9 @@ function ruler(g: CanvasRenderingContext2D, w: number, h: number): void {
     g.lineTo(b.x + shift, b.y);
     g.stroke();
   };
-  const ceiling = insets.left > 0 ? 0 : insets.top;
+  // Stay clear of the title block, which sits above the left edge of the slice.
+  const under = Math.min(top.x, bottom.x) + shift - 80 < 380;
+  const ceiling = compact ? insets.top : insets.left === 0 && under ? 154 : 0;
   g.save();
   g.globalAlpha = alpha;
   g.beginPath();

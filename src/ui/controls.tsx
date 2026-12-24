@@ -95,13 +95,14 @@ export function Slider({ label, value, min, max, step, format, onChange, live = 
 }
 
 export function Toggle({ label, detail, checked, onChange }: { label: string; detail?: string; checked: boolean; onChange: () => void }) {
+  const id = useId();
   return (
     <label className="toggle">
-      <input type="checkbox" role="switch" checked={checked} onChange={onChange} />
+      <input type="checkbox" role="switch" aria-labelledby={`${id}-name`} aria-describedby={detail ? `${id}-detail` : undefined} checked={checked} onChange={onChange} />
       <span className="toggle-mark" aria-hidden="true" />
       <span>
-        {label}
-        {detail && <small>{detail}</small>}
+        <span id={`${id}-name`}>{label}</span>
+        {detail && <small id={`${id}-detail`}>{detail}</small>}
       </span>
     </label>
   );

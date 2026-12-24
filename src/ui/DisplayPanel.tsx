@@ -3,6 +3,7 @@
 import { useLab } from '../state/store.ts';
 import { frameSlice, type Preset } from './camera.ts';
 import { Button, Toggle } from './controls.tsx';
+import { TimelineMode } from './Dock.tsx';
 
 const VIEWS: { preset: Preset; label: string }[] = [
   { preset: 'slice', label: 'Whole slice' },
@@ -11,7 +12,7 @@ const VIEWS: { preset: Preset; label: string }[] = [
   { preset: 'edge', label: 'Edge on' },
 ];
 
-export function DisplayPanel() {
+export function DisplayPanel({ compact }: { compact: boolean }) {
   const structure = useLab((s) => s.structure);
   const activity = useLab((s) => s.activity);
   const field = useLab((s) => s.field);
@@ -27,6 +28,12 @@ export function DisplayPanel() {
         <Toggle label="Layer labels" detail="Depth ruler and scale bar" checked={labels} onChange={() => toggleView('labels')} />
         <Toggle label="Control circuit in plots" detail="Grey lines, same noise, no intervention" checked={compare} onChange={() => toggleView('compare')} />
       </div>
+      {compact && (
+        <>
+          <h3>Timeline</h3>
+          <TimelineMode />
+        </>
+      )}
       <h3>Camera</h3>
       <div className="button-grid">
         {VIEWS.map((v) => (

@@ -31,6 +31,21 @@ export function Transport() {
   );
 }
 
+export function TimelineMode() {
+  const mode = useLab((s) => s.timeline);
+  return (
+    <Segments
+      label="Timeline shows"
+      value={mode}
+      options={[
+        { value: 'spikes', label: 'Spikes' },
+        { value: 'rates', label: 'Rates' },
+      ]}
+      onChange={useLab.getState().setTimeline}
+    />
+  );
+}
+
 export function Dock({ compact }: { compact: boolean }) {
   const mode = useLab((s) => s.timeline);
   const compare = useLab((s) => s.compare);
@@ -42,15 +57,7 @@ export function Dock({ compact }: { compact: boolean }) {
         {!compact && (
           <div className="dock-options">
             <SpeedSlider />
-            <Segments
-              label="Timeline shows"
-              value={mode}
-              options={[
-                { value: 'spikes', label: 'Spikes' },
-                { value: 'rates', label: 'Rates' },
-              ]}
-              onChange={useLab.getState().setTimeline}
-            />
+            <TimelineMode />
           </div>
         )}
       </div>
