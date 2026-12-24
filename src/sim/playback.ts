@@ -74,6 +74,13 @@ export class Playback {
     this.view = Math.max(target, this.session.tail);
   }
 
+  /** Compute up to `step` at once and put the playhead there. */
+  skipTo(step: number): void {
+    const need = step - this.session.head;
+    if (need > 0) this.session.advance(need);
+    this.view = Math.max(step, this.session.tail);
+  }
+
   /** Put the playhead on a recorded state. Never computes and never invents. */
   seek(step: number): void {
     this.view = Math.min(Math.max(step, this.session.tail), this.session.head);

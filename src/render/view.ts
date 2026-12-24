@@ -45,7 +45,7 @@ export function overview(screenW: number, screenH: number, insets: Insets): Pose
   const portrait = screenW < screenH;
   const yaw = portrait ? 24 : 21;
   // On a tall screen the slice is allowed to run off both sides.
-  const width = portrait ? SLICE.width * 0.6 : SLICE.width * 0.86;
+  const width = portrait ? SLICE.width * 0.6 : SLICE.width * 0.97;
   return {
     target: [0, -SLICE.depth * 0.47, 0],
     yaw,

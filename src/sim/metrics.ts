@@ -19,6 +19,44 @@ export function popRates(rec: Recorder, circuit: Circuit, a: number, b: number):
   return popCounts(rec, circuit, a, b).map((c, p) => c / POPULATIONS[p].count / span);
 }
 
+/** Time constant of the kernel behind every plotted firing rate, ms */
+export const RATE_TAU = 4;
+
+/**
+ * Firing rate per cell in Hz at each recorded frame in [f0, f1].
+ *
+ * Spikes are smoothed with the alpha kernel t exp(-t / tau) / tau^2, which
+ * looks only backward: the value at a moment never depends on later spikes.
+ */
+export function rateTrace(rec: Recorder, cells: number[], f0: number, f1: number): Float64Array {
+  const warm = Math.ceil((RATE_TAU * 9) / (FRAME_STEPS * DT));
+  const a = Math.max(rec.firstFrame, f0 - warm);
+  const n = f1 - a + 1;
+  const out = new Float64Array(Math.max(0, f1 - f0 + 1));
+  if (n <= 0 || cells.length === 0) return out;
+  const spikes = new Float64Array(n);
+  for (const c of cells) {
+    const list = rec.byCell[c];
+    for (let k = rec.spikesUpTo(c, a * FRAME_STEPS - 1); k < list.length; k++) {
+      const f = Math.floor(list[k] / FRAME_STEPS) + 1 - a;
+      if (f >= n) break;
+      if (f >= 0) spikes[f]++;
+    }
+  }
+  const dt = FRAME_STEPS * DT;
+  const keep = Math.exp(-dt / RATE_TAU);
+  const perSpike = 1000 / (cells.length * RATE_TAU);
+  let x = 0;
+  let y = 0;
+  for (let f = 0; f < n; f++) {
+    // Exact update of a two-stage exponential filter over one frame.
+    y = (y + (x * dt) / RATE_TAU) * keep;
+    x = x * keep + spikes[f] * perSpike;
+    if (f + a >= f0) out[f + a - f0] = y;
+  }
+  return out;
+}
+
 export interface Recruitment {
   /** Fraction of the population that fired at least once in the window */
   fraction: number;

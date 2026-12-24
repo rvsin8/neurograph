@@ -43,7 +43,7 @@ export function wiringGeometry(c: Circuit, cell: number, light: Occlusion, only:
         px.push(t.x[m]);
         py.push(t.y[m]);
         pz.push(t.z[m]);
-        pr.push(Math.max(0.55, t.radius[m] * 0.95));
+        pr.push(Math.max(0.7, t.radius[m]));
         ps.push(t.path[m]);
       }
       b.sweep(pre, px, py, pz, pr, ps, 1);

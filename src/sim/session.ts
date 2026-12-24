@@ -96,13 +96,21 @@ export class Session {
     this.noteWeights();
   }
 
-  /** Schedule an intervention. Times in the past are moved to the next step. */
+  /**
+   * Schedule an intervention. Times in the past are moved to the present, and
+   * whatever is due now takes effect at once, before the next step is computed.
+   */
   apply(iv: Intervention): void {
     const at = Math.max(iv.at, this.head);
     const entry = { ...iv, at };
     let i = this.pending.length;
     while (i > 0 && this.pending[i - 1].at > at) i--;
     this.pending.splice(i, 0, entry);
+    if (at > this.head) return;
+    // The checkpoint must hold the state before the intervention, because
+    // `branch` applies everything logged at or after it again.
+    if (this.head % CHECKPOINT_STEPS === 0) this.checkpoint(this.head);
+    this.applyDue();
   }
 
   /** Advance both arms by a whole number of steps. */
@@ -186,7 +194,7 @@ export class Session {
     this.ctl.truncate(target, this.control);
   }
 
-  /** Total injected current per cell is recorded; this is the schedule behind it. */
+  /** Every current step of this run, applied or still to come. */
   stimuli(): Extract<Intervention, { kind: 'stimulus' }>[] {
     return [...this.log, ...this.pending].filter((iv) => iv.kind === 'stimulus');
   }

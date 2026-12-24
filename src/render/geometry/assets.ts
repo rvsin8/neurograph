@@ -31,7 +31,12 @@ export interface Assets {
   geometry: SceneGeometry;
 }
 
-export function buildGeometry(circuit: Circuit, detail: GeometryDetail): SceneGeometry {
+/** Named stages of the build, in order, for the loading screen */
+export const STAGES = ['Placing cells and wiring synapses', 'Tracing light through the tissue', 'Growing dendrites', 'Growing axons', 'Shaping cell bodies', 'Adding spines'] as const;
+export type OnStage = (stage: number) => void;
+
+export function buildGeometry(circuit: Circuit, detail: GeometryDetail, onStage: OnStage = () => {}): SceneGeometry {
+  onStage(1);
   const occ = new Occlusion(circuit);
   const { synapses: s } = circuit;
   const boutonBake = new Uint8Array(s.count * 2);
@@ -39,18 +44,20 @@ export function buildGeometry(circuit: Circuit, detail: GeometryDetail): SceneGe
     boutonBake[k * 2] = Math.round(255 * occ.ambient(s.x[k], s.y[k], s.z[k]));
     boutonBake[k * 2 + 1] = Math.round(255 * occ.key(s.x[k], s.y[k], s.z[k]));
   }
-  return {
-    dendrites: buildDendrites(circuit, occ, detail),
-    axons: buildAxons(circuit, occ, detail),
-    somata: buildSomata(circuit, occ, detail.voxel),
-    boutonBake,
-    spines: buildSpines(circuit, occ, detail.spines),
-  };
+  onStage(2);
+  const dendrites = buildDendrites(circuit, occ, detail);
+  onStage(3);
+  const axons = buildAxons(circuit, occ, detail);
+  onStage(4);
+  const somata = buildSomata(circuit, occ, detail.voxel);
+  onStage(5);
+  return { dendrites, axons, somata, boutonBake, spines: buildSpines(circuit, occ, detail.spines) };
 }
 
-export function buildAssets(seed: number, detail: GeometryDetail): Assets {
+export function buildAssets(seed: number, detail: GeometryDetail, onStage: OnStage = () => {}): Assets {
+  onStage(0);
   const circuit = buildCircuit(seed);
-  return { circuit, geometry: buildGeometry(circuit, detail) };
+  return { circuit, geometry: buildGeometry(circuit, detail, onStage) };
 }
 
 /** Buffers that can be moved, not copied, out of a worker. */

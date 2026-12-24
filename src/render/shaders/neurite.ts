@@ -31,7 +31,26 @@ flat out vec2 vCell;         // visibility, emphasis
 `;
 
 export const dendriteVertex = /* glsl */ `${HEAD}${CELL_DATA}${VERTEX_BODY}
+uniform vec4 uReveal;        // selected cell body, strength of the cutaway
 out vec3 vEmit;
+
+/**
+ * Branches of other cells that pass in front of the selected cell body are
+ * drawn as threads, so what was selected can always be seen.
+ */
+float cutaway(vec3 p, float r) {
+  vec3 axis = uReveal.xyz - cameraPosition;
+  float len = length(axis);
+  axis /= len;
+  vec3 q = p - cameraPosition;
+  float t = dot(q, axis);
+  // A cone from the eye, 24 um wide at the cell: constant width on screen.
+  float width = 24. * t / len;
+  float gap = length(q - axis * t) - r;
+  float keep = smoothstep(width * 0.75, width * 1.7, gap);
+  float ahead = smoothstep(14., 34., len - t) * step(0., t);
+  return mix(1., max(keep, 0.09), ahead * uReveal.w);
+}
 
 void main() {
   int cell = int(aCell + 0.5);
@@ -41,6 +60,7 @@ void main() {
   float minPx = 0.62;
   float r = aShape.x * max(1., minPx / max(px, 1e-4)) * smoothstep(0., 0.08, look.x);
   if (aShape.x <= 0.) r = 0.;
+  if (uReveal.w > 0. && look.y < 0.9) r *= cutaway(position, r);
   vec3 world = position + aNormal * r;
 
   vec3 V = normalize(cameraPosition - position);
@@ -96,6 +116,7 @@ void main() {
 export const axonVertex = /* glsl */ `${HEAD}${CELL_DATA}${VERTEX_BODY}
 uniform float uVelocity;     // um per ms
 uniform float uStructure;    // 0 hides axons at rest, 1 shows them
+uniform float uEmphasis;     // 1 for the traced wiring of a selected cell
 out float vPulse;
 flat out vec3 vColor;
 
@@ -121,7 +142,7 @@ void main() {
   float rest = aShape.x * uStructure;
   float base = max(rest, aShape.x * pulse) * (1. + 1.5 * pulse);
   float px = base * uPixels / max(depth, 1.);
-  float minPx = mix(0.5, 1.15, pulse);
+  float minPx = max(mix(0.5, 1.15, pulse), 0.8 * uEmphasis);
   float r = base > 0. ? base * max(1., minPx / max(px, 1e-4)) : 0.;
   r *= smoothstep(0., 0.08, look.x);
   if (aShape.x <= 0.) r = 0.;
@@ -167,9 +188,12 @@ void main() {
   float mark = max(vCell.y, uEmphasis);
   vec3 albedo = mix(uTissue, vColor * 0.9 + 0.12, mark * 0.8);
   vec3 lit = tissue(N, V, albedo, vLook.z, vLook.w) * (1. + 1.6 * mark);
+  // Traced wiring must read through a thicket, so it does not sink into shadow.
+  // It stays matte and far below the brightness of a spike.
+  lit = mix(lit, max(lit, albedo * 0.34), uEmphasis);
   float h = haze(dist);
   // Sheer lines at a distance, solid fibres up close.
-  float a = uStructure * vLook.x * mix(mix(1., 0.36, vLook.y), 1., mark) * mix(vCell.x * vCell.x, 1., uEmphasis);
+  float a = uStructure * mix(vLook.x, 1., uEmphasis) * mix(mix(1., 0.36, vLook.y), 1., mark) * mix(vCell.x * vCell.x, 1., uEmphasis);
   float glow = vPulse * vPulse;
   a = max(a, 0.55 * glow);
   bool opaque = a > 0.97;

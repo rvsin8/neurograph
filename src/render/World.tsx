@@ -12,36 +12,49 @@ import { SceneData } from './gpu.ts';
 import { createMaterials, createMeshes, SPINE_REACH } from './meshes.ts';
 import { Picker } from './pick.ts';
 import { Pipeline } from './pipeline.ts';
+import { present, visibleCells } from './present.ts';
+import { RenderScale, type Quality } from './quality.ts';
 import { FOV, fitDistance, overview, posePosition, type Insets } from './view.ts';
 import { viewport } from './viewport.ts';
 import { wiringGeometry } from './wiring.ts';
 
 export interface WorldProps {
   insets: Insets;
+  quality: Quality;
+  /** Skip camera flourishes */
+  still: boolean;
   onReady?: () => void;
+  onLost?: () => void;
 }
 
-export default function World({ insets, onReady }: WorldProps) {
+export default function World({ insets, quality, still, onReady, onLost }: WorldProps) {
   const assets = useLab((s) => s.assets);
   return (
     <Canvas
       className="world"
-      dpr={[1, 2]}
+      dpr={[1, quality.maxDpr]}
       flat
       linear
       gl={{ antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' }}
       camera={{ fov: FOV, near: 6, far: 9000 }}
+      onCreated={({ gl }) => {
+        gl.domElement.addEventListener('webglcontextlost', (e) => {
+          e.preventDefault();
+          // Unmounting loses the context on purpose; only report real losses.
+          if (gl.domElement.isConnected) onLost?.();
+        });
+      }}
     >
-      {assets && <Tissue key={assets.circuit.seed} assets={assets} insets={insets} onReady={onReady} />}
+      {assets && <Tissue key={assets.circuit.seed} assets={assets} insets={insets} quality={quality} still={still} onReady={onReady} />}
     </Canvas>
   );
 }
 
-function Tissue({ assets, insets, onReady }: { assets: Assets; insets: Insets; onReady?: () => void }) {
+function Tissue({ assets, insets, quality, still, onReady }: { assets: Assets } & Omit<WorldProps, 'onLost'>) {
   const { circuit, geometry } = assets;
   const data = useMemo(() => new SceneData(circuit), [circuit]);
   const materials = useMemo(() => createMaterials(data.uniforms), [data]);
-  const meshes = useMemo(() => createMeshes(circuit, geometry, 2), [circuit, geometry]);
+  const meshes = useMemo(() => createMeshes(circuit, geometry, quality.bouton), [circuit, geometry, quality.bouton]);
   const light = useMemo(() => new Occlusion(circuit), [circuit]);
   const selection = useLab((s) => s.selection);
   const cell = selection?.kind === 'cell' ? selection.id : null;
@@ -59,7 +72,7 @@ function Tissue({ assets, insets, onReady }: { assets: Assets; insets: Insets; o
 
   return (
     <>
-      <Rig insets={insets} />
+      <Rig insets={insets} still={still} />
       <Pointer assets={assets} />
       <mesh geometry={meshes.dendrites} material={materials.dendrite} frustumCulled={false} renderOrder={0} />
       <mesh geometry={meshes.somata} material={materials.soma} frustumCulled={false} renderOrder={0} />
@@ -77,6 +90,7 @@ function Tissue({ assets, insets, onReady }: { assets: Assets; insets: Insets; o
         boutonScale={meshes.boutons.getAttribute('aScale') as InstancedBufferAttribute}
         marks={meshes.markers.getAttribute('aMark') as InstancedBufferAttribute}
         backdrop={materials.backdrop}
+        samples={quality.samples}
         onReady={onReady}
       />
     </>
@@ -101,12 +115,14 @@ function Spines({ geometries, material }: { geometries: BufferGeometry[]; materi
   );
 }
 
+const SMOOTH = 0.32;
+
 /** Camera: damped orbit, bounded so the tissue cannot be lost. */
-function Rig({ insets }: { insets: Insets }) {
+function Rig({ insets, still }: { insets: Insets; still: boolean }) {
   const ref = useRef<CameraControlsImpl>(null);
   const size = useThree((s) => s.size);
   const camera = useThree((s) => s.camera) as PerspectiveCamera;
-  const shift = useRef({ x: 0, y: 0 });
+  const shift = useRef<{ x: number; y: number } | null>(null);
   const placed = useRef(false);
 
   useEffect(() => {
@@ -116,7 +132,24 @@ function Rig({ insets }: { insets: Insets }) {
     c.mouseButtons.wheel = 16; // dolly
     const p = overview(size.width, size.height, insets);
     void c.setLookAt(...posePosition(p), ...p.target, false);
-  }, [insets, size]);
+    if (still) return;
+    // Settle into the opening view from a little further out.
+    void c.setLookAt(...posePosition({ ...p, yaw: p.yaw + 15, pitch: p.pitch + 7, distance: p.distance * 1.24 }), ...p.target, false);
+    c.smoothTime = 1.15;
+    void c.setLookAt(...posePosition(p), ...p.target, true);
+    const calm = (): void => {
+      c.smoothTime = SMOOTH;
+    };
+    c.addEventListener('controlstart', calm);
+    const timer = setTimeout(calm, 5000);
+    return () => {
+      clearTimeout(timer);
+      c.removeEventListener('controlstart', calm);
+      calm();
+    };
+    // Runs once per circuit. Later changes of size or layout must not move the camera.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     viewport.controls = ref.current;
@@ -131,8 +164,8 @@ function Rig({ insets }: { insets: Insets }) {
     // Slide the optical centre into the uncovered part of the screen.
     const tx = (insets.left - insets.right) / 2;
     const ty = (insets.top - insets.bottom) / 2;
-    const k = 1 - Math.exp(-Math.min(dt, 0.1) * 7);
-    const s = shift.current;
+    const s = (shift.current ??= { x: tx, y: ty });
+    const k = still ? 1 : 1 - Math.exp(-Math.min(dt, 0.1) * 7);
     s.x += (tx - s.x) * k;
     s.y += (ty - s.y) * k;
     if (Math.abs(tx - s.x) < 0.05) s.x = tx;
@@ -140,7 +173,7 @@ function Rig({ insets }: { insets: Insets }) {
     camera.setViewOffset(size.width, size.height, -s.x, -s.y, size.width, size.height);
   }, -1);
 
-  return <CameraControls ref={ref} makeDefault smoothTime={0.32} draggingSmoothTime={0.1} minDistance={70} maxDistance={4200} minPolarAngle={0.5} maxPolarAngle={2.5} />;
+  return <CameraControls ref={ref} makeDefault smoothTime={SMOOTH} draggingSmoothTime={0.1} minDistance={70} maxDistance={4200} minPolarAngle={0.4} maxPolarAngle={2.6} />;
 }
 
 /** Hover and selection. */
@@ -154,7 +187,9 @@ function Pointer({ assets }: { assets: Assets }) {
     let down: { x: number; y: number; t: number } | null = null;
     const pick = (e: PointerEvent | MouseEvent, slop: number): number | null => {
       const r = el.getBoundingClientRect();
-      return picker.at(e.clientX - r.left, e.clientY - r.top, r.width, r.height, camera, () => true, slop);
+      const lab = useLab.getState();
+      const shown = lab.isolated ? visibleCells(lab) : null;
+      return picker.at(e.clientX - r.left, e.clientY - r.top, r.width, r.height, camera, (id) => !shown || shown.has(id), slop);
     };
     const move = (e: PointerEvent): void => {
       if (e.pointerType !== 'mouse' || e.buttons) return;
@@ -202,18 +237,20 @@ interface OutputProps {
   boutonScale: InstancedBufferAttribute;
   marks: InstancedBufferAttribute;
   backdrop: { uniforms: Record<string, { value: unknown }> };
+  samples: number;
   onReady?: () => void;
 }
 
 /** Copies recorded state to the GPU and draws. Runs last in every frame. */
-function Output({ data, boutonScale, marks, backdrop, onReady }: OutputProps) {
+function Output({ data, boutonScale, marks, backdrop, samples, onReady }: OutputProps) {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const camera = useThree((s) => s.camera) as PerspectiveCamera;
   const controls = useThree((s) => s.controls) as unknown as CameraControlsImpl | null;
-  const pipeline = useMemo(() => new Pipeline(gl, { samples: 4, bloom: true }), [gl]);
-  const last = useRef({ view: -1, revision: -1, epoch: -1, ready: false, w: 0, h: 0 });
-  const eye = useMemo(() => ({ matrix: new Matrix4(), inverse: new Matrix4(), target: new Vector3() }), []);
+  const pipeline = useMemo(() => new Pipeline(gl, { samples, bloom: true }), [gl, samples]);
+  const scale = useMemo(() => new RenderScale(), []);
+  const last = useRef({ view: -1, revision: -1, epoch: -1, ready: false, drawn: false, w: 0, h: 0 });
+  const eye = useMemo(() => ({ now: new Matrix4(), before: new Matrix4(), inverse: new Matrix4(), target: new Vector3() }), []);
 
   useEffect(() => () => pipeline.dispose(), [pipeline]);
 
@@ -221,14 +258,11 @@ function Output({ data, boutonScale, marks, backdrop, onReady }: OutputProps) {
     const lab = useLab.getState();
     const { session, playback, assets } = lab;
     if (!session || !playback || !assets) return;
-    const dt = Math.min(delta, 0.1);
     const l = last.current;
     const u = data.uniforms;
     let dirty = false;
 
     if (playback.view !== l.view || lab.revision !== l.revision) {
-      l.view = playback.view;
-      l.revision = lab.revision;
       encodeFrame(session.rec, playback.view, data.frame);
       const epoch = session.weightsAt(playback.view);
       if (epoch.step !== l.epoch || lab.revision !== l.revision) {
@@ -236,12 +270,16 @@ function Output({ data, boutonScale, marks, backdrop, onReady }: OutputProps) {
         (boutonScale.array as Float32Array).set(epoch.scale);
         boutonScale.needsUpdate = true;
       }
+      l.view = playback.view;
+      l.revision = lab.revision;
       dirty = true;
     }
-    dirty = present(data, marks, lab, dt) || dirty;
+    dirty = present(data, marks.array as Float32Array, lab, Math.min(delta, 0.1)) || dirty;
+    if (dirty) marks.needsUpdate = true;
 
-    const w = Math.round(gl.domElement.width);
-    const h = Math.round(gl.domElement.height);
+    if (l.drawn) scale.sample(delta * 1000);
+    const w = Math.max(2, Math.round(gl.domElement.width * scale.value));
+    const h = Math.max(2, Math.round(gl.domElement.height * scale.value));
     if (w !== l.w || h !== l.h) {
       l.w = w;
       l.h = h;
@@ -249,76 +287,25 @@ function Output({ data, boutonScale, marks, backdrop, onReady }: OutputProps) {
       dirty = true;
     }
     camera.updateMatrixWorld();
-    eye.matrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
-    const moved = !eye.matrix.equals(eye.inverse);
-    if (moved) eye.inverse.copy(eye.matrix);
-    if (!dirty && !moved) return;
-
-    data.touch();
-    const dpr = gl.getPixelRatio();
-    u.uDpr.value = dpr;
-    u.uPixels.value = (camera.projectionMatrix.elements[5] * h) / 2;
-    controls?.getTarget(eye.target);
-    const dist = camera.position.distanceTo(eye.target);
-    u.uHaze.value.set(Math.max(0, dist - Math.min(dist * 0.35, 230)), 0.00165, 0, 0);
-    backdrop.uniforms.uInverse.value = new Matrix4().copy(eye.matrix).invert();
-    pipeline.render(scene, camera);
-    if (!l.ready) {
-      l.ready = true;
-      onReady?.();
-    }
-  }, 1);
-  return null;
-}
-
-/** Ease visibility and emphasis toward what the selection calls for. */
-function present(data: SceneData, marks: InstancedBufferAttribute, lab: ReturnType<typeof useLab.getState>, dt: number): boolean {
-  const { selection, hover, isolated, assets } = lab;
-  const { display } = data;
-  const c = assets!.circuit;
-  const k = 1 - Math.exp(-dt * 9);
-  let moving = false;
-  const linked = new Set<number>();
-  if (selection?.kind === 'cell') {
-    for (const q of c.incoming[selection.id]) linked.add(c.connections[q].pre);
-    for (const q of c.outgoing[selection.id]) linked.add(c.connections[q].post);
-  }
-  const m = marks.array as Float32Array;
-  for (const cell of c.cells) {
-    const i = cell.id;
-    const chosen = selection ? (selection.kind === 'cell' ? selection.id === i : selection.pop === cell.pop) : false;
-    const near = linked.has(i);
-    const vis = !selection || chosen ? 1 : near ? (isolated ? 1 : 0.8) : isolated ? 0 : 0.24;
-    const emph = Math.max(chosen ? 1 : 0, hover === i ? 0.55 : 0);
-    const o = i * 4;
-    for (const [at, goal] of [[o, vis], [o + 1, emph]] as const) {
-      const d = goal - display[at];
-      if (d === 0) continue;
-      display[at] = Math.abs(d) < 0.004 ? goal : display[at] + d * k;
-      moving = true;
-    }
-    const stim = data.frame.state[o + 3];
-    const mark = [stim > 0 ? 0.35 + 0.65 * Math.min(1, stim / 400) : 0, selection?.kind === 'cell' && chosen ? 1 : 0, hover === i && !chosen ? 1 : 0];
-    for (let j = 0; j < 3; j++) {
-      if (m[o + j] !== mark[j]) {
-        m[o + j] = mark[j];
-        marks.needsUpdate = true;
-        moving = true;
+    eye.now.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    const moved = !eye.now.equals(eye.before);
+    l.drawn = dirty || moved;
+    if (l.drawn) {
+      eye.before.copy(eye.now);
+      data.touch();
+      u.uDpr.value = gl.getPixelRatio() * scale.value;
+      u.uPixels.value = (camera.projectionMatrix.elements[5] * h) / 2;
+      controls?.getTarget(eye.target);
+      const dist = camera.position.distanceTo(eye.target);
+      u.uHaze.value.set(Math.max(0, dist - Math.min(dist * 0.35, 230)), 0.00165, 0, 0);
+      backdrop.uniforms.uInverse.value = eye.inverse.copy(eye.now).invert();
+      pipeline.render(scene, camera);
+      if (!l.ready) {
+        l.ready = true;
+        onReady?.();
       }
     }
-  }
-  const u = data.uniforms;
-  const focus = selection?.kind === 'cell' ? selection.id : -1;
-  if (u.uFocus.value !== focus) {
-    u.uFocus.value = focus;
-    moving = true;
-  }
-  for (const [name, on] of [['uActivity', lab.activity], ['uStructure', lab.structure], ['uField', lab.field && lab.activity]] as const) {
-    const goal = on ? 1 : 0;
-    const d = goal - (u[name].value as number);
-    if (d === 0) continue;
-    u[name].value = Math.abs(d) < 0.004 ? goal : (u[name].value as number) + d * k;
-    moving = true;
-  }
-  return moving;
+    for (const f of viewport.afterFrame) f();
+  }, 1);
+  return null;
 }

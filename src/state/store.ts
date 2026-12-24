@@ -9,7 +9,8 @@ import { Playback } from '../sim/playback.ts';
 import { Session } from '../sim/session.ts';
 
 export type Selection = { kind: 'cell'; id: number } | { kind: 'population'; pop: number };
-export type Panel = 'none' | 'experiment' | 'key' | 'model';
+/** The panel on the right-hand side */
+export type Panel = 'none' | 'inspect' | 'simulation' | 'display' | 'key' | 'model';
 
 export interface Replicates {
   status: 'idle' | 'running' | 'done' | 'failed';
@@ -22,6 +23,8 @@ const NO_REPLICATES: Replicates = { status: 'idle', done: 0, total: 0, rows: [] 
 
 export interface LabState {
   status: 'loading' | 'ready' | 'failed';
+  /** Which build step the worker is on while loading */
+  stage: number;
   error: string | null;
   assets: Assets | null;
   session: Session | null;
@@ -50,7 +53,14 @@ export interface LabState {
   structure: boolean;
   activity: boolean;
   field: boolean;
+  /** Depth ruler and scale bar in the scene */
+  labels: boolean;
+  /** Draw the control circuit in the plots */
+  compare: boolean;
+  timeline: 'spikes' | 'rates';
   panel: Panel;
+  /** Whether the experiment panel is unfolded */
+  setup: boolean;
   notice: string | null;
 }
 
@@ -82,8 +92,10 @@ export interface LabActions {
   setConnection(connection: number, scale: number): void;
   setInhibition(scale: number): void;
 
-  toggleView(key: 'structure' | 'activity' | 'field'): void;
+  toggleView(key: 'structure' | 'activity' | 'field' | 'labels' | 'compare'): void;
+  setTimeline(mode: 'spikes' | 'rates'): void;
   setPanel(p: Panel): void;
+  setSetup(open: boolean): void;
   setNotice(text: string | null): void;
   setReplicates(r: Replicates): void;
   /** Called by the clock when playback stops by itself or changes liveness */
@@ -92,6 +104,12 @@ export interface LabActions {
 
 const planFor = (s: LabState): Intervention[] =>
   s.experiment && s.assets ? EXPERIMENTS[s.experiment].plan(s.assets.circuit, s.values[s.experiment]) : [];
+
+/** Step at which a run of the current experiment pauses by itself. */
+const endOf = (s: LabState): number | null => (s.experiment ? ms(EXPERIMENTS[s.experiment].duration) : null);
+
+/** Baseline left to watch before an experiment acts, ms. The rest is computed at once. */
+const LEAD_IN = 25;
 
 const targetsOf = (s: LabState): number[] => {
   if (!s.selection || !s.assets) return [];
@@ -108,7 +126,7 @@ export const useLab = create<LabState & LabActions>()((set, get) => {
     if (!session || !playback) return;
     session.reset(s.noiseSeed, planFor(s));
     playback.reset();
-    playback.stopAt = s.experiment ? ms(EXPERIMENTS[s.experiment].duration) : null;
+    playback.stopAt = endOf(s);
     playback.playing = playing;
     set({ playing, live: true, revision: s.revision + 1, notice: null, replicates: NO_REPLICATES });
   };
@@ -119,6 +137,8 @@ export const useLab = create<LabState & LabActions>()((set, get) => {
     if (!s.session || !s.playback) return;
     const lost = s.playback.branch();
     s.session.apply(make(s.session.head));
+    const end = endOf(s);
+    s.playback.stopAt = end !== null && s.session.head < end ? end : null;
     set({
       live: true,
       revision: s.revision + 1,
@@ -128,6 +148,7 @@ export const useLab = create<LabState & LabActions>()((set, get) => {
 
   return {
     status: 'loading',
+    stage: 0,
     error: null,
     assets: null,
     session: null,
@@ -153,15 +174,19 @@ export const useLab = create<LabState & LabActions>()((set, get) => {
     structure: true,
     activity: true,
     field: true,
-    panel: 'experiment',
+    labels: true,
+    compare: true,
+    timeline: 'spikes',
+    panel: 'none',
+    setup: true,
     notice: null,
 
     receive(assets) {
       const s = { ...get(), assets };
       const session = new Session(assets.circuit, s.noiseSeed, planFor(s));
       const playback = new Playback(session, s.speed);
-      playback.stopAt = s.experiment ? ms(EXPERIMENTS[s.experiment].duration) : null;
-      set({ assets, session, playback, status: 'ready', error: null, playing: false, live: true, selection: null, hover: null, isolated: false, revision: s.revision + 1, replicates: NO_REPLICATES });
+      playback.stopAt = endOf(s);
+      set({ assets, session, playback, status: 'ready', error: null, playing: false, live: true, selection: null, hover: null, isolated: false, panel: s.panel === 'inspect' ? 'none' : s.panel, revision: s.revision + 1, replicates: NO_REPLICATES });
     },
     fail: (error) => set({ status: 'failed', error }),
 
@@ -216,7 +241,7 @@ export const useLab = create<LabState & LabActions>()((set, get) => {
     },
 
     openExperiment(experiment) {
-      set({ experiment, panel: experiment ? 'experiment' : get().panel });
+      set({ experiment, setup: true });
       restart(false);
     },
     setValue(key, value) {
@@ -225,10 +250,18 @@ export const useLab = create<LabState & LabActions>()((set, get) => {
       set({ values: { ...values, [experiment]: { ...values[experiment], [key]: value } } });
       restart(false);
     },
-    run: () => restart(true),
+    run() {
+      restart(true);
+      const { experiment, playback } = get();
+      if (!experiment || !playback) return;
+      // The quiet baseline is simulated and recorded in one go, so the run
+      // opens shortly before something happens. It can be scrubbed like the rest.
+      playback.skipTo(ms(EXPERIMENTS[experiment].onset - LEAD_IN));
+    },
 
     select(selection) {
-      set({ selection, isolated: selection ? get().isolated : false });
+      const { isolated, panel } = get();
+      set({ selection, isolated: selection ? isolated : false, panel: selection ? 'inspect' : panel === 'inspect' ? 'none' : panel });
     },
     setHover(hover) {
       if (hover !== get().hover) set({ hover });
@@ -247,7 +280,13 @@ export const useLab = create<LabState & LabActions>()((set, get) => {
     setInhibition: (scale) => intervene((at) => ({ kind: 'inhibition', at, scale, arm: 'test' })),
 
     toggleView: (key) => set({ [key]: !get()[key] } as Partial<LabState>),
-    setPanel: (panel) => set({ panel }),
+    setTimeline: (timeline) => set({ timeline }),
+    setPanel(panel) {
+      // Leaving the inspector means letting go of what was inspected.
+      if (get().panel === 'inspect' && panel !== 'inspect') set({ selection: null, isolated: false });
+      set({ panel });
+    },
+    setSetup: (setup) => set({ setup }),
     setNotice: (notice) => set({ notice }),
     setReplicates: (replicates) => set({ replicates }),
     sync() {

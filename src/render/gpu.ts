@@ -47,6 +47,7 @@ export class SceneData {
       uStructure: { value: 1 },
       uField: { value: 1 },
       uFocus: { value: -1 },
+      uReveal: { value: new Vector4(0, 0, 0, 0) },
       uExcitatory: { value: new Vector3(...LIGHT.excitatory) },
       uInhibitory: { value: new Vector3(...LIGHT.inhibitory) },
       uTissue: { value: new Color().setRGB(...TISSUE) },

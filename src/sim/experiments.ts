@@ -41,6 +41,8 @@ export interface Experiment {
   initial: string;
   /** What the two arms receive */
   protocol: string;
+  /** How the numbers in the table are obtained */
+  measures: string;
   testLabel: string;
   controlLabel: string;
   /** Length of one run, ms */
@@ -54,6 +56,8 @@ export interface Experiment {
   plan(circuit: Circuit, v: Values): Intervention[];
   table(s: Session): Table;
   effects(s: Session): Effect[];
+  /** What this run showed, in one or two sentences built from its measurements */
+  finding(s: Session, v: Values): string;
 }
 
 const E_POPS = [POP_INDEX.L4E, POP_INDEX.L23E, POP_INDEX.L5E];
@@ -85,8 +89,9 @@ export const EXPERIMENTS: Record<ExperimentId, Experiment> = {
     question: 'How does a brief input to layer 4 travel through the circuit?',
     initial: 'Every cell starts at rest. 200 ms of background activity runs and is discarded before time zero.',
     protocol: 'At 100 ms a current step is injected into all 24 layer 4 excitatory cells. The control circuit gets the same background noise and no current.',
+    measures: 'Before averages the rate from 20 to 100 ms, After and Control the 60 ms that follow the start of the current. Latency is the time until half of the cells have fired.',
     testLabel: 'Stimulated',
-    controlLabel: 'Not stimulated',
+    controlLabel: 'Control',
     duration: 260,
     onset: 100,
     window: [0, 60],
@@ -113,7 +118,7 @@ export const EXPERIMENTS: Record<ExperimentId, Experiment> = {
       const lat = recruitment(s.rec, s.circuit, a, b);
       const started = s.head > a;
       return {
-        columns: ['Before', 'After', 'Control', 'First spike'],
+        columns: ['Before', 'After', 'Control', 'Latency'],
         rows: E_POPS.map((p) => ({
           label: POPULATIONS[p].name,
           pop: p,
@@ -129,6 +134,17 @@ export const EXPERIMENTS: Record<ExperimentId, Experiment> = {
       const c = popRates(s.ctl, s.circuit, a, b);
       return E_POPS.map((p) => ({ label: POPULATIONS[p].name, unit: 'Hz', digits: 1, test: t[p], control: c[p] }));
     },
+    finding(s) {
+      const a = ms(this.onset);
+      const r = recruitment(s.rec, s.circuit, a, a + ms(this.window[1]));
+      const [l4, l23, l5] = E_POPS.map((p) => r[p].latency);
+      if (!Number.isFinite(l4)) return 'Fewer than half of the layer 4 cells fired, so the input went no further.';
+      const start = `Half of layer 4 had fired ${l4.toFixed(1)} ms after the current came on.`;
+      if (!Number.isFinite(l23)) return `${start} Fewer than half of the layer 2/3 cells followed.`;
+      const next = `Layer 2/3 followed ${(l23 - l4).toFixed(1)} ms later`;
+      if (!Number.isFinite(l5)) return `${start} ${next}, and layer 5 was not recruited.`;
+      return `${start} ${next}, and layer 5 another ${(l5 - l23).toFixed(1)} ms after that.`;
+    },
   },
 
   connectivity: {
@@ -137,6 +153,7 @@ export const EXPERIMENTS: Record<ExperimentId, Experiment> = {
     question: 'Which pathway carries the response from one layer to the next?',
     initial: 'Every cell starts at rest, followed by 200 ms of discarded background activity. The chosen pathway is rescaled at time zero.',
     protocol: 'Both circuits receive the same layer 4 current step at 100 ms. Only the test circuit has the pathway changed.',
+    measures: 'Rates are averages per cell over the 60 ms that follow the start of the current.',
     testLabel: 'Modified',
     controlLabel: 'Intact',
     duration: 260,
@@ -189,6 +206,14 @@ export const EXPERIMENTS: Record<ExperimentId, Experiment> = {
       const c = popRates(s.ctl, s.circuit, a, b);
       return E_POPS.map((p) => ({ label: POPULATIONS[p].name, unit: 'Hz', digits: 1, test: t[p], control: c[p] }));
     },
+    finding(s, v) {
+      const a = ms(this.onset);
+      const b = a + ms(this.window[1]);
+      const t = popRates(s.rec, s.circuit, a, b)[v.post];
+      const c = popRates(s.ctl, s.circuit, a, b)[v.post];
+      const { pre, post } = { pre: POPULATIONS[v.pre].name, post: POPULATIONS[v.post].name };
+      return `With ${pre} to ${post} at ${v.scale}%, ${post} cells fired at ${t.toFixed(1)} Hz instead of ${c.toFixed(1)} Hz in the 60 ms after the input.`;
+    },
   },
 
   inhibition: {
@@ -197,6 +222,7 @@ export const EXPERIMENTS: Record<ExperimentId, Experiment> = {
     question: 'What does inhibition hold in check?',
     initial: 'Every cell starts at rest, followed by 200 ms of discarded background activity. Both circuits run unchanged for the first 100 ms.',
     protocol: 'At 100 ms all inhibitory (GABA-A) conductances in the test circuit are rescaled, as a bath-applied blocker would. Nothing is injected.',
+    measures: 'All values cover the 400 ms after the change. Synchrony compares the membrane potentials of excitatory cells, from 0 (independent) to 1 (locked). gI / gE is their mean inhibitory conductance divided by the excitatory one.',
     testLabel: 'Rescaled',
     controlLabel: 'Unchanged',
     duration: 500,
@@ -230,11 +256,15 @@ export const EXPERIMENTS: Record<ExperimentId, Experiment> = {
         return g.gE > 0 ? g.gI / g.gE : NaN;
       };
       return [
-        { label: 'Excitatory rate', unit: 'Hz', digits: 1, test: signRate(s.rec, s.circuit, 1, a, b), control: signRate(s.ctl, s.circuit, 1, a, b) },
-        { label: 'Inhibitory rate', unit: 'Hz', digits: 1, test: signRate(s.rec, s.circuit, -1, a, b), control: signRate(s.ctl, s.circuit, -1, a, b) },
+        { label: 'Excitatory', unit: 'Hz', digits: 1, test: signRate(s.rec, s.circuit, 1, a, b), control: signRate(s.ctl, s.circuit, 1, a, b) },
+        { label: 'Inhibitory', unit: 'Hz', digits: 1, test: signRate(s.rec, s.circuit, -1, a, b), control: signRate(s.ctl, s.circuit, -1, a, b) },
         { label: 'Synchrony', unit: '', digits: 2, test: chi(s.rec), control: chi(s.ctl) },
         { label: 'gI / gE', unit: '', digits: 2, test: ratio(s.rec), control: ratio(s.ctl) },
       ];
+    },
+    finding(s, v) {
+      const [e, i] = this.effects(s);
+      return `With inhibition at ${v.scale}%, excitatory cells fired at ${e.test.toFixed(1)} Hz instead of ${e.control.toFixed(1)} Hz, and inhibitory cells at ${i.test.toFixed(1)} Hz instead of ${i.control.toFixed(1)} Hz.`;
     },
   },
 };
