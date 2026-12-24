@@ -77,10 +77,15 @@ test('keeps the run button in reach and brings the outcome into view', async ({ 
   await expect(page.getByText(/connections cut, L2\/3 pyramidal cells fired at/)).toBeInViewport({ ratio: 1, timeout: 20_000 });
   await expect(page.getByRole('row', { name: /^All inhibitory/ })).toBeInViewport({ ratio: 1 });
   await expect(page.locator('.run-row[data-pinned]')).toHaveCount(0);
-  // The panel fades out over its last 30 pixels. The outcome stays clear of that.
+  // The panel fades out over its last 30 pixels. What it brings into view stays clear of that.
+  const clear = (block: string): Promise<number> =>
+    page.locator(block).evaluate((el) => el.closest('.scroller')!.getBoundingClientRect().bottom - el.getBoundingClientRect().bottom);
   await page.waitForTimeout(800);
-  const clear = await page.locator('.outcome').evaluate((el) => el.closest('.scroller')!.getBoundingClientRect().bottom - el.getBoundingClientRect().bottom);
-  expect(clear).toBeGreaterThan(29);
+  expect(await clear('.outcome')).toBeGreaterThan(29);
+  await page.getByRole('button', { name: 'Repeat with 20 noise seeds' }).click();
+  await expect(page.getByRole('table', { name: /20 paired runs/ })).toBeVisible({ timeout: 40_000 });
+  await page.waitForTimeout(800);
+  expect(await clear('.replicates')).toBeGreaterThan(29);
 });
 
 test('orbits, zooms and returns to the overview', async ({ page }) => {

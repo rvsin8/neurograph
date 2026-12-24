@@ -405,6 +405,10 @@ button:disabled {
 .outcome {
   display: grid;
   gap: 16px;
+}
+/* Clear of the fade at the end of the panel. */
+.outcome,
+.replicates {
   scroll-margin-bottom: 30px;
 }
 .controls,

@@ -84,6 +84,11 @@ function usePinned() {
   return [ref, pinned] as const;
 }
 
+/** Scrolls the panel just far enough to show the whole of a block. */
+function reveal(block: Element | null): void {
+  block?.scrollIntoView({ block: 'nearest', behavior: matchMedia(STILL).matches ? 'auto' : 'smooth' });
+}
+
 /** Brings the outcome of a run into view once, when the run reaches its end. */
 function useOutcome(finding: string, playing: boolean) {
   const ref = useRef<HTMLDivElement>(null);
@@ -92,7 +97,7 @@ function useOutcome(finding: string, playing: boolean) {
     if (playing && !finding) due.current = true;
     else if (!playing && finding && due.current) {
       due.current = false;
-      ref.current?.scrollIntoView({ block: 'nearest', behavior: matchMedia(STILL).matches ? 'auto' : 'smooth' });
+      reveal(ref.current);
     }
   }, [finding, playing]);
   return ref;
@@ -205,7 +210,15 @@ const RUNS = 20;
 function Replicates({ id }: { id: ExperimentId }) {
   const rep = useLab((s) => s.replicates);
   const worker = useRef<Worker | null>(null);
+  const block = useRef<HTMLDivElement>(null);
+  const before = useRef(rep.status);
   useEffect(() => () => worker.current?.terminate(), []);
+  useEffect(() => {
+    const el = block.current;
+    // Leave the panel alone if the reader has scrolled elsewhere in the meantime.
+    if (el && before.current === 'running' && rep.status === 'done' && el.getBoundingClientRect().top < el.closest('.scroller')!.getBoundingClientRect().bottom) reveal(el);
+    before.current = rep.status;
+  }, [rep.status]);
   const start = (): void => {
     const s = useLab.getState();
     worker.current?.terminate();
@@ -243,7 +256,7 @@ function Replicates({ id }: { id: ExperimentId }) {
     );
   }
   return (
-    <div className="replicates">
+    <div ref={block} className="replicates">
       <table className="data">
         <caption>{RUNS} paired runs, mean difference from control with 95% confidence interval</caption>
         <tbody>
