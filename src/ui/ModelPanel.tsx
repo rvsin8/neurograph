@@ -1,10 +1,12 @@
 'use client';
 
+import engine from '../../docs/validation/engine.json';
 import { SLICE, SYNAPSE, SYNAPTIC_LATENCY } from '../sim/cells.ts';
 import { DT } from '../sim/circuit/build.ts';
 import { useLab } from '../state/store.ts';
 import { Disclosure } from './controls.tsx';
-import { thousands } from './format.ts';
+import { num, thousands } from './format.ts';
+import { Validation } from './Validation.tsx';
 
 export function ModelPanel() {
   const circuit = useLab((s) => s.assets?.circuit);
@@ -52,6 +54,7 @@ export function ModelPanel() {
       </p>
       <h3>Control circuit</h3>
       <p>Two copies run side by side with identical background noise. Only one receives your changes. Until you make one, they match exactly, so any later difference was caused by it.</p>
+      <Validation />
       <h3>What this cannot tell you</h3>
       <ul className="plain">
         <li>It is not a reconstruction. Shapes are grown by rule, and wiring follows design values inspired by cortical anatomy, not measured counts.</li>
@@ -62,7 +65,10 @@ export function ModelPanel() {
       </ul>
       <Disclosure title="Numerical method">
         <p>
-          Events fall on a fixed {DT} ms grid, and each cell is integrated with adaptive sub-steps between them. Animation frames only decide how many steps to compute, so results do not depend on frame rate. Elementary functions are implemented in the project, which makes runs identical across browsers.
+          Events fall on a fixed {DT} ms grid, and each cell is integrated between them with a second-order scheme that takes smaller steps during a spike. Animation frames only decide how many steps to compute, so results do not depend on frame rate. Elementary functions are implemented in the project, which makes runs identical across browsers.
+        </p>
+        <p>
+          The engine was checked against Brian2, an established simulator. Cells given the same input fire the same spikes in both: at least {num(100 * Math.min(...Object.values(engine.unconnected).map((q) => q.matched)), 1)}% match within 1 ms.
         </p>
       </Disclosure>
       <Disclosure title="Keyboard">

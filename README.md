@@ -12,7 +12,7 @@ A model of a small piece of cortex that you can watch, disturb and measure in th
 | Light runs along an axon | A spike on its way, at the modelled 0.3 m/s |
 | A contact flashes | The target cell receives synaptic input there |
 | Haze between cells | The local firing rate over the last 20 ms |
-| An ivory ring | You are injecting current |
+| An ivory ring | You are injecting current, to drive a cell or to silence it |
 
 Amber is excitatory, blue is inhibitory, ivory is anything done from outside. The delay of each synapse is the length of the axon you see divided by its speed, plus 0.5 ms for release. So a contact flashes just after the light reaches it, in the very step in which the model delivers the input.
 
@@ -36,7 +36,8 @@ For the optimised version, `npm run build && npm start`. The build is a folder o
 3. Click a cell. Stimulate it, show only its partners, or cut one of its connections. If you do this at an earlier moment, the run branches from there.
 4. Open **Connectivity**, cut the pathway from layer 4 to layer 2/3 and see which layers fall silent.
 5. Open **Inhibition** and weaken it.
-6. Press **Repeat with 20 noise seeds** to see whether a result is more than luck.
+6. Open **Silencing**, switch off one type of cell, and compare the outcome with what was recorded when that was done in real cortex.
+7. Press **Repeat with 20 noise seeds** to see whether a result is more than luck, and **Sweep** to see it across the whole range of a parameter.
 
 | Key | | Key | |
 |---|---|---|---|
@@ -45,32 +46,44 @@ For the optimised version, `npm run build && npm start`. The build is a folder o
 | ← → | Scrub 1 ms (Shift: 10 ms) | 0 | Whole slice |
 | R | Return to time zero | + − [ ] | Zoom and orbit |
 
-## Three experiments
+## Four experiments
 
 Each runs two copies of one circuit on identical background noise and disturbs only one of them, so every difference has a known cause. Means over 20 noise seeds in the default circuit, with 95% confidence intervals:
 
 | Question | What is done | What happens |
 |---|---|---|
-| How does a brief input to layer 4 travel through the circuit? | 320 pA into layer 4 for 15 ms | Firing rises by 23.3 ± 0.7 Hz in layer 4, 15.3 ± 0.5 in layer 2/3 and 16.3 ± 0.9 in layer 5, in that order |
-| Which pathway carries the response between layers? | Same input, layer 4 → 2/3 cut | Layer 2/3 falls from 16.6 to 1.0 Hz and layer 5 from 19.1 to 3.1. Layer 4 does not change at all |
-| What does inhibition hold in check? | Inhibition reduced to 25% | Excitatory cells go from 2.0 to 9.6 Hz and inhibitory cells from 5.9 to 22.0. Synchrony rises from 0.14 to 0.18 |
+| How does a brief input to layer 4 travel through the circuit? | 320 pA into layer 4 for 15 ms | Firing rises by 23.3 ± 0.7 Hz in layer 4, 15.2 ± 0.6 in layer 2/3 and 16.4 ± 0.7 in layer 5, in that order |
+| Which pathway carries the response between layers? | Same input, layer 4 → 2/3 cut | Layer 2/3 falls from 16.6 to 1.0 Hz and layer 5 from 18.8 to 2.6. Layer 4 does not change at all |
+| What does inhibition hold in check? | Inhibition reduced to 25% | Excitatory cells go from 1.9 to 9.2 Hz and inhibitory cells from 5.6 to 21.4. Synchrony rises from 0.13 to 0.17 |
+| What happens when one type of cell is switched off? | Layer 2/3 basket cells silenced | Pyramidal cells of layer 2/3 fire 16 ± 4% more. In real cortex the effect is several times larger, see below |
 
 The 11 other circuits that were tested behave the same way. A run is fixed by its seeds and interventions, and came out identical to the last bit in both JavaScript engines tried, V8 (Chrome) and JavaScriptCore (Safari). *Copy link to this set-up* shares it, and *Download this run* saves every spike.
+
+## Does it match real cortex?
+
+Partly. The model was put through published experiments, under rules committed before it was run against them. **18 of 56 measurements agree.** In twelve circuits grown from other seeds it is 16 to 26. Among the misses is the hardest test, switching off or driving interneurons. Most of its effects have the right sign, and nearly all are several times too small:
+
+![Recorded and modelled change of pyramidal cell firing](docs/validation/silencing.svg)
+
+[VALIDATION.md](docs/VALIDATION.md) has every comparison with its source, the reason for the misses and a test of that reason, and how the findings depend on the parameters. It also has a check of the engine against [Brian2](https://brian2.readthedocs.io), an established simulator, which exposed an error that is now corrected.
 
 ## Checks
 
 ```bash
-npm test             # model, playback, geometry, state
-npm run test:e2e     # the built app in a browser, desktop and phone (run npm run build first)
-npm run validate     # accuracy of the integration, and fingerprints to compare
-npm run measure      # speed, memory and size of the built app
+npm test               # model, playback, geometry, state
+npm run test:e2e       # the built app in a browser, desktop and phone (run npm run build first)
+npm run validate       # accuracy of the integration, and fingerprints to compare
+npm run recordings     # the comparison with recordings, about 5 minutes
+npm run sensitivity    # 224 variations of the parameters, about 6 minutes
+npm run measure        # speed, memory and size of the built app
 ```
 
-The browser tests need Chromium once: `npx playwright install chromium`.
+The browser tests need Chromium once: `npx playwright install chromium`. GitHub repeats the tests on every change to a pull request. It also reruns the comparison with recordings, which must give the committed files again, byte for byte.
 
 ## More
 
 - [MODEL.md](docs/MODEL.md): every equation and constant, where it came from, and what the circuit does
+- [VALIDATION.md](docs/VALIDATION.md): the model against recordings and against another simulator
 - [ARCHITECTURE.md](docs/ARCHITECTURE.md): how state gets from the simulation to the screen, and why it is built this way
 - [PERFORMANCE.md](docs/PERFORMANCE.md): measurements, and how to repeat them on your machine
 - [LIMITATIONS.md](docs/LIMITATIONS.md): what the model cannot tell you and what has not been tested

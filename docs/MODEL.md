@@ -136,21 +136,23 @@ Events fall on a 0.1 ms grid. In each step the engine:
 1. delivers the synaptic events whose delay ends now;
 2. adds background events;
 3. sets the injected current;
-4. integrates every cell, holding conductances constant, then decays them exactly;
+4. integrates every cell with the mean conductance of the step, then decays the conductances exactly;
 5. hands new spikes to the delay queue.
 
-Within a step the membrane equation is solved semi-implicitly, explicit in the quadratic current and implicit in the synaptic conductances. Two sub-steps are taken below $v_t - 4$ mV and twenty above, where the quadratic term blows up, and the moment of reset is interpolated inside its sub-step. A plain 0.1 ms Euler step would lose about a fifth of the spikes of the fast-spiking cells.
+Within a step the membrane equation is solved with Heun's method, which is of second order. Two sub-steps are taken until a cell is 8 mV past $v_t$ and twenty above, where the quadratic term blows up, and the moment of reset is interpolated inside its sub-step. A plain 0.1 ms Euler step would lose about a fifth of the spikes of the fast-spiking cells.
 
 `npm run validate` compares this with a solution that takes 50 times as many sub-steps. Single cells, constant current for 500 ms:
 
 | Cell | Current | Spikes, engine / reference | Shift of the last spike |
 |---|---|---|---|
-| Regular spiking | 150 pA | 12 / 12 | 0.2 ms |
-| Intrinsically bursting | 500 pA | 7 / 7 | 0.2 ms |
-| Low-threshold spiking | 250 pA | 23 / 23 | 0.5 ms |
-| Fast spiking | 200 pA | 41 / 41 | 1.1 ms |
+| Regular spiking | 150 pA | 12 / 12 | 0.0 ms |
+| Intrinsically bursting | 500 pA | 7 / 7 | 0.0 ms |
+| Low-threshold spiking | 250 pA | 23 / 23 | 0.0 ms |
+| Fast spiking | 200 pA | 41 / 41 | 0.1 ms |
 
-In the full network a small error soon changes which cell fires when, as it would in any recurrent network, so there the comparison is statistical. The network mean over six noise seeds is 282.5 spikes per second, against 282.7 with twice and 280.2 with five times the sub-steps.
+The full network fires 260.3 spikes per second, a mean over six noise seeds, and still does with twice or five times the sub-steps.
+
+Refining a scheme only shows that it converges, not that it converges to the right answer. So the runs were also repeated in the established simulator Brian2 (see [VALIDATION.md](VALIDATION.md#is-the-simulation-itself-right)). That check exposed an error in the first version of this engine, which held the conductances at their value at the start of the step and fired 3 to 9% too many spikes under noisy input.
 
 ## Reproducibility
 
@@ -164,48 +166,48 @@ These values belong to noise seed 2024 with 320 pA injected into layer 4 for 15 
 
 | Circuit | Spikes | Spike fingerprint | Digest of axon lengths | Digest of final voltages |
 |---|---|---|---|---|
-| 7 | 346 | `000b14ab` | `fbf34b90` | `d3868ee8` |
-| 1 | 343 | `ba60557f` | `ce71dc30` | `fe573440` |
-| 42 | 272 | `722c155d` | `ea384e52` | `c8a844d8` |
+| 7 | 324 | `51f7a24a` | `fbf34b90` | `adb4c9f7` |
+| 1 | 335 | `93da6573` | `ce71dc30` | `525dba67` |
+| 42 | 262 | `2e29fa96` | `ea384e52` | `fe8828b5` |
 
 ## What the circuit does
 
-Circuit 7, means over 10 noise seeds. The volley is the default one: 320 pA into all layer 4 excitatory cells for 15 ms.
+Circuit 7. Rates at rest are means over 20 noise seeds of 4 s each. The volley is the default one, 320 pA into all layer 4 excitatory cells for 15 ms, over 10 noise seeds.
 
 | Population | Rate at rest, Hz | First spike after onset, ms | Cells that fire within 60 ms |
 |---|---|---|---|
-| L4 E | 1.7 | 11.0 | 100% |
-| L4 PV | 3.1 | 14.4 | 73% |
-| L2/3 PV | 7.7 | 16.8 | 100% |
-| L2/3 E | 2.0 | 24.9 | 83% |
-| L5 E | 3.3 | 34.5 | 83% |
-| L5 PV | 10.1 | 35.3 | 88% |
-| L2/3 SST | 5.0 | 35.8 | 80% |
-| L5 SST | 5.6 | 47.9 | 97% |
+| L4 E | 1.4 | 11.1 | 100% |
+| L4 PV | 3.6 | 14.6 | 77% |
+| L2/3 PV | 7.4 | 16.5 | 100% |
+| L2/3 E | 1.9 | 24.8 | 83% |
+| L5 E | 2.5 | 34.6 | 83% |
+| L5 PV | 8.1 | 34.9 | 88% |
+| L2/3 SST | 4.8 | 37.4 | 78% |
+| L5 SST | 4.5 | 48.6 | 95% |
 
-The first spike is the median over the cells that fire. Activity climbs from layer 4 to layer 2/3 and then descends to layer 5, where the Martinotti cells come last. `node scripts/tune.ts 7 10` prints these numbers.
+The first spike is the median over the cells that fire. Activity climbs from layer 4 to layer 2/3 and then descends to layer 5, where the Martinotti cells come last. `node scripts/tune.ts 7 10` prints the last two columns, and [`measurements.json`](validation/measurements.json) holds the rate of every cell. How far any of this agrees with recordings is the subject of [VALIDATION.md](VALIDATION.md).
 
-## The three experiments
+## The experiments
 
 Each experiment runs two copies of one circuit on the same noise. The test copy gets the manipulation and the control copy does not, so the two are bit-identical until it begins and every later difference was caused by it. Both start with every cell at rest, followed by 200 ms that are discarded.
 
-`node scripts/experiments.ts 7 20` repeats each at its default settings over 20 noise seeds and prints the mean difference with a 95% confidence interval (paired t). The button *Repeat with 20 noise seeds* does the same in the browser.
+`node scripts/experiments.ts 7 20` repeats each at its default settings over 20 noise seeds and prints the mean difference with a 95% confidence interval (paired t). The button *Repeat with 20 noise seeds* does the same in the browser, and *Sweep* repeats it over the whole range of the experiment's main parameter, with 10 noise seeds at each value.
 
 **Evoked response.** 320 pA into all 24 layer 4 excitatory cells for 15 ms. Rates over the 60 ms from the start of the current.
 
 | Rate, Hz | Control | Stimulated | Difference |
 |---|---|---|---|
-| L4 E | 0.9 | 24.2 | +23.3 ± 0.7 |
-| L2/3 E | 1.3 | 16.6 | +15.3 ± 0.5 |
-| L5 E | 2.9 | 19.1 | +16.3 ± 0.9 |
+| L4 E | 0.9 | 24.3 | +23.3 ± 0.7 |
+| L2/3 E | 1.4 | 16.6 | +15.2 ± 0.6 |
+| L5 E | 2.4 | 18.8 | +16.4 ± 0.7 |
 
 **Connectivity perturbation.** The same volley in both copies, with the layer 4 to layer 2/3 pathway cut in one. Layer 4 answers as before. Layers 2/3 and 5 fall almost silent, although layer 5 still has its direct input from layer 4.
 
 | Rate, Hz | Intact | Cut | Difference |
 |---|---|---|---|
-| L4 E | 24.2 | 24.2 | 0.0 ± 0.0 |
-| L2/3 E | 16.6 | 1.0 | −15.7 ± 0.6 |
-| L5 E | 19.1 | 3.1 | −16.0 ± 1.0 |
+| L4 E | 24.3 | 24.3 | 0.0 ± 0.0 |
+| L2/3 E | 16.6 | 1.0 | −15.6 ± 0.6 |
+| L5 E | 18.8 | 2.6 | −16.2 ± 0.9 |
 
 The difference in layer 4 is exactly zero, not merely small. The only way back from layer 2/3 would be a connection onto layer 4, and the wiring has none.
 
@@ -213,23 +215,39 @@ The difference in layer 4 is exactly zero, not merely small. The only way back f
 
 | Measure | Unchanged | Rescaled | Difference |
 |---|---|---|---|
-| Excitatory rate, Hz | 2.0 | 9.6 | +7.6 ± 0.1 |
-| Inhibitory rate, Hz | 5.9 | 22.0 | +16.1 ± 0.4 |
-| Synchrony χ | 0.14 | 0.18 | +0.04 ± 0.01 |
+| Excitatory rate, Hz | 1.9 | 9.2 | +7.4 ± 0.1 |
+| Inhibitory rate, Hz | 5.6 | 21.4 | +15.8 ± 0.3 |
+| Synchrony χ | 0.13 | 0.17 | +0.04 ± 0.02 |
 | g<sub>I</sub> / g<sub>E</sub> onto excitatory cells | 0.79 | 0.21 | −0.58 ± 0.01 |
+
+**Silencing cells.** A current of −100 pA into every cell of one type from 100 ms on, the way light silences cells that carry a suitable opsin. By default these are the five basket cells of layer 2/3. Measured over the following 400 ms.
+
+| Rate, Hz | Control | Silenced | Difference |
+|---|---|---|---|
+| L2/3 PV | 7.5 | 0.1 | −7.4 ± 0.6 |
+| L2/3 E | 1.8 | 2.1 | +0.3 ± 0.1 |
+| L4 E | 1.3 | 1.3 | 0.0 ± 0.0 |
+| L5 E | 2.6 | 2.7 | +0.1 ± 0.1 |
+
+The pyramidal cells of the layer fire 16 ± 4% more. In recordings, losing only 28% of the basket cells' spikes raised their firing by 73% (Atallah et al. 2012). [VALIDATION.md](VALIDATION.md#why-the-effects-are-too-small) looks into why.
 
 ## Other circuits
 
-Circuit 7 is the one on show, and the strengths were tuned on it. To see whether the findings depend on it, `node scripts/robustness.ts 1 12 10` runs all three experiments in 12 circuits with 10 noise seeds each. The layers fired in the order 4, 2/3, 5 in all 120 runs. The table gives the smallest and largest circuit.
+Circuit 7 is the one on show, and the strengths were tuned on it. To see whether the findings depend on it, `node scripts/robustness.ts 1 12 10` runs the experiments in 12 circuits with 10 noise seeds each. The layers fired in the order 4, 2/3, 5 in all 120 runs. The table gives the smallest and largest circuit.
 
 | | Control | Test |
 |---|---|---|
-| Latency of L4 E, L2/3 E and L5 E, ms | | 10.7–11.1, 25.6–32.4, 35.7–41.8 |
-| L2/3 E rate with L4 E → L2/3 E cut, Hz | 13.2–17.7 | 0.4–1.2 |
-| L5 E rate with L4 E → L2/3 E cut, Hz | 15.7–22.9 | 2.9–4.5 |
-| Excitatory rate with inhibition at 25%, Hz | 1.4–2.1 | 9.0–10.6 |
-| Inhibitory rate with inhibition at 25%, Hz | 5.0–7.4 | 20.1–24.4 |
-| Synchrony χ with inhibition at 25% | 0.13–0.14 | 0.16–0.19 |
+| Latency of L4 E, L2/3 E and L5 E, ms | | 10.8–11.2, 25.8–32.5, 36.1–43.0 |
+| L2/3 E rate with L4 E → L2/3 E cut, Hz | 13.0–17.6 | 0.2–1.0 |
+| L5 E rate with L4 E → L2/3 E cut, Hz | 16.0–21.9 | 2.5–4.4 |
+| Excitatory rate with inhibition at 25%, Hz | 1.3–2.0 | 8.8–10.3 |
+| Inhibitory rate with inhibition at 25%, Hz | 4.8–7.0 | 19.6–23.8 |
+| Synchrony χ with inhibition at 25% | 0.13–0.14 | 0.16–0.20 |
+| Change of L2/3 E with L2/3 SST silenced | | +5 to +29% |
+| Change of L4 E with L4 PV silenced | | +16 to +56% |
+| Change of L5 E with L5 SST silenced | | +1 to +12% |
+
+The effect of silencing varies most, because it hangs on a handful of cells. Circuit 7 has the smallest effect in layer 4 of all twelve.
 
 ## How things are measured
 

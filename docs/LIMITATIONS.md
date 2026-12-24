@@ -6,6 +6,8 @@ What NeuroGraph cannot tell you, and what has not been checked. Read this before
 
 This is a **teaching and exploration model, not a reconstruction of a brain**. Its neurons obey published equations. Its wiring follows textbook principles with values chosen by hand, and its connection strengths were tuned until the circuit behaved. That a volley travels from layer 4 to layer 2/3 to layer 5 is therefore something the model was built to do. It is not evidence that cortex does so.
 
+Compared with recordings, 18 of 56 measurements agree. **Its predictions about interneurons are the weakest part**: silencing them mostly has an effect of the right sign, and far too small a one. [VALIDATION.md](VALIDATION.md) has the details.
+
 What the model is good for: seeing how delay, convergence and inhibition shape a response, testing by intervention which part causes what, and checking that intuition against a control run that differs in exactly one thing.
 
 ## Science
@@ -25,18 +27,23 @@ What the model is good for: seeing how delay, convergence and inhibition shape a
 - Only fast AMPA and GABA-A conductances. No NMDA, GABA-B, gap junctions or neuromodulators.
 - No plasticity on any time scale. Synapses do not tire, facilitate, learn or rescale.
 
+**Inhibition**
+- Only about a tenth of the inhibition that excitatory cells receive at rest comes from cells of the slice. The rest is background that nobody can silence.
+- Driving all inhibitory cells makes them fire more. In cortex they fire less, because the excitation they depend on collapses. This circuit is not in that regime.
+
 **What is missing**
 - Layer 6, VIP and layer 1 interneurons, glia and blood vessels.
-- The thalamus. Injected current stands in for its input, reaches all layer 4 excitatory cells at the same instant, and skips the direct input that layer 5 and inhibitory cells get in cortex. The response is more strictly sequential than a recorded one.
+- The thalamus. Injected current stands in for its input, reaches all layer 4 excitatory cells at the same instant, and skips the direct input that layer 5 and inhibitory cells get in cortex. The response is more strictly sequential than a recorded one: layers 2/3 and 5 follow layer 4 after 14 and 24 ms, where recorded cells take less than 2, and layer 5 falls silent without layer 4, where recorded cells do not.
 - Feedback onto layer 4. Nothing in this circuit projects back to it, which is why cutting its output leaves it exactly unchanged.
 - The rest of the brain, replaced by random events that carry no rhythm and no information.
 
-**The three experiments**
+**The experiments**
 - *Connectivity* shows the immediate effect of a lesion. Real tissue adapts.
 - *Inhibition* shows loss of control over spontaneous firing. It is not a seizure model. The slider rescales background inhibition too, as a bath-applied blocker would.
+- *Silencing* holds cells down with a constant current. Light on an opsin does the same, but reaches some cells more than others.
 - The error bars describe background noise in one circuit. With more repeats they shrink as far as you like, and still say nothing about other brains.
 
-The findings do not depend on the circuit on show. In 12 circuits with 10 noise seeds each, the layers fired in the same order in all 120 runs, and cutting the pathway or weakening inhibition had the same effect in every circuit (see [MODEL.md](MODEL.md#other-circuits)). Other values of the wiring table were not explored systematically.
+The findings do not depend on the circuit on show. In 12 circuits with 10 noise seeds each, the layers fired in the same order in all 120 runs, and cutting the pathway or weakening inhibition had the same effect in every circuit (see [MODEL.md](MODEL.md#other-circuits)). Nor do they depend on the exact strengths: they survived nearly all of 224 variations of twelve parameters by up to a fifth (see [VALIDATION.md](VALIDATION.md#do-the-findings-depend-on-the-exact-parameters)). Larger changes and other wiring rules were not explored.
 
 ## Pictures
 
@@ -67,10 +74,11 @@ The light is data. The surfaces are illustration, with these liberties:
 ## What would help most
 
 1. Frame times from a MacBook Pro and a mid-range phone, and a look at Safari and Firefox.
-2. Short-term plasticity. Depressing basket cell synapses and facilitating input to Martinotti cells would change the timing of inhibition more than any other single addition.
-3. A second compartment for layer 5 pyramidal cells, so that input to the tuft means something different.
-4. Connection probabilities taken from measured data, with the tuning redone and reported.
-5. Thalamic input as a population of its own, reaching layers 4 and 5 and the basket cells.
+2. Thalamic input as a population of its own, reaching layers 4 and 5 and the basket cells. It should mend most of what is wrong with the timing.
+3. More of the inhibition from cells of the slice, and stronger excitation among pyramidal cells. That takes more cells, and a recalibration on one part of the published data that is then tested on the rest.
+4. Connection probabilities taken from measured data.
+5. Short-term plasticity. Depressing basket cell synapses and facilitating input to Martinotti cells would change the timing of inhibition.
+6. A second compartment for layer 5 pyramidal cells, so that input to the tuft means something different.
 
 ## Sources
 

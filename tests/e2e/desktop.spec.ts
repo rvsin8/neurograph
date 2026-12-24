@@ -122,6 +122,18 @@ test('sweeps a parameter and saves the numbers', async ({ page }) => {
   for (const l of lines.filter((q) => q.split(',')[4] === '100')) expect(l.split(',')[9]).toBe('0');
 });
 
+test('says how the model compares with recordings', async ({ page }) => {
+  await open(page);
+  await page.getByRole('button', { name: 'Model' }).click();
+  await page.getByText(/^All \d+ comparisons$/).click();
+  const { rows } = JSON.parse(await readFile('docs/validation/recordings.json', 'utf8')) as { rows: { verdict: string }[] };
+  const agree = rows.filter((r) => r.verdict === 'agrees').length;
+  await expect(page.getByText(`${agree} of ${rows.length} measurements agree`)).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Inside the published range' })).toHaveCount(agree);
+  const [table, panel] = [(await page.locator('.comparisons').boundingBox())!, (await page.locator('.side').boundingBox())!];
+  expect(table.x + table.width).toBeLessThanOrEqual(panel.x + panel.width);
+});
+
 test('keeps the run button in reach and brings the outcome into view', async ({ page }) => {
   // A laptop window, too short for the whole panel.
   await page.setViewportSize({ width: 1440, height: 780 });

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 548" width="900" height="548" font-family="Libre Franklin, Helvetica, Arial, sans-serif" font-size="14">
+<title>Change in the firing of pyramidal cells when interneurons are silenced or driven, recorded and in the model</title>
+<rect width="100%" height="100%" fill="#0b1114"/>
+<g fill="#a9b1af">
+<text x="24" y="28" fill="#ece8df">Interneurons, change of their firing</text>
+<text x="24" y="47" font-size="13">Cells read out, study</text>
+<circle cx="294" cy="23" r="5" fill="#8d9896" stroke="#0b1114" stroke-width="2"/><text x="306" y="28">Recorded, with the range that counts as agreement</text>
+<circle cx="294" cy="43" r="5" fill="#d18a34" stroke="#0b1114" stroke-width="2"/><text x="306" y="48">Model, with the range over 12 circuits</text>
+<circle cx="294" cy="63" r="4.2" fill="#0b1114" stroke="#d18a34" stroke-width="1.6"/><text x="306" y="68">Model, if all inhibition came from its own cells</text>
+</g>
+<path d="M287,86V490" stroke="#2c3336"/><text x="287" y="509" text-anchor="middle" fill="#a9b1af" font-size="13">−50%</text>
+<path d="M372.2,86V490" stroke="#a9b1af"/><text x="372.2" y="509" text-anchor="middle" fill="#a9b1af" font-size="13">0</text>
+<path d="M457.3,86V490" stroke="#2c3336"/><text x="457.3" y="509" text-anchor="middle" fill="#a9b1af" font-size="13">+50%</text>
+<path d="M542.5,86V490" stroke="#2c3336"/><text x="542.5" y="509" text-anchor="middle" fill="#a9b1af" font-size="13">+100%</text>
+<path d="M627.6,86V490" stroke="#2c3336"/><text x="627.6" y="509" text-anchor="middle" fill="#a9b1af" font-size="13">+150%</text>
+<path d="M712.7,86V490" stroke="#2c3336"/><text x="712.7" y="509" text-anchor="middle" fill="#a9b1af" font-size="13">+200%</text>
+<path d="M797.9,86V490" stroke="#2c3336"/><text x="797.9" y="509" text-anchor="middle" fill="#a9b1af" font-size="13">+250%</text>
+<text x="542.5" y="532" text-anchor="middle" fill="#a9b1af">Change in the firing of the cells read out</text>
+<text x="24" y="110" fill="#ece8df">L2/3 Martinotti, −88%</text><text x="24" y="129" fill="#a9b1af" font-size="13">L2/3 pyramidal, Xu et al. 2013</text>
+<path d="M414.7,104H593.5" stroke="#8d9896" stroke-width="2"/>
+<circle cx="504.3" cy="104" r="5" fill="#8d9896" stroke="#0b1114" stroke-width="2"/>
+<path d="M381.2,117H415.5" stroke="#d18a34" stroke-width="2"/>
+<circle cx="385.2" cy="117" r="5" fill="#d18a34" stroke="#0b1114" stroke-width="2"/>
+<circle cx="391.1" cy="130" r="4.2" fill="#0b1114" stroke="#d18a34" stroke-width="1.6"/>
+<text x="24" y="168" fill="#ece8df">L2/3 Martinotti, −68%</text><text x="24" y="187" fill="#a9b1af" font-size="13">L2/3 pyramidal, Neske and Connors 2016</text>
+<path d="M374.7,162H439.1" stroke="#8d9896" stroke-width="2"/>
+<circle cx="406.9" cy="162" r="5" fill="#8d9896" stroke="#0b1114" stroke-width="2"/>
+<path d="M377.8,175H403.3" stroke="#d18a34" stroke-width="2"/>
+<circle cx="382.2" cy="175" r="5" fill="#d18a34" stroke="#0b1114" stroke-width="2"/>
+<circle cx="388" cy="188" r="4.2" fill="#0b1114" stroke="#d18a34" stroke-width="1.6"/>
+<text x="24" y="226" fill="#ece8df">L5 Martinotti, −100%</text><text x="24" y="245" fill="#a9b1af" font-size="13">L5 pyramidal, Neske and Connors 2016</text>
+<path d="M398.4,220H573.1" stroke="#8d9896" stroke-width="2"/>
+<circle cx="485.8" cy="220" r="5" fill="#8d9896" stroke="#0b1114" stroke-width="2"/>
+<path d="M378.5,233H389.5" stroke="#d18a34" stroke-width="2"/>
+<circle cx="379.8" cy="233" r="5" fill="#d18a34" stroke="#0b1114" stroke-width="2"/>
+<circle cx="388.7" cy="246" r="4.2" fill="#0b1114" stroke="#d18a34" stroke-width="1.6"/>
+<text x="24" y="284" fill="#ece8df">L4 basket, −68%</text><text x="24" y="303" fill="#a9b1af" font-size="13">L4 spiny stellate, Xu et al. 2013</text>
+<path d="M420.5,278H502.3" stroke="#8d9896" stroke-width="2"/>
+<circle cx="461.4" cy="278" r="5" fill="#8d9896" stroke="#0b1114" stroke-width="2"/>
+<path d="M392.8,291H463.4" stroke="#d18a34" stroke-width="2"/>
+<circle cx="392.8" cy="291" r="5" fill="#d18a34" stroke="#0b1114" stroke-width="2"/>
+<circle cx="462.7" cy="304" r="4.2" fill="#0b1114" stroke="#d18a34" stroke-width="1.6"/>
+<text x="24" y="342" fill="#ece8df">L2/3 basket, −28%</text><text x="24" y="361" fill="#a9b1af" font-size="13">L2/3 pyramidal, Atallah et al. 2012</text>
+<path d="M451.9,336H541.1" stroke="#8d9896" stroke-width="2"/>
+<circle cx="496.5" cy="336" r="5" fill="#8d9896" stroke="#0b1114" stroke-width="2"/>
+<path d="M378.4,349H389.6" stroke="#d18a34" stroke-width="2"/>
+<circle cx="381.5" cy="349" r="5" fill="#d18a34" stroke="#0b1114" stroke-width="2"/>
+<circle cx="402.3" cy="362" r="4.2" fill="#0b1114" stroke="#d18a34" stroke-width="1.6"/>
+<text x="24" y="400" fill="#ece8df">All PV cells, −45%</text><text x="24" y="419" fill="#a9b1af" font-size="13">Pyramidal cells, Moore et al. 2018</text>
+<path d="M440.3,394H849" stroke="#8d9896" stroke-width="2"/>
+<circle cx="644.6" cy="394" r="5" fill="#8d9896" stroke="#0b1114" stroke-width="2"/>
+<path d="M386.2,407H412.1" stroke="#d18a34" stroke-width="2"/>
+<circle cx="387.5" cy="407" r="5" fill="#d18a34" stroke="#0b1114" stroke-width="2"/>
+<circle cx="436.1" cy="420" r="4.2" fill="#0b1114" stroke="#d18a34" stroke-width="1.6"/>
+<text x="24" y="458" fill="#ece8df">L2/3 basket, +32%</text><text x="24" y="477" fill="#a9b1af" font-size="13">L2/3 pyramidal, Atallah et al. 2012</text>
+<path d="M282.8,452H332.2" stroke="#8d9896" stroke-width="2"/>
+<circle cx="307.5" cy="452" r="5" fill="#8d9896" stroke="#0b1114" stroke-width="2"/>
+<path d="M352.5,465H365.4" stroke="#d18a34" stroke-width="2"/>
+<circle cx="361.7" cy="465" r="5" fill="#d18a34" stroke="#0b1114" stroke-width="2"/>
+<circle cx="348.8" cy="478" r="4.2" fill="#0b1114" stroke="#d18a34" stroke-width="1.6"/>
+</svg>

@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "An interactive, simulation-driven cortical microcircuit.",
+  "repository": "github:rvsin8/neurograph",
   "type": "module",
   "engines": {
     "node": ">=22.18"
@@ -17,6 +18,9 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test --trace off",
     "validate": "node scripts/validate.ts --convergence",
+    "recordings": "node scripts/recordings.ts",
+    "sensitivity": "node scripts/sensitivity.ts",
+    "report": "node scripts/report.ts",
     "measure": "node scripts/measure.ts"
   },
   "dependencies": {

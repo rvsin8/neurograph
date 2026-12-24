@@ -234,3 +234,20 @@ export function wilson(k: number, n: number): [number, number] {
   const half = (z / (1 + (z * z) / n)) * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n));
   return [mid - half, mid + half];
 }
+
+/** One line of the comparison that scripts/recordings.ts writes to docs/validation. */
+export interface Comparison {
+  group: string;
+  test: string;
+  unit: string;
+  published: number | string;
+  /** What counts as agreement. An open end is infinite here and null in the file. */
+  range: [number | null, number | null] | null;
+  model: number | string;
+  ci: number | null;
+  verdict: Verdict;
+  /** The answer was not known when the rule was written */
+  blind: boolean;
+  source: string;
+  link: string;
+}
