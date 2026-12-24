@@ -9,6 +9,8 @@ export interface Quality {
   samples: number;
   /** Cap on device pixels per CSS pixel */
   maxDpr: number;
+  /** Most pixels drawn per frame. Bounds GPU memory on very large screens. */
+  maxPixels: number;
   /** Triangles in a bouton: subdivision level of an octahedron */
   bouton: number;
   /** Trade resolution for speed when frames run long */
@@ -16,13 +18,14 @@ export interface Quality {
 }
 
 const QUALITY: Record<Tier, Omit<Quality, 'tier' | 'detail' | 'adaptive'>> = {
-  low: { samples: 2, maxDpr: 1.5, bouton: 1 },
-  medium: { samples: 4, maxDpr: 2, bouton: 1 },
-  high: { samples: 4, maxDpr: 2, bouton: 2 },
+  low: { samples: 2, maxDpr: 1.5, maxPixels: 4e6, bouton: 1 },
+  medium: { samples: 4, maxDpr: 2, maxPixels: 4e6, bouton: 1 },
+  // 4K. The built-in screen of every MacBook stays below it.
+  high: { samples: 4, maxDpr: 2, maxPixels: 3840 * 2160, bouton: 2 },
 };
 
 export interface Device {
-  /** GPU name reported by the driver, if any. Null when WebGL 2 is missing. */
+  /** GPU name reported by the driver, if any. Null when it cannot draw the scene. */
   gpu: string | null;
   cores: number;
   /** Gigabytes, as far as the browser tells */
@@ -36,11 +39,12 @@ export function inspectDevice(): Device {
   let gpu: string | null = null;
   try {
     const gl = document.createElement('canvas').getContext('webgl2');
-    if (gl) {
-      const info = gl.getExtension('WEBGL_debug_renderer_info');
-      gpu = String((info && gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) ?? '');
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
+    // The scene is drawn into a half-float target, which WebGL 2 leaves optional.
+    if (gl?.getExtension('EXT_color_buffer_float') ?? gl?.getExtension('EXT_color_buffer_half_float')) {
+      const info = gl!.getExtension('WEBGL_debug_renderer_info');
+      gpu = String((info && gl!.getParameter(info.UNMASKED_RENDERER_WEBGL)) ?? '');
     }
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
   } catch {
     gpu = null;
   }
@@ -74,6 +78,11 @@ export function deviceQuality(): { quality: Quality; supported: boolean } {
   return settled;
 }
 
+/** Share of the full resolution, per side, that keeps a frame within its pixel budget. */
+export function withinBudget(width: number, height: number, maxPixels: number): number {
+  return Math.min(1, Math.sqrt(maxPixels / (width * height)));
+}
+
 /**
  * Chooses the internal render scale from measured frame times.
  *
@@ -84,6 +93,9 @@ export function deviceQuality(): { quality: Quality; supported: boolean } {
  */
 export class RenderScale {
   static readonly STEPS = [1, 0.85, 0.7, 0.58, 0.48] as const;
+  /** Longer than this, a single frame is a hiccup or a hidden tab, ms */
+  static readonly HICCUP = 120;
+  private stalled = false;
   private index = 0;
   private slow = 0;
   private fast = 0;
@@ -100,8 +112,12 @@ export class RenderScale {
 
   /** Report one drawn frame. Returns true if the scale changed. */
   sample(frameMs: number): boolean {
-    // Tab switches and long pauses say nothing about rendering cost.
-    if (!(frameMs > 0) || frameMs > 400) return false;
+    if (!(frameMs > 0)) return false;
+    // One very long frame says nothing about the cost of drawing. Several in a row do.
+    const long = frameMs > RenderScale.HICCUP;
+    const alone = long && !this.stalled;
+    this.stalled = long;
+    if (alone) return false;
     this.sinceClimb += frameMs;
     if (this.trial) return this.judge(frameMs, this.trial);
     this.slow = frameMs > 24 ? this.slow + frameMs : Math.max(0, this.slow - frameMs * 2);
@@ -111,7 +127,7 @@ export class RenderScale {
       this.streak.frames++;
     }
     this.fast = frameMs < 17.8 ? this.fast + frameMs : 0;
-    if (!this.settled && this.slow > 320 && this.index < RenderScale.STEPS.length - 1) {
+    if (!this.settled && this.slow > 320 && this.streak.frames > 2 && this.index < RenderScale.STEPS.length - 1) {
       if (this.sinceClimb < 4000) this.wait *= 2;
       this.trial = { before: this.streak.sum / this.streak.frames, from: this.index, frames: 0, sum: 0 };
       this.index++;
@@ -134,7 +150,8 @@ export class RenderScale {
     // Resizing the targets makes the first frames slow.
     if (t.frames <= 4) return false;
     t.sum += frameMs;
-    if (t.frames < 20) return false;
+    // Sixteen frames, or a second's worth where each one is long.
+    if (t.frames < 20 && t.sum < 1000) return false;
     this.trial = null;
     const after = t.sum / (t.frames - 4);
     if (after < t.before * 0.92 || after < 20) return false;

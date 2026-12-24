@@ -94,7 +94,7 @@ void main() {
 }
 `;
 
-export const axonVertex = /* glsl */ `${HEAD}${CELL_DATA}${VERTEX_BODY}
+export const axonVertex = /* glsl */ `${HEAD}${CELL_DATA}${VERTEX_BODY}${CUTAWAY}
 uniform float uVelocity;     // um per ms
 uniform float uStructure;    // 0 hides axons at rest, 1 shows them
 uniform float uEmphasis;     // 1 for the traced wiring of a selected cell
@@ -127,6 +127,7 @@ void main() {
   float r = base > 0. ? base * max(1., minPx / max(px, 1e-4)) : 0.;
   r *= smoothstep(0., 0.08, look.x);
   if (aShape.x <= 0.) r = 0.;
+  if (look.y < 0.9 && uEmphasis < 0.5) r *= cutaway(position, r);
   vec3 world = position + aNormal * r;
 
   vec3 V = normalize(cameraPosition - position);

@@ -1,11 +1,12 @@
-import { ATMOSPHERE, CELL_DATA, HEAD, LIGHTING } from './common.ts';
+import { ATMOSPHERE, CELL_DATA, CUTAWAY, HEAD, LIGHTING } from './common.ts';
 
 /**
  * Synaptic boutons. Each one lights when its spike arrives and fades with the
  * synaptic time constant: the glow is the conductance trace of that synapse.
  */
 export const boutonVertex = /* glsl */ `${HEAD}${CELL_DATA}
-in vec3 position;            // unit sphere
+uniform vec3 cameraPosition;
+${CUTAWAY}in vec3 position;            // unit sphere
 in vec3 aSeat;
 in vec4 aSynapse;            // presynaptic cell, postsynaptic cell, delay ms, size
 in float aScale;             // current weight relative to intact
@@ -48,6 +49,7 @@ void main() {
   float px = size * uPixels / max(depth, 1.);
   float minPx = mix(0.42, 1.35, clamp(max(g, focus * 0.8), 0., 1.));
   float r = size * max(1., minPx / max(px, 1e-4)) * smoothstep(0., 0.15, vis);
+  if (focus < 0.5) r *= cutaway(aSeat, r);
   vec3 world = aSeat + position * r;
   vNormal = position;
   vWorld = world;

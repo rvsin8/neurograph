@@ -1,5 +1,5 @@
 import { Vector3 } from 'three';
-import { fitDistance, FOV, overview, type Insets, type Pose } from '../render/view.ts';
+import { clearTurn, fitDistance, FOV, overview, type Insets, type Pose } from '../render/view.ts';
 import { goTo, viewport } from '../render/viewport.ts';
 import { SLICE } from '../sim/cells.ts';
 import { useLab } from '../state/store.ts';
@@ -26,7 +26,7 @@ export function frameSlice(preset: Preset = 'slice'): void {
   goTo(pose[preset], !still());
 }
 
-/** Move to what is selected, keeping the direction of view. */
+/** Move to what is selected, keeping the direction of view unless another cell body is in the way. */
 export function frameSelection(): void {
   const { selection, assets } = useLab.getState();
   const { controls } = viewport;
@@ -43,8 +43,14 @@ export function frameSelection(): void {
   const w = max[0] - min[0] + size;
   const h = max[1] - min[1] + size;
   const animate = !still();
+  const distance = fitDistance(w, h, innerWidth, innerHeight, layout.insets);
   void controls.moveTo((min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2, animate);
-  void controls.dollyTo(fitDistance(w, h, innerWidth, innerHeight, layout.insets), animate);
+  void controls.dollyTo(distance, animate);
+  if (selection.kind !== 'cell') return;
+  const bodies = assets.circuit.cells.map((c) => ({ ...c.soma, radius: c.radius }));
+  const degrees = 180 / Math.PI;
+  const turn = clearTurn(bodies[selection.id], bodies, controls.azimuthAngle * degrees, 90 - controls.polarAngle * degrees, distance);
+  if (turn) void controls.rotate(turn / degrees, 0, animate);
 }
 
 /** Slide the view just far enough to bring the selected cell out from behind a panel. */

@@ -6,6 +6,8 @@ const time = (): string => window.document.querySelector('.clock-time')!.textCon
 
 test('loads without errors, draws the circuit, and leaves the view to it', async ({ page }) => {
   await open(page);
+  const icon = await page.locator('link[rel="icon"]').getAttribute('href');
+  expect((await page.request.get(icon!)).headers()['content-type']).toBe('image/svg+xml');
   await expect(page.getByRole('heading', { name: 'NeuroGraph' })).toBeVisible();
   await expect(page.locator('.identity')).toContainText('94 cells, 1,614 synapses');
   // The scene is there, and it is not a blank or blown-out canvas.
@@ -24,7 +26,7 @@ test('runs the evoked response and reports what was measured', async ({ page }) 
   await open(page);
   await read(page, ({ store }) => store.getState().setSpeed(400));
   await page.getByRole('button', { name: 'Run experiment' }).click();
-  await expect(page.getByText(/Half of layer 4 had fired 11\.2 ms/)).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(/Half of layer 4 had fired 11\.2\sms/)).toBeVisible({ timeout: 30_000 });
   await expect(page.locator('.clock-time')).toHaveText('260.0');
   const table = page.getByRole('table', { name: /Mean rate per cell/ });
   await expect(table.getByRole('row')).toHaveCount(4);
@@ -75,6 +77,10 @@ test('keeps the run button in reach and brings the outcome into view', async ({ 
   await expect(page.getByText(/connections cut, L2\/3 pyramidal cells fired at/)).toBeInViewport({ ratio: 1, timeout: 20_000 });
   await expect(page.getByRole('row', { name: /^All inhibitory/ })).toBeInViewport({ ratio: 1 });
   await expect(page.locator('.run-row[data-pinned]')).toHaveCount(0);
+  // The panel fades out over its last 30 pixels. The outcome stays clear of that.
+  await page.waitForTimeout(800);
+  const clear = await page.locator('.outcome').evaluate((el) => el.closest('.scroller')!.getBoundingClientRect().bottom - el.getBoundingClientRect().bottom);
+  expect(clear).toBeGreaterThan(29);
 });
 
 test('orbits, zooms and returns to the overview', async ({ page }) => {

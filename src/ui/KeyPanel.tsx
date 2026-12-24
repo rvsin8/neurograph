@@ -1,7 +1,7 @@
 'use client';
 
 import { FIELD_TAU } from '../render/encode.ts';
-import { CONDUCTION_VELOCITY, DYNAMICS, SYNAPSE } from '../sim/cells.ts';
+import { CONDUCTION_VELOCITY, DYNAMICS, SYNAPSE, SYNAPTIC_LATENCY } from '../sim/cells.ts';
 
 const RS = DYNAMICS.RS;
 
@@ -102,10 +102,10 @@ export function KeyPanel() {
         ))}
         <circle cx="48" cy="17" r="4.6" fill="#d18a34" />
       </svg>
-      <p>A moving light is one spike, travelling at {CONDUCTION_VELOCITY / 1000} m/s along the axon as drawn. It arrives at each contact when the model delivers the input there.</p>
+      <p>A moving light is one spike, travelling at {CONDUCTION_VELOCITY / 1000} m/s along the axon as drawn.</p>
       <h3>Contacts: synaptic conductance</h3>
       <p>
-        A contact lights when a spike arrives and fades as its conductance decays, over {SYNAPSE.tauE} ms for excitatory and {SYNAPSE.tauI} ms for inhibitory synapses. A weakened contact is smaller and dimmer.
+        A contact lights when the model delivers the input to the target cell, {SYNAPTIC_LATENCY} ms after the spike reaches it. It fades as the conductance decays, over {SYNAPSE.tauE} ms for excitatory and {SYNAPSE.tauI} ms for inhibitory synapses. A weakened contact is smaller and dimmer.
       </p>
       <h3>Haze: local firing rate</h3>
       <p>The soft light around active groups is the density of recent spikes, smoothed over {FIELD_TAU} ms and 46 µm.</p>

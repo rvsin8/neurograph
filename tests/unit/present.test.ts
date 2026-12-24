@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import type { Assets } from '../../src/render/geometry/assets.ts';
 import { SceneData } from '../../src/render/gpu.ts';
 import { present, visibleCells, type Presentation } from '../../src/render/present.ts';
-import { chooseTier, qualityFor, RenderScale, type Device } from '../../src/render/quality.ts';
+import { chooseTier, qualityFor, RenderScale, withinBudget, type Device } from '../../src/render/quality.ts';
+import { clearTurn } from '../../src/render/view.ts';
 import { cellsOf, circuit } from './fixture.ts';
 
 const c = circuit();
@@ -64,6 +65,23 @@ describe('presentation', () => {
   });
 });
 
+describe('framing a cell', () => {
+  const bodies = c.cells.map((q) => ({ ...q.soma, radius: q.radius }));
+  const turnFor = (label: string, yaw: number): number => clearTurn(bodies[c.cells.findIndex((q) => q.label === label)], bodies, yaw, 5, 1100);
+
+  it('keeps the direction of view when nothing is in the way', () => {
+    expect(turnFor('L5E-09', 21)).toBe(0);
+  });
+
+  it('turns just far enough when another cell body hides it', () => {
+    // In the opening view of this circuit L23E-21 sits in front of L23E-20.
+    const turn = turnFor('L23E-20', 21);
+    expect(Math.abs(turn)).toBeGreaterThan(0);
+    expect(Math.abs(turn)).toBeLessThanOrEqual(20);
+    expect(turnFor('L23E-20', 21 + turn)).toBe(0);
+  });
+});
+
 describe('quality', () => {
   const device = (d: Partial<Device>): Device => ({ gpu: 'Apple M3 Pro', cores: 12, memory: 8, touch: false, ...d });
 
@@ -74,6 +92,19 @@ describe('quality', () => {
     expect(chooseTier(device({ cores: 2 }))).toBe('low');
     expect(qualityFor('high').detail.spines).toBeGreaterThan(qualityFor('low').detail.spines);
     expect([qualityFor('low').adaptive, qualityFor('low', false).adaptive]).toEqual([true, false]);
+  });
+
+  it('draws laptops and phones at full resolution, and bounds memory beyond', () => {
+    const pixels = (w: number, h: number, tier: 'medium' | 'high'): number => {
+      const { maxPixels } = qualityFor(tier);
+      const share = withinBudget(w, h, maxPixels);
+      expect(w * share * h * share).toBeLessThan(maxPixels * 1.0001);
+      return share;
+    };
+    expect(pixels(3024, 1964, 'high')).toBe(1); // MacBook Pro 14 inch
+    expect(pixels(3456, 2234, 'high')).toBe(1); // MacBook Pro 16 inch
+    expect(pixels(780, 1688, 'medium')).toBe(1); // a phone at 2x
+    expect(pixels(5120, 2880, 'high')).toBeCloseTo(0.75, 5); // a 5K display
   });
 
   /** Frame time when `fixed` ms do not depend on resolution and `fill` ms do. */
@@ -109,5 +140,15 @@ describe('quality', () => {
     drive(s, 6000, 2, 4);
     expect(s.value).toBe(1);
     expect(s.sample(5000)).toBe(false);
+    expect(drive(s, 600, 2, 4)).toEqual([1]);
+  });
+
+  it('helps the slowest machines too, where every frame is a long one', () => {
+    const s = new RenderScale();
+    // 700 ms per frame at full resolution: 25 frames are at most 18 seconds.
+    drive(s, 25, 100, 600);
+    expect(s.value).toBeLessThan(0.7);
+    const stuck = new RenderScale();
+    expect(drive(stuck, 100, 700, 5)).toEqual([1, 0.85, 1]);
   });
 });

@@ -30,9 +30,13 @@ const find = (path: string): string | null => {
 };
 
 createServer((req, res) => {
-  const path = decodeURIComponent(new URL(req.url ?? '/', 'http://local').pathname);
-  const inside = join(root, normalize(path));
-  const file = inside.startsWith(root) ? find(inside) : null;
+  let file: string | null = null;
+  try {
+    const inside = join(root, normalize(decodeURIComponent(new URL(req.url ?? '/', 'http://local').pathname)));
+    if (inside.startsWith(root)) file = find(inside);
+  } catch {
+    // An address that cannot be decoded names no file.
+  }
   if (!file) {
     res.writeHead(404, { 'content-type': 'text/plain' }).end('Not found');
     return;

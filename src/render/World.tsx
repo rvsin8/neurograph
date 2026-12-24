@@ -13,7 +13,7 @@ import { createMaterials, createMeshes, SPINE_REACH } from './meshes.ts';
 import { Picker } from './pick.ts';
 import { Pipeline } from './pipeline.ts';
 import { present, visibleCells } from './present.ts';
-import { RenderScale, type Quality } from './quality.ts';
+import { RenderScale, withinBudget, type Quality } from './quality.ts';
 import { FOV, fitDistance, overview, posePosition, type Insets } from './view.ts';
 import { viewport } from './viewport.ts';
 import { wiringGeometry } from './wiring.ts';
@@ -90,8 +90,7 @@ function Tissue({ assets, insets, quality, still, onReady }: { assets: Assets } 
         boutonScale={meshes.boutons.getAttribute('aScale') as InstancedBufferAttribute}
         marks={meshes.markers.getAttribute('aMark') as InstancedBufferAttribute}
         backdrop={materials.backdrop}
-        samples={quality.samples}
-        adaptive={quality.adaptive}
+        quality={quality}
         onReady={onReady}
       />
     </>
@@ -236,18 +235,18 @@ interface OutputProps {
   boutonScale: InstancedBufferAttribute;
   marks: InstancedBufferAttribute;
   backdrop: { uniforms: Record<string, { value: unknown }> };
-  samples: number;
-  adaptive: boolean;
+  quality: Quality;
   onReady?: () => void;
 }
 
 /** Copies recorded state to the GPU and draws. Runs last in every frame. */
-function Output({ data, boutonScale, marks, backdrop, samples, adaptive, onReady }: OutputProps) {
+function Output({ data, boutonScale, marks, backdrop, quality, onReady }: OutputProps) {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const camera = useThree((s) => s.camera) as PerspectiveCamera;
   const controls = useThree((s) => s.controls) as unknown as CameraControlsImpl | null;
-  const pipeline = useMemo(() => new Pipeline(gl, { samples, bloom: true }), [gl, samples]);
+  const { samples, adaptive, maxPixels } = quality;
+  const pipeline = useMemo(() => new Pipeline(gl, samples), [gl, samples]);
   const scale = useMemo(() => new RenderScale(), []);
   const last = useRef({ view: -1, revision: -1, epoch: -1, ready: false, drawn: false, w: 0, h: 0 });
   const eye = useMemo(() => ({ now: new Matrix4(), before: new Matrix4(), inverse: new Matrix4(), target: new Vector3() }), []);
@@ -286,8 +285,10 @@ function Output({ data, boutonScale, marks, backdrop, samples, adaptive, onReady
     if (dirty) marks.needsUpdate = true;
 
     if (adaptive && l.drawn) scale.sample(delta * 1000);
-    const w = Math.max(2, Math.round(gl.domElement.width * scale.value));
-    const h = Math.max(2, Math.round(gl.domElement.height * scale.value));
+    const full = gl.domElement;
+    const share = scale.value * withinBudget(full.width, full.height, maxPixels);
+    const w = Math.max(2, Math.round(full.width * share));
+    const h = Math.max(2, Math.round(full.height * share));
     if (w !== l.w || h !== l.h) {
       l.w = w;
       l.h = h;
@@ -301,7 +302,7 @@ function Output({ data, boutonScale, marks, backdrop, samples, adaptive, onReady
     if (l.drawn) {
       eye.before.copy(eye.now);
       data.touch();
-      u.uDpr.value = gl.getPixelRatio() * scale.value;
+      u.uDpr.value = gl.getPixelRatio() * share;
       u.uPixels.value = (camera.projectionMatrix.elements[5] * h) / 2;
       controls?.getTarget(eye.target);
       const dist = camera.position.distanceTo(eye.target);
@@ -310,7 +311,8 @@ function Output({ data, boutonScale, marks, backdrop, samples, adaptive, onReady
       gl.info.reset();
       pipeline.render(scene, camera);
       viewport.drawn++;
-      viewport.scale = scale.value;
+      viewport.scale = share;
+      viewport.targets = pipeline.memory;
       if (!l.ready) {
         l.ready = true;
         onReady?.();

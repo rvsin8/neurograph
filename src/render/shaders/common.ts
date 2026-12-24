@@ -34,9 +34,9 @@ float cellGlow(int cell) {
 `;
 
 /**
- * Branches of other cells that pass in front of the selected cell body are
- * thinned to threads, so what was selected can always be seen. Returns the
- * factor to apply to a radius. Needs `cameraPosition`.
+ * Branches and contacts of other cells that pass in front of the selected cell
+ * body taper away, so what was selected can always be seen. Returns the factor
+ * to apply to a radius. Needs `cameraPosition`.
  */
 export const CUTAWAY = /* glsl */ `
 uniform vec4 uReveal;        // selected cell body, strength
@@ -51,9 +51,10 @@ float cutaway(vec3 p, float r) {
   // A cone from the eye, 24 um wide at the cell: constant width on screen.
   float width = 24. * t / len;
   float gap = length(q - axis * t) - r;
-  float keep = smoothstep(width * 0.7, width * 2.6, gap);
+  // Whatever is much closer to the eye than the cell would only loom.
+  float keep = smoothstep(width * 0.7, width * 2.6, gap) * smoothstep(0.2, 0.5, t / len);
   float ahead = smoothstep(14., 34., len - t) * step(0., t);
-  return mix(1., max(keep, 0.09), ahead * uReveal.w);
+  return mix(1., keep, ahead * uReveal.w);
 }
 `;
 

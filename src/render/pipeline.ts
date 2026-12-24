@@ -19,12 +19,6 @@ import { brightFragment, downFragment, finalFragment, screenVertex, upFragment }
 
 const LEVELS = 6;
 
-export interface PipelineOptions {
-  /** MSAA samples for the scene pass */
-  samples: number;
-  bloom: boolean;
-}
-
 /**
  * Scene -> multisampled HDR target -> bloom pyramid -> display.
  *
@@ -46,13 +40,12 @@ export class Pipeline {
   private readonly final: RawShaderMaterial;
   private width = 0;
   private height = 0;
-  readonly options: PipelineOptions;
-  bloomGain = 1;
-  exposure = 1;
+  /** MSAA samples for the scene pass */
+  private readonly samples: number;
 
-  constructor(gl: WebGLRenderer, options: PipelineOptions) {
+  constructor(gl: WebGLRenderer, samples: number) {
     this.gl = gl;
-    this.options = options;
+    this.samples = samples;
     const triangle = new BufferGeometry();
     triangle.setAttribute('position', new BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
     const pass = (fragmentShader: string, uniforms: Record<string, IUniform>): RawShaderMaterial =>
@@ -63,8 +56,6 @@ export class Pipeline {
     this.final = pass(finalFragment, {
       uSource: { value: null },
       uBloom: { value: null },
-      uBloomGain: { value: 1 },
-      uExposure: { value: 1 },
       uAspect: { value: new Vector2(1, 1) },
     });
     this.quad = new Mesh(triangle, this.final);
@@ -75,13 +66,15 @@ export class Pipeline {
 
   private makeScene(w: number, h: number): WebGLRenderTarget {
     return new WebGLRenderTarget(w, h, {
-      samples: this.options.samples,
+      samples: this.samples,
       type: HalfFloatType,
       format: RGBAFormat,
       minFilter: LinearFilter,
       magFilter: LinearFilter,
       depthBuffer: true,
       stencilBuffer: false,
+      // Depth is only needed while the scene is drawn. Not resolving it saves a copy per frame.
+      resolveDepthBuffer: false,
     });
   }
 
@@ -122,37 +115,32 @@ export class Pipeline {
     gl.clear(true, true, false);
     gl.render(scene, camera);
 
-    if (this.options.bloom && this.bloomGain > 0) {
-      const u = this.bright.uniforms;
-      u.uSource.value = this.scene.texture;
-      (u.uTexel.value as Vector2).set(1 / this.width, 1 / this.height);
-      this.draw(this.bright, this.down[0]);
-      for (let i = 1; i < LEVELS; i++) {
-        const src = this.down[i - 1];
-        this.downsample.uniforms.uSource.value = src.texture;
-        (this.downsample.uniforms.uTexel.value as Vector2).set(1 / src.width, 1 / src.height);
-        this.draw(this.downsample, this.down[i]);
-      }
-      for (let i = LEVELS - 2; i >= 0; i--) {
-        const src = i === LEVELS - 2 ? this.down[LEVELS - 1] : this.up[i + 1];
-        this.upsample.uniforms.uSource.value = src.texture;
-        this.upsample.uniforms.uFine.value = this.down[i].texture;
-        (this.upsample.uniforms.uTexel.value as Vector2).set(1 / src.width, 1 / src.height);
-        this.draw(this.upsample, this.up[i]);
-      }
+    const u = this.bright.uniforms;
+    u.uSource.value = this.scene.texture;
+    (u.uTexel.value as Vector2).set(1 / this.width, 1 / this.height);
+    this.draw(this.bright, this.down[0]);
+    for (let i = 1; i < LEVELS; i++) {
+      const src = this.down[i - 1];
+      this.downsample.uniforms.uSource.value = src.texture;
+      (this.downsample.uniforms.uTexel.value as Vector2).set(1 / src.width, 1 / src.height);
+      this.draw(this.downsample, this.down[i]);
+    }
+    for (let i = LEVELS - 2; i >= 0; i--) {
+      const src = i === LEVELS - 2 ? this.down[LEVELS - 1] : this.up[i + 1];
+      this.upsample.uniforms.uSource.value = src.texture;
+      this.upsample.uniforms.uFine.value = this.down[i].texture;
+      (this.upsample.uniforms.uTexel.value as Vector2).set(1 / src.width, 1 / src.height);
+      this.draw(this.upsample, this.up[i]);
     }
     this.final.uniforms.uSource.value = this.scene.texture;
     this.final.uniforms.uBloom.value = this.up[0].texture;
-    this.final.uniforms.uBloomGain.value = this.options.bloom ? this.bloomGain : 0;
-    this.final.uniforms.uExposure.value = this.exposure;
     this.draw(this.final, null);
     gl.autoClear = auto;
   }
 
-  /** Bytes held by render targets, for the performance panel. */
+  /** Bytes held by render targets: 8 per pixel of colour and 4 of depth, for every sample and once more for the result. */
   get memory(): number {
-    const px = this.width * this.height;
-    const scene = px * 8 + px * (this.options.samples || 1) * 12;
+    const scene = this.width * this.height * 12 * (this.samples + 1);
     return scene + [...this.down, ...this.up].reduce((s, t) => s + t.width * t.height * 8, 0);
   }
 

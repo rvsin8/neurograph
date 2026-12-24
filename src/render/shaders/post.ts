@@ -77,8 +77,6 @@ export const finalFragment = /* glsl */ `${HEAD}
 in vec2 vUv;
 uniform sampler2D uSource;
 uniform sampler2D uBloom;
-uniform float uBloomGain;
-uniform float uExposure;
 uniform vec2 uAspect;
 out vec4 outColor;
 
@@ -99,10 +97,10 @@ vec3 srgb(vec3 c) {
 float ign(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
 
 void main() {
-  vec3 c = texture(uSource, vUv).rgb + texture(uBloom, vUv).rgb * uBloomGain;
+  vec3 c = texture(uSource, vUv).rgb + texture(uBloom, vUv).rgb;
   vec2 q = (vUv - 0.5) * uAspect;
   c *= 1. - 0.34 * smoothstep(0.32, 1.05, length(q));
-  c = srgb(film(c * uExposure));
+  c = srgb(film(c));
   c += (ign(gl_FragCoord.xy) - 0.5) / 255.;
   outColor = vec4(c, 1.);
 }

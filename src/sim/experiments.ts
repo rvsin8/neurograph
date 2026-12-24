@@ -139,11 +139,11 @@ export const EXPERIMENTS: Record<ExperimentId, Experiment> = {
       const r = recruitment(s.rec, s.circuit, a, a + ms(this.window[1]));
       const [l4, l23, l5] = E_POPS.map((p) => r[p].latency);
       if (!Number.isFinite(l4)) return 'Fewer than half of the layer 4 cells fired, so the input went no further.';
-      const start = `Half of layer 4 had fired ${l4.toFixed(1)} ms after the current came on.`;
+      const start = `Half of layer 4 had fired ${l4.toFixed(1)}\u00a0ms after the current came on.`;
       if (!Number.isFinite(l23)) return `${start} Fewer than half of the layer 2/3 cells followed.`;
-      const next = `Layer 2/3 followed ${(l23 - l4).toFixed(1)} ms later`;
+      const next = `Layer 2/3 followed ${(l23 - l4).toFixed(1)}\u00a0ms later`;
       if (!Number.isFinite(l5)) return `${start} ${next}, and layer 5 was not recruited.`;
-      return `${start} ${next}, and layer 5 another ${(l5 - l23).toFixed(1)} ms after that.`;
+      return `${start} ${next}, and layer 5 another ${(l5 - l23).toFixed(1)}\u00a0ms after that.`;
     },
   },
 
@@ -213,7 +213,7 @@ export const EXPERIMENTS: Record<ExperimentId, Experiment> = {
       const c = popRates(s.ctl, s.circuit, a, b)[v.post];
       const { pre, post } = { pre: POPULATIONS[v.pre].name, post: POPULATIONS[v.post].name };
       const state = v.scale === 0 ? 'cut' : `at ${v.scale}%`;
-      return `With the ${pre} to ${post} connections ${state}, ${post} cells fired at ${t.toFixed(1)} Hz instead of ${c.toFixed(1)} Hz in the 60 ms after the input.`;
+      return `With the ${pre} to ${post} connections ${state}, ${post} cells fired at ${t.toFixed(1)}\u00a0Hz instead of ${c.toFixed(1)}\u00a0Hz in the 60\u00a0ms after the input.`;
     },
   },
 
@@ -265,7 +265,7 @@ export const EXPERIMENTS: Record<ExperimentId, Experiment> = {
     },
     finding(s, v) {
       const [e, i] = this.effects(s);
-      return `With inhibition at ${v.scale}%, excitatory cells fired at ${e.test.toFixed(1)} Hz instead of ${e.control.toFixed(1)} Hz, and inhibitory cells at ${i.test.toFixed(1)} Hz instead of ${i.control.toFixed(1)} Hz.`;
+      return `With inhibition at ${v.scale}%, excitatory cells fired at ${e.test.toFixed(1)}\u00a0Hz instead of ${e.control.toFixed(1)}\u00a0Hz, and inhibitory cells at ${i.test.toFixed(1)}\u00a0Hz instead of ${i.control.toFixed(1)}\u00a0Hz.`;
     },
   },
 };

@@ -29,8 +29,8 @@ import { COMPACT, NARROW, STILL, useMedia } from './media.ts';
 const World = dynamic(() => import('../render/World.tsx'), { ssr: false });
 
 /**
- * `unsupported` and `broken` mean there will be no 3D view: no WebGL 2, or it
- * failed to start. `lost` means the driver took the context away.
+ * `unsupported` and `broken` mean there will be no 3D view: the browser lacks
+ * what it needs, or it failed to start. `lost` means the driver took the context away.
  */
 type SceneState = 'drawing' | 'visible' | 'unsupported' | 'lost' | 'broken';
 
@@ -246,7 +246,7 @@ function SceneMessage({ state, onRetry }: { state: SceneState; onRetry: () => vo
       <p>
         {state === 'lost'
           ? 'The graphics driver dropped the 3D view. The simulation and its recording are intact.'
-          : 'This browser cannot draw the 3D view, which needs WebGL 2. The simulation, plots and experiments below still work.'}
+          : 'This browser cannot draw the 3D view, which needs WebGL 2 with half-float rendering. The simulation, plots and experiments below still work.'}
       </p>
       {state !== 'unsupported' && <Button onClick={onRetry}>Reload the 3D view</Button>}
     </div>

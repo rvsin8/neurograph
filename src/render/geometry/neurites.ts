@@ -260,8 +260,15 @@ export class TubeBuilder {
 export interface NeuriteDetail {
   /** Multiplies the number of sides per tube */
   sides: number;
-  /** Keep every n-th node along a branch */
+  /** Keep every n-th node along a branch, besides contacts and corners */
   stride: number;
+}
+
+/** Does a branch turn by more than 45 degrees at node i? Its neighbours lie either side of it. */
+function corner(t: Tree, i: number): boolean {
+  const [ax, ay, az] = [t.x[i] - t.x[i - 1], t.y[i] - t.y[i - 1], t.z[i] - t.z[i - 1]];
+  const [bx, by, bz] = [t.x[i + 1] - t.x[i], t.y[i + 1] - t.y[i], t.z[i + 1] - t.z[i]];
+  return ax * bx + ay * by + az * bz < 0.707 * Math.hypot(ax, ay, az) * Math.hypot(bx, by, bz);
 }
 
 function sweepTree(b: TubeBuilder, cell: number, t: Tree, somaRadius: number, d: NeuriteDetail): void {
@@ -291,7 +298,7 @@ function sweepTree(b: TubeBuilder, cell: number, t: Tree, somaRadius: number, d:
       const i = first + q;
       // Start from the last node inside the cell body, which hides the open end.
       if (attach === 0 && q < count - 2 && t.path[i + 1] < somaRadius * 0.9) continue;
-      if (q > 1 && q < count - 2 && q % d.stride !== 0 && !contacts.has(i)) continue;
+      if (q > 1 && q < count - 2 && q % d.stride !== 0 && !contacts.has(i) && !corner(t, i)) continue;
       put(i, t.radius[i]);
     }
     if (contacts.size > 0) roundCorners(px, py, pz, pr, ps);

@@ -8,6 +8,8 @@ import { circuit } from './fixture.ts';
 const c = circuit();
 const stages: number[] = [];
 const g: SceneGeometry = buildGeometry(c, DETAIL.medium, (s) => stages.push(s));
+const light = new Occlusion(c);
+const axons = Object.entries(DETAIL).map(([tier, detail]) => ({ tier, mesh: buildAxons(c, light, detail) }));
 
 /** Share of sampled triangles whose front face points the way their normals do. */
 function outward(m: TubeMesh | SomaMesh): number {
@@ -46,36 +48,33 @@ describe('scene geometry', () => {
     expect(owners.size).toBe(c.cells.length);
   });
 
-  it('draws axons as long as the model says they are', () => {
+  it.each(axons)('draws every axon as long as the model says it is, in $tier detail', ({ mesh }) => {
     // The path length stored at each vertex times the travelling light. Taken
     // along the line that is drawn, it must be the length behind the delays.
-    const { center, shape, vertices } = g.axons;
-    let drawn = 0;
-    let modelled = 0;
+    const { center, shape, cell, vertices } = mesh;
+    const drawn = new Float64Array(c.cells.length);
+    const modelled = new Float64Array(c.cells.length);
     for (let i = 1; i < vertices; i++) {
       // A radius of zero closes a tube; the next vertex starts another one.
       if (shape[i * 2] === 0 || shape[i * 2 - 2] === 0) continue;
       const d = Math.hypot(...[0, 1, 2].map((a) => center[i * 3 + a] - center[i * 3 - 3 + a]));
       if (d === 0) continue;
-      drawn += d;
-      modelled += shape[i * 2 + 1] - shape[i * 2 - 1];
+      drawn[cell[i]] += d;
+      modelled[cell[i]] += shape[i * 2 + 1] - shape[i * 2 - 1];
     }
-    expect(modelled).toBeGreaterThan(100_000);
-    expect(Math.abs(drawn / modelled - 1)).toBeLessThan(0.01);
+    expect(modelled.reduce((s, l) => s + l, 0)).toBeGreaterThan(100_000);
+    for (const [i, l] of drawn.entries()) expect(Math.abs(l / modelled[i] - 1), c.cells[i].label).toBeLessThan(0.01);
   });
 
-  it('runs every axon through its contacts, at the path length that sets their delay', () => {
+  it.each(axons)('runs every axon through its contacts, at the path length that sets their delay, in $tier detail', ({ mesh }) => {
     const { synapses: s } = c;
-    const light = new Occlusion(c);
-    for (const detail of Object.values(DETAIL)) {
-      const { center, shape, cell, vertices } = buildAxons(c, light, detail);
-      const own: number[][] = c.cells.map(() => []);
-      for (let i = 0; i < vertices; i++) own[cell[i]].push(i);
-      for (let k = 0; k < s.count; k += 7) {
-        const here = own[s.pre[k]].filter((i) => Math.hypot(center[i * 3] - s.x[k], center[i * 3 + 1] - s.y[k], center[i * 3 + 2] - s.z[k]) < 0.01);
-        expect(here.length).toBeGreaterThan(0);
-        expect(Math.min(...here.map((i) => Math.abs(shape[i * 2 + 1] - s.path[k])))).toBeLessThan(0.01);
-      }
+    const { center, shape, cell, vertices } = mesh;
+    const own: number[][] = c.cells.map(() => []);
+    for (let i = 0; i < vertices; i++) own[cell[i]].push(i);
+    for (let k = 0; k < s.count; k += 7) {
+      const here = own[s.pre[k]].filter((i) => Math.hypot(center[i * 3] - s.x[k], center[i * 3 + 1] - s.y[k], center[i * 3 + 2] - s.z[k]) < 0.01);
+      expect(here.length).toBeGreaterThan(0);
+      expect(Math.min(...here.map((i) => Math.abs(shape[i * 2 + 1] - s.path[k])))).toBeLessThan(0.01);
     }
   });
 

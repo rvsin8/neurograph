@@ -11,7 +11,19 @@ test('without WebGL 2 the simulation, plots and experiments still work', async (
   await expect(page.getByText(/This browser cannot draw the 3D view/)).toBeVisible();
   await read(page, ({ store }) => store.getState().setSpeed(500));
   await page.getByRole('button', { name: 'Run experiment' }).click();
-  await expect(page.getByText(/Half of layer 4 had fired 11\.2 ms/)).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText(/Half of layer 4 had fired 11\.2\sms/)).toBeVisible({ timeout: 20_000 });
+});
+
+test('without half-float rendering it says so instead of showing a black scene', async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = WebGL2RenderingContext.prototype.getExtension;
+    WebGL2RenderingContext.prototype.getExtension = function (this: WebGL2RenderingContext, name: string) {
+      return name.startsWith('EXT_color_buffer') ? null : (original as (n: string) => unknown).call(this, name);
+    } as typeof original;
+  });
+  await open(page);
+  await expect(page.getByText(/This browser cannot draw the 3D view/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Run experiment' })).toBeEnabled();
 });
 
 test('a lost graphics context keeps the recording and can be recovered', async ({ page }) => {
@@ -32,17 +44,20 @@ test('a lost graphics context keeps the recording and can be recovered', async (
 });
 
 test('lowers the resolution when frames run long, unless a quality was asked for', async ({ page }) => {
-  const play = async (query: string): Promise<{ frame: number; scale: number }> => {
+  const scale = (): Promise<number> => read(page, ({ viewport }) => viewport.scale);
+  /** Play for three seconds. Returns the average time per drawn frame, ms. */
+  const play = async (query: string): Promise<number> => {
     await open(page, query);
     await read(page, ({ store }) => store.getState().run());
     const from = await read(page, ({ viewport }) => viewport.drawn);
     await page.waitForTimeout(3000);
-    return { frame: 3000 / Math.max(1, (await read(page, ({ viewport }) => viewport.drawn)) - from), scale: await read(page, ({ viewport }) => viewport.scale) };
+    return 3000 / Math.max(1, (await read(page, ({ viewport }) => viewport.drawn)) - from);
   };
-  const auto = await play('');
-  test.skip(auto.frame < 30, 'This machine draws fast enough even without a GPU.');
-  expect(auto.scale).toBeLessThan(1);
-  expect((await play('?quality=low')).scale).toBe(1);
+  const frame = await play('');
+  test.skip(frame < 30, 'This machine draws fast enough even without a GPU.');
+  await expect.poll(scale, { timeout: 25_000 }).toBeLessThan(1);
+  await play('?quality=low');
+  expect(await scale()).toBe(1);
 });
 
 test.describe('with motion allowed', () => {

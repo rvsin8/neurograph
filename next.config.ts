@@ -2,7 +2,7 @@ import type { NextConfig } from 'next';
 
 const config: NextConfig = {
   // The app has no server: every state it shows is computed in the browser.
-  // A static export can be hosted anywhere and opened offline once loaded.
+  // A static export can be hosted anywhere.
   output: 'export',
   reactStrictMode: true,
   devIndicators: false,

@@ -1,4 +1,5 @@
 import { EXPERIMENTS, type ExperimentId } from '../sim/experiments.ts';
+import { POPULATIONS } from '../sim/cells.ts';
 import { DT } from '../sim/circuit/build.ts';
 import type { Recorder } from '../sim/recorder.ts';
 import { SETTLE_STEPS } from '../sim/session.ts';
@@ -29,7 +30,7 @@ export function decodeSetup(q: URLSearchParams, s: Pick<LabState, 'circuitSeed' 
     }
     for (const k of ['pre', 'post']) {
       const v = Number(q.get(k));
-      if (k in next && q.has(k) && Number.isInteger(v) && v >= 0 && v < 8) next[k] = v;
+      if (k in next && q.has(k) && Number.isInteger(v) && v >= 0 && v < POPULATIONS.length) next[k] = v;
     }
     values[experiment] = next;
   }
