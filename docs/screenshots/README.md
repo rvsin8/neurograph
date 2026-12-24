@@ -20,6 +20,10 @@ From the production build at high quality, with the default circuit and noise. N
 
 **Inhibition at 372 ms.** Every inhibitory synapse was reduced to 25% at 100 ms. The key on the right says what each kind of light means.
 
+![The slice with four ringed cells, beside a table and a small plot that compare the model with a recording](silencing.jpg)
+
+**Silencing at 344 ms.** A current holds down the four Martinotti cells of layer 2/3, marked by ivory rings. On the left, what Xu et al. (2013) recorded when they silenced these cells, and what the model does over 20 noise seeds: the effect has the right sign and is much too small.
+
 ![A labelled pyramidal cell among the cells it is connected to](subnetwork.jpg)
 
 **Only connected cells.** L23E-12 with its 22 partners at 131 ms, some of them outside this view. The other cells are hidden but still simulated.

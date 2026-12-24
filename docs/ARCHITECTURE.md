@@ -25,8 +25,10 @@ flowchart LR
 | `src/render` | Meshes, shaders, the frame, picking, quality | `sim`, and the store in `World.tsx` and `present.ts` |
 | `src/state` | The store, the animation-frame clock, links and run records | `sim`, types from `render` |
 | `src/ui` | Panels, timeline, plots, keyboard | All of the above |
+| `scripts` | Validation, measurements, the static server | `sim` |
+| `docs/validation` | Results of the validation, written by `scripts`. The app and the documents read them | Nothing |
 
-About 13,000 lines, tests and scripts included.
+About 16,000 lines, tests and scripts included.
 
 ## Time
 
@@ -96,15 +98,19 @@ The scene is full screen. Its optical centre shifts to the middle of the uncover
 
 A set-up is a link: circuit, noise, experiment and parameters travel in the address. *Download this run* saves the interventions, every spike of both circuits and their fingerprints as JSON.
 
-Repeats over 20 noise seeds run in a second worker, so the view stays responsive.
+Repeats over 20 noise seeds and sweeps of a parameter each run in a worker of their own, so the view stays responsive. Their results belong to one set-up. Changing it stops the worker and clears them, so a table never describes an experiment other than the one on screen.
 
 ## Tests
 
-`npm test` runs the unit tests in Node. `npm run test:e2e` drives the production build in Chromium, on a desktop and a phone layout.
+`npm test` runs the unit tests in Node. `npm run test:e2e` drives the production build in Chromium, on a desktop and a phone layout. [GitHub](../.github/workflows/checks.yml) runs both on every change to a pull request, repeats the comparison with recordings on its own machine and fails if a single digit of the committed results changes.
 
 | Claim | Where it is tested |
 |---|---|
 | Equal seeds give equal runs, on published fingerprints | `engine`, `numerics` |
+| The integration agrees with an independent fourth-order solution | `engine`, and Brian2 in `scripts/brian2` |
+| Matching a recorded dose does what it says | `experiments` |
+| The rules of the comparison with recordings, and the numbers quoted from it | `published` |
+| Results are dropped when the set-up they belong to changes | `state` |
 | 144, 60, 24 or an erratic number of frames per second give the same spikes | `playback` |
 | Simulated and real time are told apart, on a slow machine as well | `playback`, `clock` |
 | Stimulation drives the chosen cells, for the chosen time | `session`, `state` |
@@ -121,7 +127,7 @@ Repeats over 20 noise seeds run in a second worker, so the view stays responsive
 
 | Choice | Alternative | Why |
 |---|---|---|
-| Simulate on the main thread | A simulation worker | A step of both circuits takes 11 to 25 µs, so playback at the usual 10 ms per second needs about 2 ms of processor time per second. One thread means no synchronisation and no stale frame |
+| Simulate on the main thread | A simulation worker | A step of both circuits takes 15 to 25 µs, so playback at the usual 10 ms per second needs about 2 ms of processor time per second. One thread means no synchronisation and no stale frame |
 | Own exponential, logarithm, sine and cosine | `Math.exp` and friends | Their last bits differ between browsers, which would break bit-identical runs |
 | Record states and replay them | Recompute when scrubbing | A rewound picture is what was computed, by construction |
 | Own post-processing chain | A library | Twelve small passes, one resolve, and a bloom threshold tied to the brightness of tissue |
@@ -131,4 +137,5 @@ Repeats over 20 noise seeds run in a second worker, so the view stays responsive
 ## Extending it
 
 - **A population or a pathway:** add a row to `POPULATIONS` or `RULES` in [`sim/cells.ts`](../src/sim/cells.ts). Drawing, picking, plots and search follow. Fingerprints change, so update the ones in `tests/unit/engine.test.ts` and in [MODEL.md](MODEL.md).
-- **An experiment:** add its name to `ExperimentId` and an entry to `EXPERIMENTS` in [`sim/experiments.ts`](../src/sim/experiments.ts) (question, protocol, limits, parameters, a plan of interventions and what to measure), and a tab to `EXPERIMENT_TABS` in [`ui/Experiment.tsx`](../src/ui/Experiment.tsx). The panel, the shared link and the repeats work from that entry.
+- **A published measurement:** add it to [`sim/published.ts`](../src/sim/published.ts) with its source and, *before running the model against it*, the rule for agreement. Then `npm run recordings` and `npm run report`.
+- **An experiment:** add its name to `ExperimentId` and an entry to `EXPERIMENTS` in [`sim/experiments.ts`](../src/sim/experiments.ts) (question, protocol, limits, parameters, a plan of interventions and what to measure), and a tab to `EXPERIMENT_TABS` in [`ui/Experiment.tsx`](../src/ui/Experiment.tsx). The panel, the shared link, the repeats and the sweep work from that entry.

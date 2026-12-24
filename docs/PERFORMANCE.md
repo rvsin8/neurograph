@@ -19,25 +19,25 @@ Intel Xeon at 2.10 GHz, 4 cores, Node 22.24, Chromium with the SwiftShader softw
 
 | Independent of the GPU | |
 |---|---|
-| One step of 0.1 ms: your circuit, its control and the recording | 17 to 24 µs, so it runs at 4 to 6 times real time |
-| Building circuit and meshes in a worker, low / medium / high detail | 1.8–1.9 / 1.8–2.2 / 2.3–2.6 s |
-| Script time per drawn frame | 1.7 to 2.1 ms |
+| One step of 0.1 ms: your circuit, its control and the recording | 15 µs, so it runs at 6.6 to 6.8 times real time |
+| Building circuit and meshes in a worker, low / medium / high detail | 1.2 / 1.2 / 1.5–1.6 s |
+| Script time per drawn frame | 1.5 to 1.9 ms |
 | Draw calls per frame | 20 |
 | Frames drawn while paused | 0 |
 | JavaScript heap, at the start and after three more circuits | 8 and 10 MB |
 | Geometries and textures on the GPU, before and after | 8 and 16, unchanged |
-| Download, compressed | 520 kB scripts, 89 kB fonts, 6 kB styles |
+| Download, compressed | 532 kB scripts, 89 kB fonts, 7 kB styles |
 
-Playback normally shows 10 simulated milliseconds per second. That is 100 steps, or about 2 ms of processor time in every second.
+Playback normally shows 10 simulated milliseconds per second. That is 100 steps, or about 1.5 ms of processor time in every second.
 
 | Drawn by the processor, low quality | Desktop, 1440 × 900 at 1× | Phone, 390 × 844 at 1× |
 |---|---|---|
-| First picture after | 3.3–3.7 s | 3.2–3.3 s |
-| Frame time, median | 357–424 ms | 179–205 ms |
-| Frame time, 95th percentile | 483–510 ms | 250–262 ms |
-| Resolution it settled on, per side | 70–85% | 48–85% |
+| First picture after | 2.5–2.7 s | 2.3–2.4 s |
+| Frame time, median | 251–256 ms | 133–153 ms |
+| Frame time, 95th percentile | 289–364 ms | 154–204 ms |
+| Resolution it settled on, per side | 58% | 48–70% |
 
-At two to six frames per second the spikes are the same, but playback falls behind: a frame moves a run by at most 0.1 s of playing time, so that nothing is skipped. The status line says so, and the clock shows the time that really passed.
+At four to eight frames per second the spikes are the same, but playback falls behind: a frame moves a run by at most 0.1 s of playing time, so that nothing is skipped. The status line says so, and the clock shows the time that really passed.
 
 ## GPU memory
 
@@ -59,4 +59,4 @@ Meshes add 10, 17 or 34 MB (low, medium, high).
 - **Few draw calls.** All dendrites are one mesh, all axons another, all contacts one instanced mesh.
 - **Detail where it shows.** Spines exist only within half a millimetre of the camera. Branches narrower than 1.2 pixels are widened and dimmed, which avoids flicker without extra samples.
 - **Resolution last.** When frames take too long, the internal resolution drops in steps while text and plots stay sharp. If that does not help, it goes back up.
-- **Heavy work off the main thread.** Circuits, meshes and the 20-seed repeats are computed in workers.
+- **Heavy work off the main thread.** Circuits, meshes, repeats and sweeps are computed in workers.
