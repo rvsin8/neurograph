@@ -1,0 +1,57 @@
+group,test,unit,published,low,high,model,ci,verdict,blind,source,link
+Rate at rest,L2/3 pyramidal,Hz,0.6,0.5,4.5,4.878,,differs,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Rate at rest,L2/3 basket,Hz,11.7,7.5,23.3,18.42,,agrees,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Rate at rest,L2/3 Martinotti,Hz,0.4,0.03,4.1,6.541,,differs,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Rate at rest,L4 spiny stellate,Hz,0.1,0,0.7,3.934,,differs,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Rate at rest,L4 basket,Hz,7.8,4.3,14.7,8.042,,agrees,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Rate at rest,L5 pyramidal,Hz,2.6,0.4,11.5,4.785,,agrees,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Rate at rest,L5 basket,Hz,17.2,4.6,22,11.09,,agrees,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Rate at rest,L5 Martinotti,Hz,1.7,0.5,6.9,6.425,,agrees,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Spread between cells,L2/3 pyramidal,SD/mean,1.37,,,0.7851,,agrees,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Spread between cells,L2/3 basket,SD/mean,0.6449,,,0.2765,,differs,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Spread between cells,L2/3 Martinotti,SD/mean,1.385,,,0.4037,,differs,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Spread between cells,L4 spiny stellate,SD/mean,1.6,,,0.8392,,agrees,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Spread between cells,L4 basket,SD/mean,0.7059,,,0.7032,,agrees,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Spread between cells,L5 pyramidal,SD/mean,1.131,,,0.3659,,differs,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Spread between cells,L5 basket,SD/mean,0.8462,,,0.2433,,differs,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Spread between cells,L5 Martinotti,SD/mean,1.256,,,0.1933,,differs,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Irregular firing,all cells,CV of intervals,> 0.8,0.8,Infinity,0.5766,,differs,false,Potjans and Diesmann 2014,https://pmc.ncbi.nlm.nih.gov/articles/PMC3920768/
+Balance onto layer 5,inhibitory / excitatory,ratio,1.786,0.8929,2.679,0.8406,,differs,false,Pluta et al. 2015,https://pmc.ncbi.nlm.nih.gov/articles/PMC4624464/
+Delay behind layer 4,L2/3 pyramidal,ms,1.9,-3.1,6.9,12.46,,differs,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Delay behind layer 4,L5 pyramidal,ms,0.9,-4.1,5.9,22.8,,differs,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Order of cell types,layer 2/3,,"PV, E, SST",,,"PV, E, SST",,agrees,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Order of cell types,layer 4,,"PV, E",,,"E, PV",,differs,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Order of cell types,layer 5,,"PV, E, SST",,,"E, PV, SST",,differs,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Size of the response,L2/3 pyramidal,spikes in 50 ms,0.5,0.3,0.8,0.4202,,agrees,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Size of the response,L2/3 basket,spikes in 50 ms,2.9,0.6,4.1,0.696,,agrees,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Size of the response,L2/3 Martinotti,spikes in 50 ms,0.5,0.2,0.7,0.2238,,agrees,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Size of the response,L4 spiny stellate,spikes in 50 ms,0.1,0,0.3,1.039,,differs,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Size of the response,L4 basket,spikes in 50 ms,2,1.5,3.1,0.3367,,differs,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Size of the response,L5 pyramidal,spikes in 50 ms,0.8,0,1.3,0.28,,agrees,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Size of the response,L5 basket,spikes in 50 ms,2.5,1.7,3.6,0.292,,differs,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Size of the response,L5 Martinotti,spikes in 50 ms,0.3,0,0.6,0.09625,,agrees,false,Yu et al. 2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC6813892/
+Silencing,L2/3 Martinotti −88%: L2/3 pyramidal,change,0.776,0.25,1.3,0.1111,0.007459,right direction,true,Xu et al. 2013,https://pmc.ncbi.nlm.nih.gov/articles/PMC3556168/
+Silencing,L2/3 Martinotti −68%: L2/3 pyramidal,change,0.204,0.015,0.393,0.0929,0.01205,agrees,true,Neske and Connors 2016,https://pmc.ncbi.nlm.nih.gov/articles/PMC4960236/
+Silencing,L5 Martinotti −100%: L5 pyramidal,change,0.667,0.154,1.18,0.0971,0.01106,right direction,true,Neske and Connors 2016,https://pmc.ncbi.nlm.nih.gov/articles/PMC4960236/
+Silencing,L4 basket −68%: L4 spiny stellate,change,0.524,0.284,0.764,0.5318,0.0146,agrees,true,Xu et al. 2013,https://pmc.ncbi.nlm.nih.gov/articles/PMC3556168/
+Silencing,L2/3 basket −28%: L2/3 pyramidal,change,0.73,0.468,0.992,0.1772,0.01899,right direction,true,Atallah et al. 2012,https://pmc.ncbi.nlm.nih.gov/articles/PMC3743079/
+Silencing,all PV cells: pyramidal cells,change,1.6,0.4,2.8,0.3756,0.03113,right direction,true,Moore et al. 2018,https://pmc.ncbi.nlm.nih.gov/articles/PMC5875716/
+Silencing,all PV cells: L2/3 basket,change,0.33,0,Infinity,-0.5286,0.03908,differs,true,Moore et al. 2018,https://pmc.ncbi.nlm.nih.gov/articles/PMC5875716/
+Driving,L2/3 basket +32%: L2/3 pyramidal,change,-0.38,-0.525,-0.235,-0.1374,0.01234,right direction,true,Atallah et al. 2012,https://pmc.ncbi.nlm.nih.gov/articles/PMC3743079/
+Driving,all inhibitory cells: their own rate in L2/3,Hz per pA,< 0,-Infinity,0,0.164,0.008249,differs,true,Sanzeni et al. 2020,https://doi.org/10.7554/eLife.54875
+Switching off layer 4,L2/3 pyramidal,change,-1,,,-1.144,0.122,agrees,false,Constantinople and Bruno 2013,https://pmc.ncbi.nlm.nih.gov/articles/PMC4203320/
+Switching off layer 4,L5 pyramidal,change,0,-0.5,0.5,-1.054,0.2188,differs,false,Constantinople and Bruno 2013,https://pmc.ncbi.nlm.nih.gov/articles/PMC4203320/
+Connection probability,L2/3 pyramidal to L2/3 basket,share,0.5111,0.37,0.6504,0.5983,,agrees,false,"Pala and Petersen 2015, in vivo",
+Connection probability,L2/3 pyramidal to L2/3 Martinotti,share,0.3051,0.2025,0.4315,0.6222,,differs,false,"Pala and Petersen 2015, in vivo",
+Connection probability,L2/3 pyramidal to L2/3 pyramidal,share,0.08289,0.06533,0.1047,0.2568,,differs,false,Holmgren et al. 2003,
+Connection probability,L2/3 basket to L2/3 pyramidal,share,0.6667,0.5098,0.7937,0.6154,,agrees,false,Kapfer et al. 2007,
+Connection probability,L2/3 Martinotti to L2/3 pyramidal,share,0.4872,0.3386,0.638,0.6,,agrees,false,Kapfer et al. 2007,
+Connection probability,L4 spiny stellate to L4 spiny stellate,share,0.2,0.1712,0.2323,0.2232,,agrees,false,Feldmeyer et al. 2005,
+Connection probability,L4 spiny stellate to L4 basket,share,0.4302,0.3586,0.505,0.7757,,differs,false,Beierlein et al. 2003,
+Connection probability,L4 basket to L4 spiny stellate,share,0.4368,0.3683,0.5079,0.6729,,differs,false,Beierlein et al. 2003,
+Connection probability,L4 spiny stellate to L2/3 pyramidal,share,0.1,0.07909,0.1257,0.598,,differs,false,"Feldmeyer et al. 2002, 2005",
+Connection probability,L2/3 pyramidal to L5 pyramidal,share,0.1866,0.1665,0.2084,0.5781,,differs,false,Kampa et al. 2006,
+Connection probability,L5 pyramidal to L5 pyramidal,share,0.12,0.1031,0.1394,0.1,,differs,false,Wang et al. 2006,
+Size of one connection,L2/3 pyramidal to L2/3 basket,mV,0.39,0.195,0.78,3.103,,differs,false,Pala and Petersen 2015,https://pmc.ncbi.nlm.nih.gov/articles/PMC4305188/
+Size of one connection,L2/3 pyramidal to L2/3 Martinotti,mV,0.21,0.105,0.42,2.925,,differs,false,Pala and Petersen 2015,https://pmc.ncbi.nlm.nih.gov/articles/PMC4305188/
+Size of one connection,L5 pyramidal to L5 pyramidal,mV,0.27,0.13,0.49,3.579,,differs,false,Campagnola et al. 2022,https://pmc.ncbi.nlm.nih.gov/articles/PMC9970277/

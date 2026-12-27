@@ -1,0 +1,75 @@
+{
+ "circuit": 7,
+ "factor": 1.2,
+ "parameters": [
+  "excitatory to excitatory strength",
+  "excitatory to inhibitory strength",
+  "inhibitory to excitatory strength",
+  "inhibitory to inhibitory strength",
+  "background excitation",
+  "background inhibition",
+  "excitatory decay time",
+  "inhibitory decay time",
+  "inhibitory driving force",
+  "conduction velocity",
+  "membrane capacitance",
+  "recovery after a spike"
+ ],
+ "alone": 24,
+ "random": 200,
+ "plausible": 171,
+ "findings": [
+  {
+   "finding": "The volley reaches layer 4, then layer 2/3, then layer 5",
+   "alone": 24,
+   "random": 199,
+   "plausible": 171,
+   "exceptions": []
+  },
+  {
+   "finding": "It gets as far as half of layer 5",
+   "alone": 24,
+   "random": 186,
+   "plausible": 163,
+   "exceptions": []
+  },
+  {
+   "finding": "Without the output of layer 4, less than a fifth of the response is left in layers 2/3 and 5",
+   "alone": 24,
+   "random": 200,
+   "plausible": 171,
+   "exceptions": []
+  },
+  {
+   "finding": "With inhibition at a quarter, excitatory cells fire more",
+   "alone": 24,
+   "random": 200,
+   "plausible": 171,
+   "exceptions": []
+  },
+  {
+   "finding": "Silencing the interneurons of layer 2/3 raises pyramidal firing there",
+   "alone": 22,
+   "random": 157,
+   "plausible": 156,
+   "exceptions": [
+    "background excitation −17%",
+    "excitatory decay time −17%"
+   ]
+  },
+  {
+   "finding": "It does so by less than 73%, the effect recorded with 28% of the PV spikes gone",
+   "alone": 24,
+   "random": 195,
+   "plausible": 171,
+   "exceptions": []
+  },
+  {
+   "finding": "Driving all inhibitory cells makes them fire more, not less",
+   "alone": 24,
+   "random": 200,
+   "plausible": 171,
+   "exceptions": []
+  }
+ ]
+}
