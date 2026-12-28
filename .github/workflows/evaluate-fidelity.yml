@@ -1,0 +1,37 @@
+name: One locked donor evaluation
+on:
+  push:
+    branches: [review/allen-joint-fidelity]
+    paths: ['.github/workflows/evaluate-fidelity.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: 8ae2f1acf8a6d04b493508f53e149ae62306797d
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.22.3'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12.14'
+      - run: python -m pip install -r research/full.txt
+      - name: Verify sealed sources and acquire the fixed 16 donor slots once
+        run: python research/fidelity/acquire.py "$RUNNER_TEMP/fresh" research/fidelity/signals.json.gz
+      - name: Compute locked metrics and gates
+        run: python research/fidelity/evaluate_joint.py research/fidelity/signals.json.gz
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: locked-test
+          retention-days: 3
+          path: |
+            research/fidelity/signals.json.gz
+            research/fidelity/result.json
+            research/fidelity/test_cost.json
