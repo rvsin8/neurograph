@@ -1,0 +1,478 @@
+{
+ "manifest_sha256": "ca8f31e78f0c47c0106dc453f2c2f251528f55b4a23a79311999ef574859405b",
+ "tolerance_mVeq": 1e-09,
+ "donors": 16,
+ "commands": 63,
+ "ranking": [
+  "lif",
+  "wide",
+  "constrained",
+  "nominal"
+ ],
+ "lif_leads": true,
+ "models": {
+  "nominal": {
+   "rmse": 17.142890453252637,
+   "count": 11.875,
+   "rate_term": 1.1875,
+   "loss": 18.330390453252637
+  },
+  "constrained": {
+   "rmse": 14.314445654090274,
+   "count": 12.067708333333334,
+   "rate_term": 1.2067708333333333,
+   "loss": 15.521216487423608
+  },
+  "lif": {
+   "rmse": 9.65487422134741,
+   "count": 14.140625,
+   "rate_term": 1.4140625,
+   "loss": 11.06893672134741
+  },
+  "wide": {
+   "rmse": 11.278101449490494,
+   "count": 13.416666666666666,
+   "rate_term": 1.3416666666666668,
+   "loss": 12.61976811615716
+  }
+ },
+ "margin": {
+  "sign": "runner-up minus fitted LIF, positive favours LIF",
+  "runner_up": "wide",
+  "total": 1.5508313948097516,
+  "voltage_rmse": 1.6232272281430848,
+  "spike_count": -0.07239583333333321,
+  "residual": 0.0
+ },
+ "margins_all": {
+  "wide": {
+   "total": 1.5508313948097516,
+   "voltage_rmse": 1.6232272281430848,
+   "spike_count": -0.07239583333333321,
+   "residual": 0.0
+  },
+  "constrained": {
+   "total": 4.452279766076199,
+   "voltage_rmse": 4.659571432742865,
+   "spike_count": -0.20729166666666665,
+   "residual": 0.0
+  },
+  "nominal": {
+   "total": 7.2614537319052275,
+   "voltage_rmse": 7.4880162319052275,
+   "spike_count": -0.2265625,
+   "residual": 0.0
+  }
+ },
+ "per_donor": {
+  "lowest_of_four": {
+   "nominal": 0,
+   "constrained": 0,
+   "lif": 15,
+   "wide": 1
+  },
+  "lif_below_runner_up": 15,
+  "lif_lower_voltage_rmse": 15,
+  "lif_smaller_count_error": 4,
+  "lif_larger_count_error": 12,
+  "loss_gap_largest_first": [
+   [
+    481097234,
+    3.620243658258076
+   ],
+   [
+    325632911,
+    2.873229785186922
+   ],
+   [
+    478055511,
+    2.753708439018494
+   ],
+   [
+    500966314,
+    2.4042061896391083
+   ],
+   [
+    487607564,
+    2.3159899321337374
+   ],
+   [
+    497082794,
+    1.9513186199845318
+   ],
+   [
+    503235585,
+    1.8134135488093674
+   ],
+   [
+    479695219,
+    1.7356027957112126
+   ],
+   [
+    476487149,
+    1.4796096929038693
+   ],
+   [
+    322489543,
+    1.1180779202160052
+   ],
+   [
+    325632989,
+    1.0716988740963416
+   ],
+   [
+    473879705,
+    0.9870252150663781
+   ],
+   [
+    475196498,
+    0.4085568499515464
+   ],
+   [
+    481097238,
+    0.3443770144819016
+   ],
+   [
+    489768880,
+    0.26123879694939944
+   ],
+   [
+    476487153,
+    -0.3249950154508596
+   ]
+  ]
+ },
+ "leave_one_out": {
+  "winners": [
+   "lif"
+  ],
+  "runners_up": [
+   "wide"
+  ],
+  "margin_min": 1.4128705772465295,
+  "margin_max": 1.6758864888271265,
+  "folds": [
+   {
+    "omitted": 322489543,
+    "winner": "lif",
+    "runner_up": "wide",
+    "ranking": [
+     "lif",
+     "wide",
+     "constrained",
+     "nominal"
+    ],
+    "margin": 1.5796816264493359,
+    "wide_minus_lif": {
+     "total": 1.5796816264493359,
+     "voltage_rmse": 1.651903848671557,
+     "spike_count": -0.07222222222222219,
+     "residual": 1.1102230246251565e-15
+    }
+   },
+   {
+    "omitted": 325632911,
+    "winner": "lif",
+    "runner_up": "wide",
+    "ranking": [
+     "lif",
+     "wide",
+     "constrained",
+     "nominal"
+    ],
+    "margin": 1.4626715021179422,
+    "wide_minus_lif": {
+     "total": 1.4626715021179422,
+     "voltage_rmse": 1.5298937243401625,
+     "spike_count": -0.06722222222222207,
+     "residual": 1.7763568394002505e-15
+    }
+   },
+   {
+    "omitted": 325632989,
+    "winner": "lif",
+    "runner_up": "wide",
+    "ranking": [
+     "lif",
+     "wide",
+     "constrained",
+     "nominal"
+    ],
+    "margin": 1.5827735628573123,
+    "wide_minus_lif": {
+     "total": 1.5827735628573123,
+     "voltage_rmse": 1.6499957850795344,
+     "spike_count": -0.06722222222222207,
+     "residual": 0.0
+    }
+   },
+   {
+    "omitted": 473879705,
+    "winner": "lif",
+    "runner_up": "wide",
+    "ranking": [
+     "lif",
+     "wide",
+     "constrained",
+     "nominal"
+    ],
+    "margin": 1.5884184734593099,
+    "wide_minus_lif": {
+     "total": 1.5884184734593099,
+     "voltage_rmse": 1.6556406956815302,
+     "spike_count": -0.06722222222222207,
+     "residual": 1.7763568394002505e-15
+    }
+   },
+   {
+    "omitted": 475196498,
+    "winner": "lif",
+    "runner_up": "wide",
+    "ranking": [
+     "lif",
+     "wide",
+     "constrained",
+     "nominal"
+    ],
+    "margin": 1.6269830311336335,
+    "wide_minus_lif": {
+     "total": 1.6269830311336335,
+     "voltage_rmse": 1.6992052533558528,
+     "spike_count": -0.07222222222222219,
+     "residual": 2.886579864025407e-15
+    }
+   },
+   {
+    "omitted": 476487149,
+    "winner": "lif",
+    "runner_up": "wide",
+    "ranking": [
+     "lif",
+     "wide",
+     "constrained",
+     "nominal"
+    ],
+    "margin": 1.555579508270144,
+    "wide_minus_lif": {
+     "total": 1.555579508270144,
+     "voltage_rmse": 1.6305795082701433,
+     "spike_count": -0.07499999999999996,
+     "residual": 6.661338147750939e-16
+    }
+   },
+   {
+    "omitted": 476487153,
+    "winner": "lif",
+    "runner_up": "wide",
+    "ranking": [
+     "lif",
+     "wide",
+     "constrained",
+     "nominal"
+    ],
+    "margin": 1.6758864888271265,
+    "wide_minus_lif": {
+     "total": 1.6758864888271265,
+     "voltage_rmse": 1.7581087110493474,
+     "spike_count": -0.08222222222222242,
+     "residual": 1.5543122344752192e-15
+    }
+   },
+   {
+    "omitted": 478055511,
+    "winner": "lif",
+    "runner_up": "wide",
+    "ranking": [
+     "lif",
+     "wide",
+     "constrained",
+     "nominal"
+    ],
+    "margin": 1.4706395918625024,
+    "wide_minus_lif": {
+     "total": 1.4706395918625024,
+     "voltage_rmse": 1.5345284807513906,
+     "spike_count": -0.06388888888888888,
+     "residual": 6.661338147750939e-16
+    }
+   },
+   {
+    "omitted": 479695219,
+    "winner": "lif",
+    "runner_up": "wide",
+    "ranking": [
+     "lif",
+     "wide",
+     "constrained",
+     "nominal"
+    ],
+    "margin": 1.5385133014163213,
+    "wide_minus_lif": {
+     "total": 1.5385133014163213,
+     "voltage_rmse": 1.6207355236385421,
+     "spike_count": -0.08222222222222197,
+     "residual": 1.1102230246251565e-15
+    }
+   },
+   {
+    "omitted": 481097234,
+    "winner": "lif",
+    "runner_up": "wide",
+    "ranking": [
+     "lif",
+     "wide",
+     "constrained",
+     "nominal"
+    ],
+    "margin": 1.4128705772465295,
+    "wide_minus_lif": {
+     "total": 1.4128705772465295,
+     "voltage_rmse": 1.4850927994687524,
+     "spike_count": -0.07222222222222241,
+     "residual": -4.440892098500626e-16
+    }
+   },
+   {
+    "omitted": 481097238,
+    "winner": "lif",
+    "runner_up": "wide",
+    "ranking": [
+     "lif",
+     "wide",
+     "constrained",
+     "nominal"
+    ],
+    "margin": 1.6312616868316088,
+    "wide_minus_lif": {
+     "total": 1.6312616868316088,
+     "voltage_rmse": 1.7034839090538316,
+     "spike_count": -0.07222222222222219,
+     "residual": -6.661338147750939e-16
+    }
+   },
+   {
+    "omitted": 487607564,
+    "winner": "lif",
+    "runner_up": "wide",
+    "ranking": [
+     "lif",
+     "wide",
+     "constrained",
+     "nominal"
+    ],
+    "margin": 1.499820825654819,
+    "wide_minus_lif": {
+     "total": 1.499820825654819,
+     "voltage_rmse": 1.5637097145437089,
+     "spike_count": -0.06388888888888866,
+     "residual": -1.3322676295501878e-15
+    }
+   },
+   {
+    "omitted": 489768880,
+    "winner": "lif",
+    "runner_up": "wide",
+    "ranking": [
+     "lif",
+     "wide",
+     "constrained",
+     "nominal"
+    ],
+    "margin": 1.6368042346671086,
+    "wide_minus_lif": {
+     "total": 1.6368042346671086,
+     "voltage_rmse": 1.7090264568893296,
+     "spike_count": -0.07222222222222219,
+     "residual": 1.1102230246251565e-15
+    }
+   },
+   {
+    "omitted": 497082794,
+    "winner": "lif",
+    "runner_up": "wide",
+    "ranking": [
+     "lif",
+     "wide",
+     "constrained",
+     "nominal"
+    ],
+    "margin": 1.5241322464647666,
+    "wide_minus_lif": {
+     "total": 1.5241322464647666,
+     "voltage_rmse": 1.6063544686869893,
+     "spike_count": -0.0822222222222222,
+     "residual": -4.440892098500626e-16
+    }
+   },
+   {
+    "omitted": 500966314,
+    "winner": "lif",
+    "runner_up": "wide",
+    "ranking": [
+     "lif",
+     "wide",
+     "constrained",
+     "nominal"
+    ],
+    "margin": 1.4939397418211282,
+    "wide_minus_lif": {
+     "total": 1.4939397418211282,
+     "voltage_rmse": 1.5611619640433485,
+     "spike_count": -0.0672222222222223,
+     "residual": 1.9984014443252818e-15
+    }
+   },
+   {
+    "omitted": 503235585,
+    "winner": "lif",
+    "runner_up": "wide",
+    "ranking": [
+     "lif",
+     "wide",
+     "constrained",
+     "nominal"
+    ],
+    "margin": 1.5333259178764447,
+    "wide_minus_lif": {
+     "total": 1.5333259178764447,
+     "voltage_rmse": 1.61221480676533,
+     "spike_count": -0.07888888888888879,
+     "residual": 3.552713678800501e-15
+    }
+   }
+  ]
+ },
+ "original_superiority_test": {
+  "question": "constrained LTS versus each comparator",
+  "comparisons": {
+   "nominal": {
+    "mean_improvement": 2.8091739658290287,
+    "wins": 16,
+    "n": 16,
+    "tail": 1.52587890625e-05,
+    "passes": true
+   },
+   "lif": {
+    "mean_improvement": -4.4522797660762,
+    "wins": 0,
+    "n": 16,
+    "tail": 1.0,
+    "passes": false
+   },
+   "wide": {
+    "mean_improvement": -2.9014483712664476,
+    "wins": 0,
+    "n": 16,
+    "tail": 1.0,
+    "passes": false
+   }
+  },
+  "all_pass": false,
+  "published": false
+ },
+ "largest_difference_from_published_mVeq": {
+  "command": 3.552713678800501e-15,
+  "donor": 3.552713678800501e-15,
+  "model": 3.552713678800501e-15
+ }
+}
