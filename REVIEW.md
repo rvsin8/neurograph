@@ -1,5 +1,12 @@
 # Independent review packet
 
+The current study has a [pilot-specific reviewer worksheet and AI review
+record](research/pilot/REVIEW.md). Please use the [NG-Allen-1 instructions](research/pilot/README.md)
+for the donor study before the earlier packet below. No external human
+review or endorsement has been received.
+
+## Original RC1 packet
+
 No independent review has taken place. Please use a fresh extraction, report any source modifications and keep the original outcome files for comparison. The code and linked data can be obtained without private research credentials. Read DATASET_PROVENANCE.md before downloading Allen data.
 
 1. Follow RESEARCH_STATE.md. Begin with the quick and passive stages. Check the archived failure in 0a0788e against the matched fixture. Verify that changing one reference parameter causes a failing status.

@@ -33,3 +33,53 @@ Intact minus sum was 27.5 points [18.75, 35.0]. Intact minus partial refit was 1
 ## Archived outputs
 
 research/results/study.json, pairs.json, transfer.json, replication.json and wiring-8.json through wiring-19.json contain the primary numbers and per-trial features. File names ending in failed.json are historical failure records. The current display pins the archived evidence to 9c2113f. All shell stages run from the repository root.
+
+## NG-Allen-1 · does constrained fitting help on unseen donors?
+
+28 December 2026. One [prospectively specified study](research/pilot/PROTOCOL.md).
+Before acquisition, exact single-comparator power at 16 donors was 79.8%
+for a true margin-win probability of 0.80. This design had limited power
+for moderate joint effects. No changes to the claim after initialization.
+
+The [RC1 post hoc diagnostic](research/pilot/RC1.md) shows that omitting
+one high-threshold cell reverses the original mean transfer error. It was
+kept. All six old donor identifiers were excluded from the new allocation.
+We fit on eight donors, chose among training shortlists on four and scored
+16 once. All 28 files passed. There was no substitution or post-test tuning.
+
+**Primary Long Square results.** Compute loss = unmasked 1 ms ΔV RMSE +
+0.10 mV/Hz × rate MAE for a 1 s command. Below, positive numbers favor the
+constrained predictor. The paired effect is comparator minus constrained,
+in mV-equivalent. Intervals resample donors, holding the fit fixed.
+
+|Comparator|Mean difference [95% CI]|Median|Paired dz|Wins above 0.5|One-sided p|
+|---|---:|---:|---:|---:|---:|
+|Original LTS|+2.809 [2.297, 3.312]|+2.593|+2.618|16/16|0.00001526|
+|Fitted LIF|−4.452 [−4.820, −4.062]|−4.657|−5.549|0/16|1|
+|Wide LTS|−2.901 [−3.399, −2.394]|−2.764|−2.754|0/16|1|
+
+The gate required at least 12 wins **per comparator**, mean differences
+above 0.5, better mean loss than the two controls and no failures on
+primary commands. **The joint claim failed.** Control advantages were
+9.690 [8.961, 10.336] versus zero change and 12.755 [12.180, 13.303]
+versus rotating predictions one position within each donor. All selected
+models completed all test commands. Four low-leak LIF training proposals
+triggered the frozen voltage penalty at −90 pA and remain in the ledger.
+
+The predicted step totals were 467 constrained, 771 original, 54 fitted
+LIF and 122 wide against 919 measured events. The smallest loss (11.069)
+belonged to LIF, the smallest descriptive rate MAE (11.875 Hz) to the
+original model. The matched voltage difference favored LIF but its rate
+MAE minus constrained was +2.073 Hz with a paired interval spanning zero.
+The fixed objective can reward missed spikes when voltage error falls.
+
+**Secondary Noise 1.** There were zero detected events in the 13 selected
+recordings. LIF and wide LTS emitted zero, constrained LTS emitted 23 and
+the original emitted 15. A score of one for both-silent F1 is defined by
+convention. No active timing score exists. Reversing the constrained drive
+increased mean loss by 0.199 [0.122, 0.288]. No additional window was
+opened. No equivalence or general biological superiority is inferred.
+
+[Full report](research/pilot/results/report.json) · [all commands](research/pilot/results/sweeps.csv) ·
+[donor means](research/pilot/results/donors.csv) · [parameters and failures](research/pilot/results/fit.json) ·
+[procedure](research/pilot/COMMANDS.md) · [review](research/pilot/REVIEW.md).

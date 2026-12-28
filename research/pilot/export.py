@@ -1,7 +1,10 @@
 """Export the evidence consumed by the Model panel and a flat table for independent reviewers."""
+import argparse
 import csv
-import json
 import gzip
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from cohort import PILOT, encode, require, sha
 from evaluate import verify_archive
@@ -49,10 +52,10 @@ def summary():
     return result
 
 
-def tables():
+def tables(directory):
     rows = read('scores')
     ids = {d['donor']: d for d in read('test')}
-    with (OUTPUT/'sweeps.csv').open('w', newline='') as f:
+    with (directory/'sweeps.csv').open('w', newline='') as f:
         writer = csv.writer(f, lineterminator='\n')
         writer.writerow(['donor', 'specimen', 'NWB', 'sweep', 'family', 'step_pA', 'arm',
                          'loss_mVeq', 'rmse_mV', 'abs_rate_error_Hz', 'rate_bias_Hz', 'spike_F1',
@@ -64,7 +67,7 @@ def tables():
                                  *[values.get(k) for k in ('loss', 'rmse', 'rateMAE', 'bias', 'f1',
                                                            'silentBoth', 'f1Active', 'failure')],
                                  r.get('shiftedFrom') if arm == 'shifted' else None])
-    with (OUTPUT/'donors.csv').open('w', newline='') as f:
+    with (directory/'donors.csv').open('w', newline='') as f:
         writer = csv.writer(f, lineterminator='\n')
         writer.writerow(['endpoint', 'donor', 'commands', 'arm', 'loss_mVeq', 'rmse_mV',
                          'abs_rate_error_Hz', 'rate_bias_Hz', 'spike_F1', 'silent_both_fraction',
@@ -77,7 +80,28 @@ def tables():
                         'successfulCommands', 'activeCommands', 'failures')]])
 
 
+def write(directory):
+    tables(directory)
+    (directory/'inspector.json').write_text(encode(summary()))
+
+
+def check_exports():
+    """Catch stale display summaries and table drift without overwriting the evidence."""
+    with TemporaryDirectory() as temporary:
+        directory = Path(temporary)
+        write(directory)
+        for name in ('sweeps.csv', 'donors.csv', 'inspector.json'):
+            require((directory/name).read_bytes() == (OUTPUT/name).read_bytes(),
+                    f'generated export differs from archive: {name}')
+    print('Inspector summary and both CSVs match the archived scores and traces byte for byte.')
+
+
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--check', action='store_true', help='Compare in a temporary directory')
+    args = parser.parse_args()
     verify_archive()
-    tables()
-    (OUTPUT/'inspector.json').write_text(encode(summary()))
+    if args.check:
+        check_exports()
+    else:
+        write(OUTPUT)

@@ -1,0 +1,14 @@
+NG-Allen-1 16 donors, 76 traces. Recomputed all controls, scores, donor means, intervals, exact tails and decision.
+paired-effects Individual donor effects, fixed 0.5 margin and paired mean with 95% donor intervals.
+components Voltage, rate and spike timing conditional on recorded activity, with donor intervals.
+traces First allocated donor 325632911, highest eligible pulse and first noise window.
+Page 1 body bottom 90.0 pt
+Page 2 body bottom 93.1 pt
+Page 3 body bottom 67.6 pt
+Page 4 body bottom 105.8 pt
+Page 5 body bottom 93.7 pt
+Page 6 body bottom 66.0 pt
+Page 7 body bottom 69.8 pt
+Page 8 body bottom 108.3 pt
+Page 9 body bottom 59.8 pt
+NeuroGraph-Donor-Study.pdf

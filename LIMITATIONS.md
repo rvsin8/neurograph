@@ -9,3 +9,25 @@ Read the [original model limitations](docs/LIMITATIONS.md) alongside the release
 - **Readout.** 60 ms includes the pulse itself. Direct wiring may be enough. The analysis tests two groups, one mask per wiring and disjoint noise seed IDs. It cannot identify memory capacity or learning in the neural model. Bootstrap intervals condition on the selected trials and models. Multiple exploratory comparisons are unadjusted.
 - **Engineering.** Six-digit scale is headless, short and synthetic. The detailed renderer and the experiment UI are for the original small circuit. Rendering was slow on software WebGL. No hardware GPU throughput, multi-browser equivalence, screen-reader audit, hosted CI status or independent expert evaluation has been established.
 - **Distribution.** A local candidate and self-contained source package are provided for review. No upstream merge, public release upload, patent or license grant, peer review or endorsement is claimed.
+
+## NG-Allen-1 · a closed negative pilot
+
+- One catalog, one line, one specimen per donor and available stimulus bands
+  define the population. A chosen command can reflect the originating lab's
+  assessment of excitability. No per-donor calibration or baseline voltage
+  enters the solver. Predictions concern voltage change conditional on drive.
+- Animals could share litter, environment or preparation effects. Inference
+  assumes independent exchangeable donors. The 95% intervals condition on
+  one training set, one four-donor validation split and one search. No
+  inference treats commands, spikes or time samples as independent subjects.
+- The LTS ranges are regularization assumptions around a point model.
+  Wide LTS still has a finite search box. Equal budgets explore different
+  densities. The comparison cannot isolate the value of physiology itself.
+  Only the pilot LIF adapter has a fitted post-spike hold.
+- The chosen loss can reward a smooth trace that misses spikes. LIF produces
+  no spike shape. Timing F1 depends on rate, detection definitions and silent
+  commands. The 13 Noise 1 windows had no recorded spikes. The data cannot
+  support claims of active-trial spike timing generalization to noise.
+- [Internal AI review](research/pilot/REVIEW.md), frozen artifacts and code
+  replay do not replace human review or multi-laboratory replication. No
+  model changes to the interactive circuit follow from these findings.

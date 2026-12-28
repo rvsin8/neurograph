@@ -27,3 +27,21 @@ The first NEST 3.11.0 and NEURON 9.0.2 comparisons are passive only. They provid
 An additional LIF benchmark isolates event ordering without quadratic interpolation. Three cells, step 0.1 ms, duration 200 ms, rest and reset −60 mV, threshold −40 mV, C 100 pF, leak 5 nS, DC 220/170/95 pA, no refractory hold. One feedforward +5 mV jump after each first-cell event with 1.3 ms delay and one −4 mV jump after each second-cell event with 2.7 ms delay target cell 3. Integrate exact leak, then apply due voltage jumps at the right endpoint before threshold and reset. NEST iaf_psc_delta, no current-based approximation. Require identical ordered (cell, bin) pairs including at least one target spike, and ≤1e−8 mV maximum endpoint mismatch across all cells. The tolerance allows roundoff from 2,000 updates but rejects a bin shift. Fail without aligning spike trains. This is a calibration of the discrete jump convention only, separate from the production conductance network.
 
 The [NEST delta model](https://nest-simulator.readthedocs.io/en/stable/models/iaf_psc_delta.html) matched all 32 ordered events, including 5 target spikes, and the maximum difference across 6,000 endpoint voltages was 2.56e−13 mV. See research/results/timing.json. This independent three-cell fixture uses lifStep and a simple future-jump array, separate from the production delay queue. To isolate the jump convention, add the sum of arriving weights in mV to the exact leaky endpoint, then compare to threshold.
+
+## NG-Allen-1 baseline replay · 28 December 2026
+
+The [RC1 replay](research/pilot/RC1.md) recomputed the tagged numerical
+comparisons before fitting. The matched Heun subthreshold error was
+5.68434×10⁻¹⁴ mV and 2.70894×10⁻¹⁴ pA. The two RS spike midpoint
+differences were 0.0175 and 0.0125 ms in magnitude. The independent
+ten-seed Brian2 run reproduced a maximum population mean discrepancy
+of 0.105 Hz and single-cell rate correlation of 0.999662. The signed
+current, passive NEST and NEURON and delayed NEST checks reproduced
+their stored output. See [raw logs](research/pilot/evidence).
+
+NG-Allen-1 uses the production LTS solver and exact LIF update with an
+explicit hold in the isolated comparison. The [prediction replay](research/pilot/replay_models.py)
+checks code against its own archived outputs. No new comparison of fitted
+LTS trajectories against a third simulator was performed. The original FS
+discrepancies remain. Agreement on the numerical fixtures cannot establish
+biological prediction or resolve an empirical failure.

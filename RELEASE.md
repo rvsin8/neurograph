@@ -1,4 +1,18 @@
-# NeuroGraph 0.2.0-rc.1
+# NeuroGraph 0.2 · NG-Allen-1 review materials
+
+This review branch extends the existing 0.2.0-rc.1 application with a
+read-only held-out trace inspector and a separate [research package](research/pilot/README.md).
+The [pilot manuscript](research/pilot/NeuroGraph-Donor-Study.pdf) accompanies
+the original report. The application version and RC1 tag are unchanged.
+No merge, production release or deployment was made. The branch has a
+[checkpoint map](research/pilot/COMMANDS.md) and [source manifest](research/pilot/SHA256SUMS).
+Use `python research/pilot/package.py /tmp/NG-Allen-1-release` from a clean
+Git checkout after a production build to recreate these review materials.
+When rebuilding from a new Git archive, use the revision embedded in
+next.config.ts and serve the output locally. The RC1 packaging script
+below describes that original distribution only.
+
+## Original 0.2.0-rc.1 notes
 
 Review candidate for the existing browser lab. Do not interpret the version as independent scientific approval.
 

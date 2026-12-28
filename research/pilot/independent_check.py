@@ -9,6 +9,7 @@ import hashlib
 import itertools
 import json
 import math
+import re
 import statistics
 import sys
 from collections import defaultdict
@@ -152,8 +153,50 @@ def independent():
     print('Primary joint superiority:', archived['primary']['superiority'])
 
 
+def select_native(stimuli, allow_noise):
+    """Reconstruct the shortlist without the manifest, voltage data or production code."""
+    steps = {}
+    noise = []
+    for key in sorted(stimuli, key=lambda x: int(x.split('_')[1])):
+        index = int(key.split('_')[1])
+        entry = stimuli[key]
+        family = entry['aibs_stimulus_name'].asstr()[()]
+        if family == 'Noise 1' and allow_noise:
+            noise.append(index)
+        if family != 'Long Square':
+            continue
+        amp = int(np.rint(float(entry['aibs_stimulus_amplitude_pa'][()])))
+        target = (-70 if -130 <= amp <= -10 else 70 if 10 <= amp < 110 else
+                  150 if 110 <= amp < 190 else 230 if 190 <= amp <= 280 else None)
+        if target is not None and (target not in steps or abs(amp-target) < abs(steps[target][1]-target)):
+            steps[target] = (index, amp)
+    result = [(i, 'Long Square', a, goal) for goal, (i, a) in sorted(steps.items())]
+    if noise:
+        result.append((noise[0], 'Noise 1', None, None))
+    return result
+
+
+def native_onset(x, hz, amp):
+    """Detect runs on the stimulus alone, using byte spans instead of a differenced mask."""
+    if amp is None:
+        driven = np.abs(x[hz//2:]) > .1
+        check(driven.any(), 'missing noise')
+        start = hz//2 + int(np.argmax(driven))
+        check(np.std(x[start:start+hz]) > 1, 'noise variance')
+    else:
+        mask = (np.abs(x-amp) <= .1).astype('u1').tobytes()
+        spans = [match.span() for match in re.finditer(b'\x01+', mask)]
+        check(spans, 'missing step')
+        start, end = max(spans, key=lambda pair: pair[1]-pair[0])
+        check(abs((end-start)-hz) <= hz//1000, 'step length')
+    check(start >= hz//10 and len(x) >= start+hz, 'incomplete window')
+    check(np.max(abs(x[start-hz//10:start])) <= .1, 'holding current')
+    check(np.max(abs(x[start:start+hz])) <= 2000, 'drive out of range')
+    return start
+
+
 def sources(directory):
-    """Read cached native traces independently. No network, model fitting or new score."""
+    """Rebuild choices, onsets and native signals from cached NWBs, with no model calls."""
     import h5py
     seen, keys = set(), set()
     for row in load('development')+load('test'):
@@ -162,24 +205,41 @@ def sources(directory):
             check(hashlib.file_digest(h, 'sha256').hexdigest() == row['sha256'], 'NWB hash')
         with h5py.File(file) as f:
             check(int(f['general/aibs_specimen_id'][()]) == row['specimen'], 'specimen')
-            for s in row['sweeps']:
-                name = 'Sweep_'+str(s['sweep'])
-                start, hz = s['onsetIndex'], s['rate_Hz']
-                def signal(group, scale):
-                    group = f[group + '/' + name]
-                    d = group['data']
-                    check(float(group['starting_time'].attrs['rate']) == hz, 'sample frequency')
-                    check(group['aibs_stimulus_name'][()].decode() == s['family'], 'stimulus')
-                    conversion = 1. if row['IVSCC'] == '1.0' else float(d.attrs['conversion'])
-                    return d[start-hz//10:start+hz].astype('d')*conversion*scale
-
-                current = signal('stimulus/presentation', 1e12)
-                voltage = signal('acquisition/timeseries', 1e3)
+            check(f['general/aibs_cre_line'].asstr()[()] == 'Sst-IRES-Cre', 'line')
+            check(f['general/subject/species'].asstr()[()] == 'Mus musculus', 'species')
+            provenance = f['general/generated_by'].asstr()[:]
+            tags = dict(zip(provenance[::2], provenance[1::2], strict=True))
+            # This independent path targets the released 1.0 archive only, already SI.
+            check(tags['pipeline'] == 'IVSCC' and tags['version'] == '1.0' == row['IVSCC'], 'version')
+            inputs = f['stimulus/presentation']
+            picks = select_native(inputs, row['split'] == 'test')
+            check(all(any(a is not None and sign*a > 0 for _, _, a, _ in picks)
+                      for sign in (-1, 1)), 'missing polarity')
+            for (index, family, amp, target), s in zip(picks, row['sweeps'], strict=True):
+                check((index, family, amp, target) == (s['sweep'], s['family'], s['amplitude'], s['target']),
+                      'disagrees with prespecified sweep selection')
+                name = 'Sweep_'+str(index)
+                stimulus, response = inputs[name], f['acquisition/timeseries/'+name]
+                hz = int(stimulus['starting_time'].attrs['rate'])
+                check(hz > 0 and hz % 10000 == 0 and hz == s['rate_Hz'], 'sample frequency')
+                for group, unit in [(stimulus, b'Amps'), (response, b'Volts')]:
+                    check(group['starting_time'].attrs['rate'] == hz, 'paired rate')
+                    check(group['starting_time'][()] == s['origin_s'], 'origin')
+                    check(group['aibs_stimulus_name'].asstr()[()] == family, 'stimulus family')
+                    check(group['data'].attrs['unit'] == unit, 'bad SI unit')
+                x = stimulus['data'][:].astype('d')*1e12
+                check(x.ndim == 1 and np.isfinite(x).all(), 'invalid current')
+                start = native_onset(x, hz, amp)
+                check(start == s['onsetIndex'], 'onset disagreement')
+                y = response['data'][:].astype('d')*1e3
+                check(y.shape == x.shape and np.isfinite(y).all(), 'invalid recording')
+                current, voltage = [v[start-hz//10:start+hz] for v in (x, y)]
                 baseline = float(np.median(voltage[:hz//10]))
+                sd = float(np.std(voltage[:hz//10]))
                 equal(baseline, s['baseline_mV'], 'pre-onset median')
-                check(np.max(abs(current[:hz//10])) <= .1, 'holding current')
-                if s['amplitude'] is not None:
-                    check(abs(float(np.median(current[-hz:]))-s['amplitude']) <= .1, 'step level')
+                equal(sd, s['baselineSD_mV'], 'pre-onset SD')
+                check(-100 <= baseline <= -35 and sd <= 5, 'baseline')
+                check(voltage[-hz:].min() >= -150 and voltage[-hz:].max() <= 100, 'voltage bounds')
                 below = voltage[hz//10-1:-1] < -20.
                 crossing = np.nonzero(np.logical_and(below, voltage[-hz:] >= -20.))[0]
                 events, next_allowed = [], 0
@@ -197,7 +257,8 @@ def sources(directory):
                 seen.add(s['deltaVSHA256'])
                 keys.add((row['specimen'], s['sweep']))
     check(len(keys) == len(seen), 'sweep overlap')
-    print(f'All {len(keys)} selected sweeps in 28 cached NWBs match native waveforms and event hashes.')
+    print(f'All {len(keys)} sweeps in 28 cached NWBs match independent selection, onsets, QC,'
+          ' waveform and event hashes.')
 
 
 if __name__ == '__main__':

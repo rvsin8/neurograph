@@ -16,3 +16,37 @@ The calibration LIF in src/sim/lif.ts uses C v′=g(rest−v)+I and constant dri
 See research/results for full values. Smooth RS state errors were 5.68e−14 mV and 2.71e−14 pA. Both spikes matched within 0.0175 ms. The decay test gave maxima of 1.76e−5 mV, 7.89e−6 pA excitatory and 2.09e−5 pA inhibitory (rounded up). Summed magnitude ratios were 1.188812 and 1.188813. These are endpoint currents, distinct from mean currents inside the integrator. The passive backward Euler peak error against the analytic curve was 0.0073423 mV. Matching discrete solvers gave errors below 5e−14 mV.
 
 npm run validate reproduced the 500 ms refined counts (12 RS, 7 IB, 23 LTS, 41 FS), with a 0.1 ms last-spike shift for FS. Six-seed mean total rates round to 260.3 spikes/s at 1×, 2× and 5× refinement. This does not establish trajectory equivalence.
+
+## NG-Allen-1 · isolated cells and the measurement clock
+
+The [solver adapter](research/pilot/cell.ts) sets v(0) to −56 mV and
+u(0) to 0 pA in LTS. There are no incoming events or background noise.
+With x = v − vr, vt − vr = 14 mV and G = 14k + b, the continuous
+linearization at rest has matrix
+
+    [ −14k/C   −1/C ]
+    [   ab      −a  ]
+
+The trace is negative and the determinant aG/C positive across both
+search boxes. Steady-state slope resistance is 1000/G MΩ. C/G is a
+scale in ms, generally different from either eigenmode. Local stability
+does not bound the numerical trajectory under a large current. LIF takes
+the exact bin endpoint vr + I/G + (v − vr − I/G) exp(−hG/C) for
+h = 0.1 ms, detects threshold there and holds the reset for the fitted
+number of subsequent bins. LIF has no action-potential waveform.
+
+The analysis compares native left-aligned 1 ms means and simulated means
+of ten post-step values. The residual offset is at most 0.1 ms. Recorded
+spikes are upward −20 mV crossings in [0,1000) ms with ≥2 ms separation.
+Model events occur on (0,1000] ms. The inclusive ±5 ms match has a
+10⁻¹⁰ ms rounding allowance. The [second implementation](research/pilot/independent_check.py)
+instead converts times to integer nanoseconds and maximizes one-to-one
+matches by dynamic programming. Its scores, paired moments, percentile
+endpoints and enumerated sign tails agree with the original within
+absolute or relative tolerance 2×10⁻¹². The [replay](research/pilot/evidence/offline.txt)
+matched every archived model event and voltage bin exactly.
+
+These checks verify the frozen numerical procedure. The validation does
+not estimate a continuum-limit result for the fitted parameters. The four
+LIF guard failures were caused by low leaks under hyperpolarizing input,
+as shown by the analytic endpoints in the [study](research/pilot/NeuroGraph-Donor-Study.pdf).

@@ -1,4 +1,23 @@
-# Acceptance review · 0.2.0-rc.1
+# Internal evidence score · NG-Allen-1
+
+**77/100, up from 74/100 at RC1.** This assessment uses the original
+weights and RC1 subcategories. The three additional points reflect a more
+stringent evaluation, independent of whether the primary hypothesis passed.
+It failed. The score is a judgment by the implementing team.
+
+|Category|RC1|Now|Evidence for the change or decision to hold|
+|---|---:|---:|---|
+|Scientific accuracy|20/25|20/25|The [replay](research/pilot/RC1.md) recovered the reference results. The nonlinear comparisons still have scope limits, and the fitted LTS trajectories lack a separate convergence study.|
+|Research validation|17/25|20/25|Allen evaluation rises from 5 to 7 of 8 for a [prespecified donor split](research/pilot/PROTOCOL.md), disjoint validation, 16 test animals and [native signal checks](research/pilot/evidence/reselection.txt). Baselines rise from 4 to 5 of 5 for the fixed original, fitted LIF, equal-budget wide LTS and command controls. Paired design stays at 5/6 and contribution at 3/6. One training draw, silent noise windows, one laboratory and no replication limit generalization.|
+|Engineering|16/20|16/20|[Hosted numerical CI](https://github.com/rvsin8/neurograph/actions/runs/52210327781) and [local tests](research/pilot/COMMANDS.md) now cover the pilot. A hosted run of the full app workflow, hardware GPU data and portable validation remain outstanding.|
+|Visual and interactive|11/15|11/15|The [trace inspector](research/pilot/evidence/inspector-1440.png) adds checked data, paired estimates and keyboard export. Chromium tests do not substitute for human usability and accessibility evidence.|
+|Publication and reproduction|10/15|10/15|[Companion study](research/pilot/NeuroGraph-Donor-Study.pdf), public review branch and [reproduction instructions](research/pilot/README.md) strengthen the record. The original external review allocation remains 0/3. The [AI review](research/pilot/REVIEW.md) does not qualify as independent scientific validation.|
+|**Total**|**74**|**77**|No publication, endorsement or external grade is implied.|
+
+The historical 18/56 biological comparison count, the pilot's binary
+decision and this software assessment describe three different questions.
+
+## Original RC1 scorecard · preserved for comparison
 
 This is an internal evidence assessment, not an external evaluation. Only the five category weights were specified. The component allocations below are an explicit judgment call so reviewers can disagree with an individual score. A pass on a numerical regression does not earn physiological validity.
 

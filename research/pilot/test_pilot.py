@@ -13,6 +13,7 @@ from cohort import PILOT, EXCLUDED, power, validate
 from development import DEVELOPMENT, get_development
 from evaluate import NOISE, STEP, ZERO, eligible_test, score_records
 from fit import check_partition, rank
+from independent_check import native_onset, select_native
 from inputs import (Trial, cohort, detect, extract, onset, select, signal_sha,
                     validate_manifest, values)
 from metrics import by_donor, component_difference, interval, matches, paired, score, summarize
@@ -133,6 +134,30 @@ class SyntheticIngestion(unittest.TestCase):
         v = np.full(11000, -65.)
         v[[500, 510, 520, 10499, 10500]] = 20.
         self.assertEqual(detect(v, 500, 10000), [0., 2., 999.9])
+
+    def test_independent_native_selection_includes_ties_and_missing_bands(self):
+        self.a['aibs_stimulus_amplitude_pa'][()] = 74.5
+        for i, amp, family in [(10, 66, STEP), (8, -130, STEP), (4, 190, STEP),
+                                (7, 281, STEP), (15, 20, NOISE), (9, 22, NOISE)]:
+            entry = self.f.create_group(f'stimulus/presentation/Sweep_{i}')
+            entry['aibs_stimulus_amplitude_pa'] = amp
+            entry['aibs_stimulus_name'] = family
+        chosen = [(8, STEP, -130, -70), (5, STEP, 74, 70), (4, STEP, 190, 230)]
+        self.assertEqual(select_native(self.f['stimulus/presentation'], False), chosen)
+        self.assertEqual(select_native(self.f['stimulus/presentation'], True),
+                         [*chosen, (9, NOISE, None, None)])
+
+    def test_independent_native_onsets_reject_short_steps_and_contamination(self):
+        x = np.zeros(18000)
+        x[10:15] = x[5300:15300] = -70
+        self.assertEqual(native_onset(x, 10000, -70), 5300)
+        with self.assertRaisesRegex(ValueError, 'step length'):
+            native_onset(x[:15000], 10000, -70)
+        x[5300:15300] += np.arange(10000) % 8
+        self.assertEqual(native_onset(x, 10000, None), 5300)
+        x[4950] = 200
+        with self.assertRaisesRegex(ValueError, 'holding current'):
+            native_onset(x, 10000, None)
 
 
 class Design(unittest.TestCase):

@@ -1,0 +1,8 @@
+Expected rejection for research/pilot/results/inspector.json - generated export differs from archive: inspector.json
+Expected rejection for research/pilot/results/donors.csv - generated export differs from archive: donors.csv
+Expected rejection for research/pilot/results/sweeps.csv - generated export differs from archive: sweeps.csv
+Expected rejection for research/pilot/PROTOCOL.md - lock drift: research/pilot/PROTOCOL.md
+Expected rejection for src/sim/engine.ts - lock drift: src/sim/engine.ts
+Expected rejection for research/pilot/results/fit.json - lock drift: research/pilot/results/fit.json
+Expected rejection for research/pilot/results/report.json - archive mismatch: report.json
+Verified 7 fail-closed checks using single trailing-newline changes on a disposable copy.

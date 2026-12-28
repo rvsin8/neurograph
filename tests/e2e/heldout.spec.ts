@@ -68,3 +68,14 @@ test('held-out inspector rejects altered data and retries without stale traces',
   await dialog.getByRole('button', { name: 'Retry' }).click();
   await expect(dialog.getByRole('img', { name: /Baseline-relative/ })).toBeVisible();
 });
+
+test('held-out inspector requires a verified source even when Web Crypto is unavailable', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => Object.defineProperty(globalThis.crypto, 'subtle', { value: undefined }));
+  await page.getByRole('button', { name: 'Model', exact: true }).click();
+  await page.getByRole('button', { name: 'Inspect held-out traces' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Held-out responses' });
+  await expect(dialog.getByRole('alert')).toContainText('localhost or HTTPS');
+  await expect(dialog.getByRole('img')).toHaveCount(0);
+  await expect(dialog.getByRole('button', { name: 'Save sweep JSON' })).toHaveCount(0);
+});

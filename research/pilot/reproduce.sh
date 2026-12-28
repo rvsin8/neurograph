@@ -6,7 +6,7 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 case "${1:-check}" in
   check)
     python -m unittest discover -s research/pilot -v
-    python research/pilot/evaluate.py
+    python research/pilot/export.py --check
     python research/pilot/independent_check.py
     python research/pilot/replay_models.py
     ;;

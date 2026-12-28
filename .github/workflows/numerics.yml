@@ -22,3 +22,10 @@ jobs:
       - run: node research/smoke.ts
       - name: Check donor isolation, all predictions and paired inference offline
         run: bash research/pilot/reproduce.sh check
+      - name: Verify the frozen donor study against its review manifest
+        run: |
+          grep -E '  (public/pilot/|research/pilot/|src/ui/heldout/)' research/pilot/SHA256SUMS | sha256sum --check --quiet -
+      - name: Rebuild the donor paper, figures and tables in the independent checkout
+        run: |
+          bash research/pilot/reproduce.sh render
+          git diff --exit-code -- research/pilot/NeuroGraph-Donor-Study.pdf research/pilot/figures research/pilot/results

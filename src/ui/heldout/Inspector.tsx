@@ -122,7 +122,9 @@ function Donor({ entry, arm, choose }: { entry: Archive; arm: Arm; choose: (name
     return () => { current = false; };
   }, [entry, attempt]);
   if (failed) return <div className={styles.loading} role="alert">
-    Could not verify the archived traces. <button className="link" onClick={() => { fail(false); retry(attempt + 1); }}>Retry</button>
+    Could not verify the archived traces. {globalThis.crypto?.subtle
+      ? <button className="link" onClick={() => { fail(false); retry(attempt + 1); }}>Retry</button>
+      : 'Open the lab on localhost or HTTPS in a browser with Web Crypto.'}
   </div>;
   if (!rows) return <p role="status" className={styles.loading}>Reading recorded and modeled responses…</p>;
   return <Sample rows={rows} entry={entry} arm={arm} choose={choose} />;

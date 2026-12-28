@@ -1,5 +1,19 @@
 # Milestones
 
+## NG-Allen-1 · 28 December 2026
+
+|Stage|Evidence|State|
+|---|---|---|
+|Recover and reproduce 2fbead1|[Nine artifact hashes, logs and all 67 old transfer counts](research/pilot/RC1.md)|Matched, including the negative transfer|
+|Freeze donors, endpoints and stopping rules|[ac4b2ed](https://github.com/rvsin8/neurograph/commit/ac4b2edb1cdf7a9dd472144ad7dd0ce15b439a2c)|Before development acquisition|
+|Review code and freeze estimates|[AI review](research/pilot/REVIEW.md) and [ce4cab3](https://github.com/rvsin8/neurograph/commit/ce4cab3766bb4fae3c9822c70c26ac247996401b)|Before test acquisition|
+|Test 16 donors|[d52bbd6](https://github.com/rvsin8/neurograph/commit/d52bbd6c8e484759bcc252dcd8b784422a77d04d) and [results](research/pilot/results/report.json)|Joint criterion failed. Pilot closed.|
+|Check observations and estimates|[Independent selection](research/pilot/evidence/reselection.txt) and [offline checks](research/pilot/evidence/offline.txt)|121 raw sweep selections, 456 scores, 317 predictions verified|
+|Inspect, export and reproduce|[Paper](research/pilot/NeuroGraph-Donor-Study.pdf), [plots](research/pilot/figures), [browser tests](research/pilot/evidence/verified-browser.txt)|29 passed. No change to the circuit.|
+|External replication|[Review worksheet](research/pilot/REVIEW.md)|Human review pending|
+
+## Original RC1 record
+
 |Stage|Evidence|State|
 |---|---|---|
 |Baseline|c53cea5, 160 passing tests, seed 7 circuit counts, replay and regeneration|Reproduced|
@@ -12,4 +26,4 @@
 |Reproduction|8c5c13a plus final review record|Release candidate|
 |External review|REVIEW.md|Pending human reviewers|
 
-The next scientific gate is the lower-drive, delayed-readout comparison in OPEN_PROBLEMS.md. Do not use the original near-ceiling result to select a favorable window after scoring.
+The deferred RC1 proposal was the lower-drive, delayed-readout comparison in OPEN_PROBLEMS.md. Do not use the original near-ceiling result to select a favorable window after scoring.

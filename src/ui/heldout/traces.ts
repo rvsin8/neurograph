@@ -14,6 +14,9 @@ export type Trial = {
 export type Entry = { donor: number; specimen: number; sweeps: number; uncompressedSHA256: string };
 
 export async function readArchive(entry: Entry): Promise<Trial[]> {
+  // Never show unverified traces on origins where Web Crypto is unavailable.
+  const verifier = globalThis.crypto?.subtle;
+  if (!verifier) throw new Error('Trace verification requires localhost or HTTPS');
   const response = await fetch(`./pilot/${entry.donor}.json.gz`);
   if (!response.ok) throw new Error('Archive unavailable');
   // Some static hosts decode .gz themselves, others serve the original bytes.
@@ -22,11 +25,9 @@ export async function readArchive(entry: Entry): Promise<Trial[]> {
   const raw = prefix[0] === 31 && prefix[1] === 139
     ? await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
     : bytes;
-  if (globalThis.crypto?.subtle) {
-    const digest = await crypto.subtle.digest('SHA-256', raw);
-    const hash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
-    if (hash !== entry.uncompressedSHA256) throw new Error('Trace digest mismatch');
-  }
+  const digest = await verifier.digest('SHA-256', raw);
+  const hash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+  if (hash !== entry.uncompressedSHA256) throw new Error('Trace digest mismatch');
   const data = JSON.parse(new TextDecoder().decode(raw)) as Trial[];
   if (data.length !== entry.sweeps || !data.every(t => t.donor === entry.donor && t.specimen === entry.specimen &&
     t.recorded.voltage.length === 1000 && t.current.length === 1000 && t.drive.length === 10000 &&

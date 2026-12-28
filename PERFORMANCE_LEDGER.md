@@ -21,3 +21,27 @@ The synchronous 65,600-contact regression checks every index, absolute delay, E/
 ## Browser
 
 npm run measure on build 557648a after repairing the readiness race, using software SwiftShader and six-second windows. Desktop 1440×900, 1.28 drawn frames/s, median/p95 animation interval 806.5/1497.2 ms. Emulated phone 390×844, 2.39 frames/s and 413.1/572.3 ms. Both settled to 85% resolution. Both drew zero frames in a paused second. This is slow. Frame capping preserves the simulation sequence but limits perceived speed. Device GPU performance remains unknown. The paired circuit with recording cost 13.7 µs per step in that run. See research/results/browser.txt. The later optional section view was closed and absent from this measurement.
+
+## NG-Allen-1 · measured cost of this fit and test
+
+Same CPU environment, four CPU equivalents and 16 GiB memory limit, Linux
+x86-64, Node 24.22.3 and CPython 3.12.14. Each fitted model attempted
+128 × 30 training and 8 × 15 validation traces. The original LTS is fixed.
+Times are single wall-clock observations using perf_counter, without
+download latency. Fitting includes proposal generation, Node transfer
+and scoring. The per-arm prediction windows include transfer and 76
+one-second commands, excluding the reverse control and inference.
+
+|Model|Fit attempts|Fit seconds|Test predictions|Test seconds|
+|---|---:|---:|---:|---:|
+|Constrained LTS|3,960|8.748|76|1.162|
+|Original LTS|0|—|76|0.940|
+|Fitted LIF|3,960|3.784|76|0.854|
+|Wide LTS|3,960|9.369|76|1.001|
+
+[Fit log](research/pilot/evidence/fit.txt) · [Evaluation log](research/pilot/evidence/evaluation.txt).
+Whole commands took 25.887 s for fitting with cached inputs and 173.522 s
+for test acquisition, prediction, controls, archiving and statistics. Four
+failed LIF attempts terminated early. Equal proposal counts do not imply
+equal arithmetic or time. No repeated benchmark, memory comparison or GPU
+claim is inferred. The earlier network scaling measurements are unchanged.
