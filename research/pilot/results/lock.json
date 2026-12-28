@@ -1,0 +1,66 @@
+{
+  "protocol": "NG-Allen-1",
+  "selected": {
+    "constrained": {
+      "C": 186.9538447694074,
+      "G": 11.567051911044773,
+      "a": 0.027314038990693953,
+      "d": 18.555094122028756,
+      "f": 0.4958951651727191,
+      "kind": "LTS"
+    },
+    "lif": {
+      "C": 360.2109296493665,
+      "G": 6.73281159476327,
+      "hold": 26,
+      "kind": "LIF",
+      "reset": -4.58861303194818,
+      "theta": 31.5530832949967
+    },
+    "nominal": {
+      "C": 100.0,
+      "G": 22.0,
+      "a": 0.03,
+      "d": 20.0,
+      "f": 0.36363636363636365,
+      "kind": "LTS"
+    },
+    "wide": {
+      "C": 329.5804673998751,
+      "G": 10.381381426726842,
+      "a": 0.15791845158309886,
+      "d": 112.48430769130564,
+      "f": 0.7445403449822852,
+      "kind": "LTS"
+    }
+  },
+  "sha256": {
+    ".nvmrc": "584f19ccde29925286e32f566a2aa06c89efb4e2eb2bb2fc9ea5d56e2d190ac4",
+    "research/donors.json": "16c215de430f0068637a2af3aae1ca0544f9615a0784a8ba8b37f17aaf6b0183",
+    "research/full.txt": "57ac325d509b6a42b3344c94c801bc74ddea20e867945fd14da4b2bcbbce8c62",
+    "research/pilot/PROTOCOL.md": "cf27786b245dbda56af3913c3cdff8c972dfa64ceb1d414f8d79f1559ff0fea8",
+    "research/pilot/cell.ts": "c779c5387545461afaf7daae49853d3856db9ab3df161eedb31200965ed4179c",
+    "research/pilot/cohort.json": "f3c147649a88510fe0c680a1c6975df4c4c931dffa958861d505923d6eb30728",
+    "research/pilot/cohort.py": "cda140a6f2e8bc48ee5969b15babbd60c772f36aca2dfa665fcd1fcf35f5f6cc",
+    "research/pilot/development.py": "b15811143c5315a4524bb86b6413131c2a56b899ee22278b5680bde0c0dad427",
+    "research/pilot/evaluate.py": "d2188d65b0a887ab4e6f9bfb47303bde158ef4f84c7f5b59a8ba91c2ab2065f6",
+    "research/pilot/fit.py": "1bdefc052dd2091fbc550418d85e39692a96f916165dd5c8084057e6dcbad490",
+    "research/pilot/inputs.py": "5593287c66d586a35014a46d9aa1789c5b5d824c23b16ff5746126374f04f537",
+    "research/pilot/metrics.py": "74d8b4d3adfc5bc552d2acd0cec8faca669d134b3ca8f9d90c5ef82f916d95ef",
+    "research/pilot/models.py": "63cb2fb75120346b8469dde08ec5b43342ceebd02a49e67ea31a222372f2181e",
+    "research/pilot/power.json": "1558bb11ed9d546b840413402697185704b8d885084780304ec118df418f3994",
+    "research/pilot/predict.ts": "2160eb0dacba611a759615e5a6d6e1de60695b282d1b5bfdf49fd5cd78d3758d",
+    "research/pilot/results/development.json": "d9c0a8ec587945b050821e7ede80e53225a7e941af4eb470520da9622f67a497",
+    "research/pilot/results/fit.json": "2b97006498c3a5cc6dfc188aeafd9c28ff8def7824d3d45d8c49441b43763fac",
+    "src/sim/cells.ts": "98a5d915f41be7627b8c240f26ac6b605f7a87c778206b3b443e1def89bf7090",
+    "src/sim/circuit/build.ts": "c494f42eccd95113ff5d97beb8ccbc9f9df57f2c333d730395c93335f898add8",
+    "src/sim/circuit/dendrites.ts": "6ed73bf36523077d4574f7a01597d6cf16c06e8065d36dbe1cf12e916ee0d941",
+    "src/sim/circuit/soma.ts": "b277f459b22016f648b398928af20dcdbc140cb822885ea493e0e47017a1e0a2",
+    "src/sim/circuit/tree.ts": "016416536a24ac1dba38f00cd1f763c97bb157f27e2fe67f57424aa64d40c1d3",
+    "src/sim/detmath.ts": "34195a7df9dcff9d48a93d6a48940ca30e32825be8ea320d8dac141d9a8a3f66",
+    "src/sim/engine.ts": "f9b26bfa2605ce7983371df7a3a806f275fb02b986d726d921f531134b611dd0",
+    "src/sim/interventions.ts": "3958772fac130aab7419a9f24701d14c36a6a9b3a4b7fc443b5416688c41edbe",
+    "src/sim/lif.ts": "ac6895333e6fef395359184e8110b69f40f37d117f3033e581b31129f755b410",
+    "src/sim/rng.ts": "cb838a65d2c54bc08c740325f312214cbb84e3383320e50a213624b2ea6fed41"
+  }
+}
