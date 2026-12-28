@@ -9,6 +9,7 @@ import { num, thousands } from './format.ts';
 import { Validation } from './Validation.tsx';
 import { Inspector } from './heldout/Inspector.tsx';
 import { Research } from './Research.tsx';
+import { EvidenceConsole } from './EvidenceConsole.tsx';
 
 export function ModelPanel() {
   const circuit = useLab((s) => s.assets?.circuit);
@@ -23,6 +24,7 @@ export function ModelPanel() {
         )}
         . All of them are simulated.
       </p>
+      <EvidenceConsole />
       <Inspector />
       <h3>Neurons</h3>
       <p>Izhikevich’s 2007 model, with four cell types. The equations below describe regular spiking and intrinsically bursting cells. Fast-spiking cells have a cubic recovery target above −55 mV. Low-threshold cells have recovery-dependent cutoffs and resets.</p>
