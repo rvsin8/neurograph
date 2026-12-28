@@ -1,0 +1,12 @@
+{
+  "../pilot/results/lock.json": "57f5711fbc0246d72fffe78598ffbf3f104ae53911a36a76ce76deff978bb6ab",
+  "../pilot/results/test.json": "9aba56c96d080c288addf4429cbded61eceb1d80573589d6ec05995f207fd8ad",
+  "PROTOCOL.md": "11068543b1c78e99cd4a5cb0635638aee0b1ea101eec3aba33873d5cc5def78d",
+  "acquire.py": "5c7f1611173be3024ec1985d660769629c966cf7c9d2b337819b8b00dd455431",
+  "cost.json": "d272d0e8807508407ec65fa80f254e0ea99b3b410043ba511004e4ec856fffce",
+  "development_cache.py": "87bfc0d02f30fe03fd9af827a9dbbaf0b243ca6278ac0f8df4df6d07684c92ef",
+  "evaluate_joint.py": "6a2e02fa0b61ea8516d30f4b8baede601e103c54840bccabbaa0cece3a68763c",
+  "fit.json.gz": "4b07b484879a80a3d1617d947a5b8a815be89a5080e1d4df87ec3744056960fa",
+  "models.json": "3fcc226f7fdc296d2d86b4dfbce63cf4f824c8a072bc63c3adef95d16b7d6cd3",
+  "train.py": "09cb27a3d9d113201da153b6eaa02158b770bd50c9581bdd8cd9bde2cffcda26"
+}
