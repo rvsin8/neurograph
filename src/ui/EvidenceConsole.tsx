@@ -66,7 +66,7 @@ export function EvidenceConsole() {
             <p className="ev-chart-meta">{metricCommands} {metric==='f1Active'?'recorded-active':'primary'} commands · {metricDonors} {metricDonors===1?'donor':'donors'}</p>
             <div className="ev-chart" aria-label={METRICS[metric].label} role="group">
               {rows.map(row=><div className="ev-chart-row" key={row.key}><span>{row.label}</span><div className="ev-track" aria-hidden="true">
-                {row.value!==null&&<><i className="ev-fill" style={{width:pct(row.value,max)+'%',background:modelColor(row.key)}}/>{row.interval?.[0]!=null&&row.interval[1]!=null&&<i className="ev-ci" style={{left:pct(row.interval[0],max)+'%',width:pct(row.interval[1]-row.interval[0],max)+'%'}}/>}</>}
+                {row.value!==null&&<><i className="ev-fill" style={{width:pct(row.value,max)+'%',background:modelColor(row.key)}}/>{typeof row.interval?.[0]==='number'&&typeof row.interval[1]==='number'&&<i className="ev-ci" style={{left:pct(row.interval[0],max)+'%',width:pct(row.interval[1]-row.interval[0],max)+'%'}}/>}</>}
               </div><output aria-label={row.value===null?'Not estimated':undefined}>{valueText(row.value,metric==='f1Active'?3:2)}</output></div>)}
               <div className="ev-axis"><span/><div><span>0</span><span>{valueText(max,metric==='f1Active'?0:1)} {METRICS[metric].unit}</span></div><span/></div>
             </div>
@@ -87,7 +87,7 @@ export function EvidenceConsole() {
             </svg><p className="ev-caption">Time after stimulus onset (ms). Event times are archived timestamps, not inferred from the downsampled voltage plot.</p>
           </section>
           <section className="ev-panel ev-wide" aria-labelledby="ev-decompose-title">
-            <div className="ev-panel-heading"><span className="ev-index">03 / SCORE ANATOMY</span><h3 id="ev-decompose-title">Why fitted LIF wins the score.</h3><p>Fixed aggregate across the 16 donors; the bar's two segments use the original combined-loss convention. This is descriptive, not a new superiority test.</p></div>
+            <div className="ev-panel-heading"><span className="ev-index">03 / SCORE ANATOMY</span><h3 id="ev-decompose-title">Why fitted LIF wins the score.</h3><p>Fixed aggregate across the 16 donors; the bar’s two segments use the original combined-loss convention. This is descriptive, not a new superiority test.</p></div>
             <div className="ev-decomposition">{parts.map(part=><div key={part.key}><span>{part.label}</span><div className="ev-stack" style={{'--total':pct(part.combined,Math.max(...parts.map(p=>p.combined)))+'%'} as CSSProperties}><i style={{flex:part.voltage}}/><i style={{flex:part.weightedCount}}/></div><strong>{part.combined.toFixed(2)}</strong><small>{part.voltage.toFixed(2)} voltage + {part.weightedCount.toFixed(2)} count</small></div>)}</div>
             <div className="ev-stack-legend"><span><i/>Voltage RMSE</span><span><i/>Weighted spike count error</span></div>
             <p className="ev-finding">Fitted LIF has the smallest voltage RMSE and the largest mean absolute spike-count error of the four models. The formula gives 10 excess or missing spikes the same weight as 1 mV error.</p>
