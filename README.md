@@ -10,7 +10,7 @@ alternatives. Fitted LIF had the lowest combined loss but emitted just 54
 spikes on commands with 919 recorded events. In **Model → Inspect held-out
 traces**, compare all four predictions with the measured response, zoom
 to individual events and export any of the 76 held-out commands. The
-archived recordings are separate from the live circuit.
+archived recordings are separate from the live circuit. Open **Model → Open evidence console** to compare the four frozen models by loss, voltage RMSE, spike-count error or recorded-active F1, inspect donor-specific event counts, and see the exact decomposition of the preregistered score. The console is a read-only view of the archived report and event audit, not a new fit or validation claim.
 
 [![Recorded and modeled responses with a current command and event markers](research/pilot/evidence/inspector-1440.png)](research/pilot/README.md)
 

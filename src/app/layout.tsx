@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 import './globals.css';
+import './evidence-console.css';
 
 const text = localFont({ src: './fonts/libre-franklin-latin-wght-normal.woff2', variable: '--font-text', weight: '100 900', display: 'swap' });
 const serif = localFont({
