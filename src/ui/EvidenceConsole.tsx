@@ -31,6 +31,9 @@ export function EvidenceConsole() {
   const simulated=donorAudit?.lif??audit.models.lif;
   const eventMax=Math.max(1,observed,simulated);
   const selectedCommands=donorAudit?.commands??audit.commands;
+  const activeCommands=ledger.commands.filter(row=>row.primary&&row.recorded>0&&(donor===null||row.donor===donor));
+  const metricCommands=metric==='f1Active'?activeCommands.length:selectedCommands;
+  const metricDonors=metric==='f1Active'?new Set(activeCommands.map(row=>row.donor)).size:donor===null?study.n:1;
   const close=()=>{dialog.current?.close();};
   return <>
     <button ref={launch} type="button" className="ev-launch" onClick={()=>setOpen(true)}>
@@ -59,20 +62,21 @@ export function EvidenceConsole() {
               <label>Metric<select aria-label="Evidence metric" value={metric} onChange={e=>setMetric(e.target.value as EvidenceMetric)}>{Object.entries(METRICS).map(([k,m])=><option key={k} value={k}>{m.label}</option>)}</select></label>
               <label>Scope<select aria-label="Evidence donor" value={donor??'all'} onChange={e=>setDonor(e.target.value==='all'?null:Number(e.target.value))}><option value="all">All held-out donors</option>{study.donors.map(row=><option key={row.donor} value={row.donor}>{row.donor}</option>)}</select></label>
             </div>
-            <p className="ev-chart-meta">{METRICS[metric].help} {METRICS[metric].direction==='lower'?'Lower is better.':'Higher is better.'} {metric==='f1Active'&&'A dash means no recorded-active commands. '} {donor===null?'Whiskers: 95% donor bootstrap intervals.':'Donor-level point estimates; no confidence interval.'}</p>
+            <p className="ev-chart-meta">{METRICS[metric].help} {METRICS[metric].direction==='lower'?'Lower is better.':'Higher is better.'} {metric==='f1Active'&&'A dash means not estimated: no recorded-active commands. '} {donor===null?'Whiskers: 95% donor bootstrap intervals.':'Donor-level point estimates; no confidence interval.'}</p>
+            <p className="ev-chart-meta">{metricCommands} {metric==='f1Active'?'recorded-active':'primary'} commands · {metricDonors} {metricDonors===1?'donor':'donors'}</p>
             <div className="ev-chart" aria-label={METRICS[metric].label} role="group">
               {rows.map(row=><div className="ev-chart-row" key={row.key}><span>{row.label}</span><div className="ev-track" aria-hidden="true">
                 {row.value!==null&&<><i className="ev-fill" style={{width:pct(row.value,max)+'%',background:modelColor(row.key)}}/>{row.interval?.[0]!=null&&row.interval[1]!=null&&<i className="ev-ci" style={{left:pct(row.interval[0],max)+'%',width:pct(row.interval[1]-row.interval[0],max)+'%'}}/>}</>}
-              </div><output>{valueText(row.value,metric==='f1Active'?3:2)}</output></div>)}
+              </div><output aria-label={row.value===null?'Not estimated':undefined}>{valueText(row.value,metric==='f1Active'?3:2)}</output></div>)}
               <div className="ev-axis"><span/><div><span>0</span><span>{valueText(max,metric==='f1Active'?0:1)} {METRICS[metric].unit}</span></div><span/></div>
             </div>
             <details className="ev-details"><summary>Exact values and confidence intervals</summary><table><thead><tr><th>Model</th><th>Estimate</th><th>95% interval</th></tr></thead><tbody>{rows.map(row=><tr key={row.key}><th scope="row">{row.label}</th><td>{valueText(row.value,3)}</td><td>{row.interval?row.interval.map(v=>valueText(v,3)).join(' – '):'Not estimated'}</td></tr>)}</tbody></table></details>
           </section>
           <section className="ev-panel" aria-labelledby="ev-count-title">
-            <div className="ev-panel-heading"><span className="ev-index">02 / SPIKE FIDELITY</span><h3 id="ev-count-title">The missing activity.</h3><p>{selectedCommands} archived primary commands{donor===null?' across all 16 donors':` for donor ${donor}`}.</p></div>
+            <div className="ev-panel-heading"><span className="ev-index">02 / SPIKE FIDELITY</span><h3 id="ev-count-title">Recorded versus fitted activity.</h3><p>{selectedCommands} archived primary commands{donor===null?' across all 16 donors':` for donor ${donor}`}.</p></div>
             <div className="ev-counts"><div><span>RECORDED</span><strong>{observed}</strong></div><div><span>FITTED LIF</span><strong className="ev-accent">{simulated}</strong></div></div>
             <div className="ev-event-lines"><div><span>Recorded</span><i><b style={{width:pct(observed,eventMax)+'%'}}/></i></div><div><span>Fitted LIF</span><i><b className="ev-lif" style={{width:pct(simulated,eventMax)+'%'}}/></i></div></div>
-            <p className="ev-caption">Count difference: {observed-simulated} (recorded minus fitted). This is not a count of unmatched individual events.</p>
+            <p className="ev-caption">Count difference: {observed-simulated} (recorded minus fitted). {observed>simulated?'Fitted LIF produced fewer events.':observed<simulated?'Fitted LIF produced extra events.':'Counts are equal.'} This is not a count of unmatched individual events.</p>
             {donor===null&&<p className="ev-finding">Only {audit.matched5ms} one-to-one pairs match within 5 ms. The upper bound at any tolerance is {audit.maxPairsAnyTolerance}. Low voltage error does not establish spike fidelity.</p>}
             <h4>One actual archived command · +{example.amplitude} pA</h4><p className="ev-caption">Donor {example.donor} · sweep {example.sweep} · {example.recorded.length} recorded / {example.lif.length} fitted events. Fixed example regardless of scope.</p>
             <svg className="ev-raster" viewBox="0 0 500 102" role="img" aria-label="Recorded and fitted LIF event timestamps over one second">
