@@ -1,0 +1,3647 @@
+{
+  "primary": {
+    "commands": 63,
+    "donors": [
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 2,
+            "bias": 4.75,
+            "f1": 0.5454545454545454,
+            "f1Active": 0.09090909090909091,
+            "failures": 0,
+            "loss": 10.628415379676039,
+            "rateMAE": 4.75,
+            "rmse": 10.153415379676039,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "lif": {
+            "activeCommands": 2,
+            "bias": -1.75,
+            "f1": 0.5,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 5.711688556326165,
+            "rateMAE": 1.75,
+            "rmse": 5.536688556326165,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "nominal": {
+            "activeCommands": 2,
+            "bias": 10.5,
+            "f1": 0.5490196078431373,
+            "f1Active": 0.09803921568627451,
+            "failures": 0,
+            "loss": 13.214484832790783,
+            "rateMAE": 10.5,
+            "rmse": 12.164484832790784,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "shifted": {
+            "activeCommands": 2,
+            "bias": 4.75,
+            "f1": 0.2717391304347826,
+            "f1Active": 0.043478260869565216,
+            "failures": 0,
+            "loss": 22.373859490913986,
+            "rateMAE": 5.75,
+            "rmse": 21.798859490913983,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "wide": {
+            "activeCommands": 2,
+            "bias": -1.0,
+            "f1": 0.5,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 6.82976647654217,
+            "rateMAE": 1.0,
+            "rmse": 6.729766476542171,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "zero": {
+            "activeCommands": 2,
+            "bias": -3.25,
+            "f1": 0.5,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 19.374657083372682,
+            "rateMAE": 3.25,
+            "rmse": 19.04965708337268,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          }
+        },
+        "donor": 322489543,
+        "n": 4
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 2,
+            "bias": -6.0,
+            "f1": 0.5960878517501715,
+            "f1Active": 0.19217570350034316,
+            "failures": 0,
+            "loss": 13.484711461695879,
+            "rateMAE": 6.0,
+            "rmse": 12.884711461695877,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "lif": {
+            "activeCommands": 2,
+            "bias": -12.75,
+            "f1": 0.5,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 8.133243868154851,
+            "rateMAE": 12.75,
+            "rmse": 6.858243868154851,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "nominal": {
+            "activeCommands": 2,
+            "bias": -2.5,
+            "f1": 0.6349206349206349,
+            "f1Active": 0.2698412698412698,
+            "failures": 0,
+            "loss": 16.052205815754366,
+            "rateMAE": 2.5,
+            "rmse": 15.802205815754366,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "shifted": {
+            "activeCommands": 2,
+            "bias": -6.0,
+            "f1": 0.2857142857142857,
+            "f1Active": 0.07142857142857142,
+            "failures": 0,
+            "loss": 25.638327835383663,
+            "rateMAE": 14.0,
+            "rmse": 24.23832783538366,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "wide": {
+            "activeCommands": 2,
+            "bias": -11.25,
+            "f1": 0.5238095238095238,
+            "f1Active": 0.047619047619047616,
+            "failures": 0,
+            "loss": 11.006473653341775,
+            "rateMAE": 11.25,
+            "rmse": 9.881473653341775,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "zero": {
+            "activeCommands": 2,
+            "bias": -12.75,
+            "f1": 0.5,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 23.395708445313623,
+            "rateMAE": 12.75,
+            "rmse": 22.120708445313625,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          }
+        },
+        "donor": 325632911,
+        "n": 4
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 3,
+            "bias": -20.75,
+            "f1": 0.3536866359447004,
+            "f1Active": 0.13824884792626727,
+            "failures": 0,
+            "loss": 24.497349038832777,
+            "rateMAE": 20.75,
+            "rmse": 22.422349038832774,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "lif": {
+            "activeCommands": 3,
+            "bias": -27.5,
+            "f1": 0.25,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 19.851793276655943,
+            "rateMAE": 27.5,
+            "rmse": 17.101793276655947,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "nominal": {
+            "activeCommands": 3,
+            "bias": -17.25,
+            "f1": 0.4084784411276949,
+            "f1Active": 0.21130458817025985,
+            "failures": 0,
+            "loss": 28.278458554272387,
+            "rateMAE": 17.25,
+            "rmse": 26.55345855427238,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "shifted": {
+            "activeCommands": 3,
+            "bias": -20.75,
+            "f1": 0.0603448275862069,
+            "f1Active": 0.08045977011494253,
+            "failures": 0,
+            "loss": 37.55920632705714,
+            "rateMAE": 28.75,
+            "rmse": 34.68420632705713,
+            "silentBoth": 0.0,
+            "successfulCommands": 4
+          },
+          "wide": {
+            "activeCommands": 3,
+            "bias": -26.0,
+            "f1": 0.27884615384615385,
+            "f1Active": 0.038461538461538464,
+            "failures": 0,
+            "loss": 20.923492150752285,
+            "rateMAE": 26.0,
+            "rmse": 18.323492150752283,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "zero": {
+            "activeCommands": 3,
+            "bias": -27.5,
+            "f1": 0.25,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 36.090695420205876,
+            "rateMAE": 27.5,
+            "rmse": 33.340695420205876,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          }
+        },
+        "donor": 325632989,
+        "n": 4
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 3,
+            "bias": 1.0,
+            "f1": 0.32965686274509803,
+            "f1Active": 0.10620915032679738,
+            "failures": 0,
+            "loss": 22.037067361480464,
+            "rateMAE": 5.5,
+            "rmse": 21.487067361480463,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "lif": {
+            "activeCommands": 3,
+            "bias": -5.75,
+            "f1": 0.25,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 16.31957338377848,
+            "rateMAE": 5.75,
+            "rmse": 15.74457338377848,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "nominal": {
+            "activeCommands": 3,
+            "bias": 4.5,
+            "f1": 0.3181818181818182,
+            "f1Active": 0.0909090909090909,
+            "failures": 0,
+            "loss": 26.546936214561498,
+            "rateMAE": 9.0,
+            "rmse": 25.6469362145615,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "shifted": {
+            "activeCommands": 3,
+            "bias": 1.0,
+            "f1": 0.02631578947368421,
+            "f1Active": 0.03508771929824561,
+            "failures": 0,
+            "loss": 34.69865933309749,
+            "rateMAE": 8.5,
+            "rmse": 33.84865933309749,
+            "silentBoth": 0.0,
+            "successfulCommands": 4
+          },
+          "wide": {
+            "activeCommands": 3,
+            "bias": -4.25,
+            "f1": 0.25,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 17.306598598844857,
+            "rateMAE": 4.25,
+            "rmse": 16.881598598844857,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "zero": {
+            "activeCommands": 3,
+            "bias": -5.75,
+            "f1": 0.25,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 33.195562249765864,
+            "rateMAE": 5.75,
+            "rmse": 32.62056224976586,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          }
+        },
+        "donor": 473879705,
+        "n": 4
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 2,
+            "bias": -3.0,
+            "f1": 0.5877192982456141,
+            "f1Active": 0.17543859649122806,
+            "failures": 0,
+            "loss": 12.710264425803533,
+            "rateMAE": 4.5,
+            "rmse": 12.260264425803534,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "lif": {
+            "activeCommands": 2,
+            "bias": -9.5,
+            "f1": 0.5238095238095238,
+            "f1Active": 0.047619047619047616,
+            "failures": 0,
+            "loss": 9.374102512335455,
+            "rateMAE": 9.5,
+            "rmse": 8.424102512335454,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "nominal": {
+            "activeCommands": 2,
+            "bias": 2.75,
+            "f1": 0.595,
+            "f1Active": 0.19,
+            "failures": 0,
+            "loss": 15.56250707770478,
+            "rateMAE": 2.75,
+            "rmse": 15.28750707770478,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "shifted": {
+            "activeCommands": 2,
+            "bias": -3.0,
+            "f1": 0.28191489361702127,
+            "f1Active": 0.06382978723404255,
+            "failures": 0,
+            "loss": 26.35795342992082,
+            "rateMAE": 13.5,
+            "rmse": 25.007953429920818,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "wide": {
+            "activeCommands": 2,
+            "bias": -8.75,
+            "f1": 0.5340909090909091,
+            "f1Active": 0.06818181818181818,
+            "failures": 0,
+            "loss": 9.782659362287,
+            "rateMAE": 8.75,
+            "rmse": 8.907659362287,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "zero": {
+            "activeCommands": 2,
+            "bias": -11.0,
+            "f1": 0.5,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 23.43808146952849,
+            "rateMAE": 11.0,
+            "rmse": 22.33808146952849,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          }
+        },
+        "donor": 475196498,
+        "n": 4
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 2,
+            "bias": -0.3333333333333333,
+            "f1": 0.40350877192982454,
+            "f1Active": 0.10526315789473684,
+            "failures": 0,
+            "loss": 19.091387151800095,
+            "rateMAE": 2.3333333333333335,
+            "rmse": 18.85805381846676,
+            "silentBoth": 0.3333333333333333,
+            "successfulCommands": 3
+          },
+          "lif": {
+            "activeCommands": 2,
+            "bias": -4.0,
+            "f1": 0.3333333333333333,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 14.892324042106209,
+            "rateMAE": 4.0,
+            "rmse": 14.49232404210621,
+            "silentBoth": 0.3333333333333333,
+            "successfulCommands": 3
+          },
+          "nominal": {
+            "activeCommands": 2,
+            "bias": 1.3333333333333333,
+            "f1": 0.3888888888888889,
+            "f1Active": 0.08333333333333333,
+            "failures": 0,
+            "loss": 23.307833204360993,
+            "rateMAE": 4.0,
+            "rmse": 22.907833204360994,
+            "silentBoth": 0.3333333333333333,
+            "successfulCommands": 3
+          },
+          "shifted": {
+            "activeCommands": 2,
+            "bias": -0.3333333333333333,
+            "f1": 0.0,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 33.850160922729046,
+            "rateMAE": 7.666666666666667,
+            "rmse": 33.08349425606238,
+            "silentBoth": 0.0,
+            "successfulCommands": 3
+          },
+          "wide": {
+            "activeCommands": 2,
+            "bias": -3.6666666666666665,
+            "f1": 0.3333333333333333,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 16.371933735010074,
+            "rateMAE": 3.6666666666666665,
+            "rmse": 16.00526706834341,
+            "silentBoth": 0.3333333333333333,
+            "successfulCommands": 3
+          },
+          "zero": {
+            "activeCommands": 2,
+            "bias": -4.0,
+            "f1": 0.3333333333333333,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 28.44938259354201,
+            "rateMAE": 4.0,
+            "rmse": 28.04938259354201,
+            "silentBoth": 0.3333333333333333,
+            "successfulCommands": 3
+          }
+        },
+        "donor": 476487149,
+        "n": 3
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 0,
+            "bias": 8.0,
+            "f1": 0.5,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 14.975652953331949,
+            "rateMAE": 8.0,
+            "rmse": 14.175652953331948,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "lif": {
+            "activeCommands": 0,
+            "bias": 1.5,
+            "f1": 0.75,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 10.716524645547157,
+            "rateMAE": 1.5,
+            "rmse": 10.566524645547158,
+            "silentBoth": 0.75,
+            "successfulCommands": 4
+          },
+          "nominal": {
+            "activeCommands": 0,
+            "bias": 13.75,
+            "f1": 0.5,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 19.264052794896294,
+            "rateMAE": 13.75,
+            "rmse": 17.889052794896294,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "shifted": {
+            "activeCommands": 0,
+            "bias": 8.0,
+            "f1": 0.5,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 28.938090431107923,
+            "rateMAE": 8.0,
+            "rmse": 28.138090431107926,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "wide": {
+            "activeCommands": 0,
+            "bias": 2.25,
+            "f1": 0.5,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 10.391529630096297,
+            "rateMAE": 2.25,
+            "rmse": 10.1665296300963,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "zero": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 25.67163830856814,
+            "rateMAE": 0.0,
+            "rmse": 25.67163830856814,
+            "silentBoth": 1.0,
+            "successfulCommands": 4
+          }
+        },
+        "donor": 476487153,
+        "n": 4
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 3,
+            "bias": -21.25,
+            "f1": 0.3889567147613762,
+            "f1Active": 0.185275619681835,
+            "failures": 0,
+            "loss": 17.437335433229322,
+            "rateMAE": 21.25,
+            "rmse": 15.312335433229325,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "lif": {
+            "activeCommands": 3,
+            "bias": -28.75,
+            "f1": 0.25,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 12.665217555137316,
+            "rateMAE": 28.75,
+            "rmse": 9.790217555137316,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "nominal": {
+            "activeCommands": 3,
+            "bias": -16.75,
+            "f1": 0.38687543983110484,
+            "f1Active": 0.18250058644147316,
+            "failures": 0,
+            "loss": 19.70819475196914,
+            "rateMAE": 16.75,
+            "rmse": 18.03319475196914,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "shifted": {
+            "activeCommands": 3,
+            "bias": -21.25,
+            "f1": 0.06493506493506493,
+            "f1Active": 0.08658008658008658,
+            "failures": 0,
+            "loss": 30.106290809773682,
+            "rateMAE": 30.75,
+            "rmse": 27.03129080977368,
+            "silentBoth": 0.0,
+            "successfulCommands": 4
+          },
+          "wide": {
+            "activeCommands": 3,
+            "bias": -26.75,
+            "f1": 0.28217585218222363,
+            "f1Active": 0.04290113624296485,
+            "failures": 0,
+            "loss": 15.41892599415581,
+            "rateMAE": 26.75,
+            "rmse": 12.743925994155807,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "zero": {
+            "activeCommands": 3,
+            "bias": -28.75,
+            "f1": 0.25,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 27.291855883891664,
+            "rateMAE": 28.75,
+            "rmse": 24.416855883891664,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          }
+        },
+        "donor": 478055511,
+        "n": 4
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 1,
+            "bias": 7.75,
+            "f1": 0.5,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 13.128865813819486,
+            "rateMAE": 7.75,
+            "rmse": 12.353865813819485,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "lif": {
+            "activeCommands": 1,
+            "bias": 1.25,
+            "f1": 0.75,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 8.082362115558503,
+            "rateMAE": 1.25,
+            "rmse": 7.957362115558504,
+            "silentBoth": 0.75,
+            "successfulCommands": 4
+          },
+          "nominal": {
+            "activeCommands": 1,
+            "bias": 13.5,
+            "f1": 0.5,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 16.301723456850446,
+            "rateMAE": 13.5,
+            "rmse": 14.951723456850445,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "shifted": {
+            "activeCommands": 1,
+            "bias": 7.75,
+            "f1": 0.5,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 25.418843536393595,
+            "rateMAE": 7.75,
+            "rmse": 24.643843536393597,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "wide": {
+            "activeCommands": 1,
+            "bias": 2.0,
+            "f1": 0.5,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 9.817964911269717,
+            "rateMAE": 2.0,
+            "rmse": 9.617964911269716,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "zero": {
+            "activeCommands": 1,
+            "bias": -0.25,
+            "f1": 0.75,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 21.95772138564321,
+            "rateMAE": 0.25,
+            "rmse": 21.932721385643212,
+            "silentBoth": 0.75,
+            "successfulCommands": 4
+          }
+        },
+        "donor": 479695219,
+        "n": 4
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 2,
+            "bias": -36.5,
+            "f1": 0.6177777777777778,
+            "f1Active": 0.23555555555555557,
+            "failures": 0,
+            "loss": 15.623326313061662,
+            "rateMAE": 36.5,
+            "rmse": 11.973326313061662,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "lif": {
+            "activeCommands": 2,
+            "bias": -43.0,
+            "f1": 0.525,
+            "f1Active": 0.05,
+            "failures": 0,
+            "loss": 11.659564853979447,
+            "rateMAE": 43.0,
+            "rmse": 7.359564853979446,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "nominal": {
+            "activeCommands": 2,
+            "bias": -30.75,
+            "f1": 0.7024509803921568,
+            "f1Active": 0.40490196078431373,
+            "failures": 0,
+            "loss": 16.2634839623115,
+            "rateMAE": 30.75,
+            "rmse": 13.1884839623115,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "shifted": {
+            "activeCommands": 2,
+            "bias": -36.5,
+            "f1": 0.294,
+            "f1Active": 0.088,
+            "failures": 0,
+            "loss": 28.059941062526597,
+            "rateMAE": 47.0,
+            "rmse": 23.359941062526595,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "wide": {
+            "activeCommands": 2,
+            "bias": -42.25,
+            "f1": 0.5327868852459017,
+            "f1Active": 0.06557377049180328,
+            "failures": 0,
+            "loss": 15.279808512237523,
+            "rateMAE": 42.25,
+            "rmse": 11.054808512237521,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "zero": {
+            "activeCommands": 2,
+            "bias": -44.5,
+            "f1": 0.5,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 23.393104808373202,
+            "rateMAE": 44.5,
+            "rmse": 18.943104808373207,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          }
+        },
+        "donor": 481097234,
+        "n": 4
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 2,
+            "bias": -14.0,
+            "f1": 0.6431322207958922,
+            "f1Active": 0.2862644415917843,
+            "failures": 0,
+            "loss": 14.160666164569019,
+            "rateMAE": 14.0,
+            "rmse": 12.760666164569018,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "lif": {
+            "activeCommands": 2,
+            "bias": -20.5,
+            "f1": 0.5373134328358209,
+            "f1Active": 0.07462686567164178,
+            "failures": 0,
+            "loss": 11.214632457268863,
+            "rateMAE": 20.5,
+            "rmse": 9.164632457268862,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "nominal": {
+            "activeCommands": 2,
+            "bias": -8.25,
+            "f1": 0.6765116279069767,
+            "f1Active": 0.3530232558139535,
+            "failures": 0,
+            "loss": 16.761548678285344,
+            "rateMAE": 8.25,
+            "rmse": 15.936548678285341,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "shifted": {
+            "activeCommands": 2,
+            "bias": -14.0,
+            "f1": 0.2847222222222222,
+            "f1Active": 0.06944444444444445,
+            "failures": 0,
+            "loss": 28.154261729779545,
+            "rateMAE": 24.5,
+            "rmse": 25.704261729779546,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "wide": {
+            "activeCommands": 2,
+            "bias": -19.75,
+            "f1": 0.5289855072463768,
+            "f1Active": 0.057971014492753624,
+            "failures": 0,
+            "loss": 11.559009471750764,
+            "rateMAE": 19.75,
+            "rmse": 9.584009471750765,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "zero": {
+            "activeCommands": 2,
+            "bias": -22.0,
+            "f1": 0.5,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 25.270548326700972,
+            "rateMAE": 22.0,
+            "rmse": 23.070548326700973,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          }
+        },
+        "donor": 481097238,
+        "n": 4
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 3,
+            "bias": -24.0,
+            "f1": 0.35652337858220207,
+            "f1Active": 0.14203117144293614,
+            "failures": 0,
+            "loss": 18.789132190215856,
+            "rateMAE": 24.0,
+            "rmse": 16.389132190215854,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "lif": {
+            "activeCommands": 3,
+            "bias": -31.5,
+            "f1": 0.25,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 14.399422201813376,
+            "rateMAE": 31.5,
+            "rmse": 11.249422201813378,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "nominal": {
+            "activeCommands": 3,
+            "bias": -19.5,
+            "f1": 0.4100274725274725,
+            "f1Active": 0.2133699633699634,
+            "failures": 0,
+            "loss": 21.34327823613887,
+            "rateMAE": 19.5,
+            "rmse": 19.39327823613887,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "shifted": {
+            "activeCommands": 3,
+            "bias": -24.0,
+            "f1": 0.046875,
+            "f1Active": 0.0625,
+            "failures": 0,
+            "loss": 31.872512608488677,
+            "rateMAE": 33.5,
+            "rmse": 28.522512608488675,
+            "silentBoth": 0.0,
+            "successfulCommands": 4
+          },
+          "wide": {
+            "activeCommands": 3,
+            "bias": -29.5,
+            "f1": 0.2717391304347826,
+            "f1Active": 0.028985507246376812,
+            "failures": 0,
+            "loss": 16.715412133947112,
+            "rateMAE": 29.5,
+            "rmse": 13.765412133947112,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "zero": {
+            "activeCommands": 3,
+            "bias": -31.5,
+            "f1": 0.25,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 28.881383129292093,
+            "rateMAE": 31.5,
+            "rmse": 25.73138312929209,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          }
+        },
+        "donor": 487607564,
+        "n": 4
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 2,
+            "bias": -5.25,
+            "f1": 0.5880325814536341,
+            "f1Active": 0.17606516290726815,
+            "failures": 0,
+            "loss": 12.799752610254098,
+            "rateMAE": 5.25,
+            "rmse": 12.274752610254097,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "lif": {
+            "activeCommands": 2,
+            "bias": -11.75,
+            "f1": 0.5238095238095238,
+            "f1Active": 0.047619047619047616,
+            "failures": 0,
+            "loss": 9.730197530129322,
+            "rateMAE": 11.75,
+            "rmse": 8.555197530129323,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "nominal": {
+            "activeCommands": 2,
+            "bias": 0.5,
+            "f1": 0.6321212121212121,
+            "f1Active": 0.2642424242424243,
+            "failures": 0,
+            "loss": 15.316806912743843,
+            "rateMAE": 1.0,
+            "rmse": 15.216806912743843,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "shifted": {
+            "activeCommands": 2,
+            "bias": -5.25,
+            "f1": 0.2925531914893617,
+            "f1Active": 0.0851063829787234,
+            "failures": 0,
+            "loss": 26.631332581063454,
+            "rateMAE": 15.75,
+            "rmse": 25.056332581063455,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "wide": {
+            "activeCommands": 2,
+            "bias": -11.0,
+            "f1": 0.5227272727272727,
+            "f1Active": 0.045454545454545456,
+            "failures": 0,
+            "loss": 9.991436327078722,
+            "rateMAE": 11.0,
+            "rmse": 8.891436327078722,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "zero": {
+            "activeCommands": 2,
+            "bias": -13.25,
+            "f1": 0.5,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 23.642828298101307,
+            "rateMAE": 13.25,
+            "rmse": 22.317828298101304,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          }
+        },
+        "donor": 489768880,
+        "n": 4
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 1,
+            "bias": 7.5,
+            "f1": 0.5,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 9.680056408056872,
+            "rateMAE": 7.5,
+            "rmse": 8.930056408056872,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "lif": {
+            "activeCommands": 1,
+            "bias": 1.0,
+            "f1": 0.75,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 5.011121575281454,
+            "rateMAE": 1.0,
+            "rmse": 4.911121575281453,
+            "silentBoth": 0.75,
+            "successfulCommands": 4
+          },
+          "nominal": {
+            "activeCommands": 1,
+            "bias": 13.25,
+            "f1": 0.5121951219512195,
+            "f1Active": 0.04878048780487805,
+            "failures": 0,
+            "loss": 10.55871306588218,
+            "rateMAE": 13.25,
+            "rmse": 9.233713065882181,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "shifted": {
+            "activeCommands": 1,
+            "bias": 7.5,
+            "f1": 0.5384615384615384,
+            "f1Active": 0.15384615384615385,
+            "failures": 0,
+            "loss": 19.33110459741752,
+            "rateMAE": 7.5,
+            "rmse": 18.58110459741752,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "wide": {
+            "activeCommands": 1,
+            "bias": 1.75,
+            "f1": 0.5,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 6.962440195265986,
+            "rateMAE": 1.75,
+            "rmse": 6.787440195265986,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "zero": {
+            "activeCommands": 1,
+            "bias": -0.5,
+            "f1": 0.75,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 15.606844736686304,
+            "rateMAE": 0.5,
+            "rmse": 15.556844736686305,
+            "silentBoth": 0.75,
+            "successfulCommands": 4
+          }
+        },
+        "donor": 497082794,
+        "n": 4
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 3,
+            "bias": -18.0,
+            "f1": 0.35349206349206347,
+            "f1Active": 0.137989417989418,
+            "failures": 0,
+            "loss": 17.36092891460952,
+            "rateMAE": 18.0,
+            "rmse": 15.56092891460952,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "lif": {
+            "activeCommands": 3,
+            "bias": -24.75,
+            "f1": 0.25,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 12.675886740008004,
+            "rateMAE": 24.75,
+            "rmse": 10.200886740008006,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "nominal": {
+            "activeCommands": 3,
+            "bias": -14.5,
+            "f1": 0.37664141414141417,
+            "f1Active": 0.16885521885521884,
+            "failures": 0,
+            "loss": 19.883927359924716,
+            "rateMAE": 14.5,
+            "rmse": 18.433927359924713,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "shifted": {
+            "activeCommands": 3,
+            "bias": -18.0,
+            "f1": 0.0603448275862069,
+            "f1Active": 0.08045977011494253,
+            "failures": 0,
+            "loss": 29.33677603782693,
+            "rateMAE": 26.0,
+            "rmse": 26.736776037826928,
+            "silentBoth": 0.0,
+            "successfulCommands": 4
+          },
+          "wide": {
+            "activeCommands": 3,
+            "bias": -23.25,
+            "f1": 0.29134615384615387,
+            "f1Active": 0.055128205128205134,
+            "failures": 0,
+            "loss": 15.080092929647114,
+            "rateMAE": 23.25,
+            "rmse": 12.755092929647112,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "zero": {
+            "activeCommands": 3,
+            "bias": -24.75,
+            "f1": 0.25,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 27.05674146025772,
+            "rateMAE": 24.75,
+            "rmse": 24.581741460257717,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          }
+        },
+        "donor": 500966314,
+        "n": 4
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 2,
+            "bias": 7.0,
+            "f1": 0.5208333333333334,
+            "f1Active": 0.041666666666666664,
+            "failures": 0,
+            "loss": 11.934552178341164,
+            "rateMAE": 7.0,
+            "rmse": 11.234552178341165,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "lif": {
+            "activeCommands": 2,
+            "bias": 0.5,
+            "f1": 0.5,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 6.665332227477994,
+            "rateMAE": 1.0,
+            "rmse": 6.5653322274779935,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "nominal": {
+            "activeCommands": 2,
+            "bias": 12.75,
+            "f1": 0.5413165266106442,
+            "f1Active": 0.08263305322128851,
+            "failures": 0,
+            "loss": 14.922092333595064,
+            "rateMAE": 12.75,
+            "rmse": 13.647092333595065,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "shifted": {
+            "activeCommands": 2,
+            "bias": 7.0,
+            "f1": 0.25,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 24.094287272443808,
+            "rateMAE": 7.5,
+            "rmse": 23.344287272443808,
+            "silentBoth": 0.25,
+            "successfulCommands": 4
+          },
+          "wide": {
+            "activeCommands": 2,
+            "bias": 1.25,
+            "f1": 0.5,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 8.478745776287363,
+            "rateMAE": 1.25,
+            "rmse": 8.353745776287363,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          },
+          "zero": {
+            "activeCommands": 2,
+            "bias": -1.0,
+            "f1": 0.5,
+            "f1Active": 0.0,
+            "failures": 0,
+            "loss": 20.66362810140012,
+            "rateMAE": 1.0,
+            "rmse": 20.56362810140012,
+            "silentBoth": 0.5,
+            "successfulCommands": 4
+          }
+        },
+        "donor": 503235585,
+        "n": 4
+      }
+    ],
+    "effects": {
+      "lif": {
+        "ci": [
+          -4.819755207328387,
+          -4.0622149009204485
+        ],
+        "components": {
+          "bias": {
+            "ci": [
+              -6.828125,
+              -6.0625
+            ],
+            "commands": 63,
+            "mean": -6.510416666666666,
+            "n": 16
+          },
+          "f1": {
+            "ci": [
+              -0.08137408596310278,
+              0.04716682498522745
+            ],
+            "commands": 63,
+            "mean": -0.021349763904876973,
+            "n": 16
+          },
+          "f1Active": {
+            "ci": [
+              -0.15003745964909762,
+              -0.0871786502806652
+            ],
+            "commands": 33,
+            "mean": -0.1195485081316127,
+            "n": 15
+          },
+          "rateMAE": {
+            "ci": [
+              -0.7708333333333333,
+              4.734505208333331
+            ],
+            "commands": 63,
+            "mean": 2.072916666666667,
+            "n": 16
+          },
+          "rmse": {
+            "ci": [
+              -5.038477650484365,
+              -4.291069005458177
+            ],
+            "commands": 63,
+            "mean": -4.659571432742866,
+            "n": 16
+          },
+          "silentBoth": {
+            "ci": [
+              0.0,
+              0.09375
+            ],
+            "commands": 63,
+            "mean": 0.046875,
+            "n": 16
+          }
+        },
+        "dz": -5.5489884073285385,
+        "mean": -4.4522797660762,
+        "median": -4.657245297476126,
+        "n": 16,
+        "tail": 1.0,
+        "wins": 0
+      },
+      "nominal": {
+        "ci": [
+          2.2965287930324707,
+          3.3115575202626295
+        ],
+        "components": {
+          "bias": {
+            "ci": [
+              4.125,
+              5.354166666666667
+            ],
+            "commands": 63,
+            "mean": 4.776041666666667,
+            "n": 16
+          },
+          "f1": {
+            "ci": [
+              0.009234655882755438,
+              0.035491517944265236
+            ],
+            "commands": 63,
+            "mean": 0.021735446886133863,
+            "n": 16
+          },
+          "f1Active": {
+            "ci": [
+              0.02027403473990846,
+              0.06940866171801797
+            ],
+            "commands": 33,
+            "mean": 0.04324279103932095,
+            "n": 15
+          },
+          "rateMAE": {
+            "ci": [
+              -2.458333333333333,
+              2.109375
+            ],
+            "commands": 63,
+            "mean": -0.19270833333333331,
+            "n": 16
+          },
+          "rmse": {
+            "ci": [
+              2.3174015412251525,
+              3.291529490135194
+            ],
+            "commands": 63,
+            "mean": 2.8284447991623622,
+            "n": 16
+          },
+          "silentBoth": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "commands": 63,
+            "mean": 0.0,
+            "n": 16
+          }
+        },
+        "dz": 2.617548411939155,
+        "mean": 2.8091739658290296,
+        "median": 2.5934759834155345,
+        "n": 16,
+        "tail": 1.52587890625e-05,
+        "wins": 16
+      },
+      "shifted": {
+        "ci": [
+          12.179923199526359,
+          13.303060860297483
+        ],
+        "components": {
+          "bias": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "commands": 63,
+            "mean": 0.0,
+            "n": 16
+          },
+          "f1": {
+            "ci": [
+              -0.3106110480840505,
+              -0.18370097944747124
+            ],
+            "commands": 63,
+            "mean": -0.2516838290466161,
+            "n": 16
+          },
+          "f1Active": {
+            "ci": [
+              -0.10933682146908465,
+              -0.03016081936775678
+            ],
+            "commands": 33,
+            "mean": -0.0728581090649473,
+            "n": 15
+          },
+          "rateMAE": {
+            "ci": [
+              3.770833333333333,
+              7.8125
+            ],
+            "commands": 63,
+            "mean": 5.833333333333333,
+            "n": 16
+          },
+          "rmse": {
+            "ci": [
+              11.656335457990346,
+              12.685608584487738
+            ],
+            "commands": 63,
+            "mean": 12.1718006796133,
+            "n": 16
+          },
+          "silentBoth": {
+            "ci": [
+              -0.2552083333333333,
+              -0.15625
+            ],
+            "commands": 63,
+            "mean": -0.20833333333333331,
+            "n": 16
+          }
+        },
+        "dz": 10.660021613393063,
+        "mean": 12.755134012946634,
+        "median": 12.665273674080693,
+        "n": 16,
+        "tail": 1.52587890625e-05,
+        "wins": 16
+      },
+      "wide": {
+        "ci": [
+          -3.398647556220485,
+          -2.3942045441556727
+        ],
+        "components": {
+          "bias": {
+            "ci": [
+              -5.65625,
+              -5.114583333333334
+            ],
+            "commands": 63,
+            "mean": -5.442708333333334,
+            "n": 16
+          },
+          "f1": {
+            "ci": [
+              -0.07531925522216805,
+              -0.04091196645089674
+            ],
+            "commands": 63,
+            "mean": -0.05843883215647512,
+            "n": 16
+          },
+          "f1Active": {
+            "ci": [
+              -0.13348576515718397,
+              -0.07488015749525755
+            ],
+            "commands": 33,
+            "mean": -0.10418773330432494,
+            "n": 15
+          },
+          "rateMAE": {
+            "ci": [
+              -1.09375,
+              3.671875
+            ],
+            "commands": 63,
+            "mean": 1.3489583333333333,
+            "n": 16
+          },
+          "rmse": {
+            "ci": [
+              -3.4346340668571624,
+              -2.621475968917246
+            ],
+            "commands": 63,
+            "mean": -3.0363442045997813,
+            "n": 16
+          },
+          "silentBoth": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "commands": 63,
+            "mean": 0.0,
+            "n": 16
+          }
+        },
+        "dz": -2.754173308029953,
+        "mean": -2.901448371266448,
+        "median": -2.7638848499826985,
+        "n": 16,
+        "tail": 1.0,
+        "wins": 0
+      },
+      "zero": {
+        "ci": [
+          8.961409539847628,
+          10.335645050795954
+        ],
+        "components": {
+          "bias": {
+            "ci": [
+              -7.796875,
+              -6.75
+            ],
+            "commands": 63,
+            "mean": -7.354166666666666,
+            "n": 16
+          },
+          "f1": {
+            "ci": [
+              -0.09018584196361754,
+              0.08303121727038823
+            ],
+            "commands": 63,
+            "mean": -0.012595543933306252,
+            "n": 16
+          },
+          "f1Active": {
+            "ci": [
+              -0.17300279832850168,
+              -0.09455951793946513
+            ],
+            "commands": 33,
+            "mean": -0.1342061721922618,
+            "n": 15
+          },
+          "rateMAE": {
+            "ci": [
+              -0.7502604166666662,
+              5.244791666666666
+            ],
+            "commands": 63,
+            "mean": 2.354166666666667,
+            "n": 16
+          },
+          "rmse": {
+            "ci": [
+              8.83306270517015,
+              10.05149869976455
+            ],
+            "commands": 63,
+            "mean": 9.454640702199931,
+            "n": 16
+          },
+          "silentBoth": {
+            "ci": [
+              0.0,
+              0.140625
+            ],
+            "commands": 63,
+            "mean": 0.0625,
+            "n": 16
+          }
+        },
+        "dz": 6.637800528379066,
+        "mean": 9.690057368866597,
+        "median": 9.882758717140042,
+        "n": 16,
+        "tail": 1.52587890625e-05,
+        "wins": 16
+      }
+    },
+    "gates": {
+      "complete": true,
+      "controls": true,
+      "lif": false,
+      "nominal": true,
+      "wide": false
+    },
+    "n": 16,
+    "summaries": {
+      "constrained": {
+        "bias": {
+          "ci": [
+            -13.921875,
+            -0.7966145833333371
+          ],
+          "mean": -7.067708333333333,
+          "n": 16
+        },
+        "f1": {
+          "ci": [
+            0.4341629456527987,
+            0.5374710102691503
+          ],
+          "mean": 0.48655387726663957,
+          "n": 16
+        },
+        "f1Active": {
+          "ci": [
+            0.09455951793946513,
+            0.17300279832850168
+          ],
+          "mean": 0.1342061721922618,
+          "n": 15
+        },
+        "failures": 0,
+        "loss": {
+          "ci": [
+            13.677235312112114,
+            17.527438178334375
+          ],
+          "mean": 15.521216487423608,
+          "n": 16
+        },
+        "rateMAE": {
+          "ci": [
+            7.91640625,
+            16.911718749999995
+          ],
+          "mean": 12.067708333333334,
+          "n": 16
+        },
+        "rmse": {
+          "ci": [
+            12.608848080147304,
+            16.233160421384763
+          ],
+          "mean": 14.314445654090274,
+          "n": 16
+        },
+        "silentBoth": {
+          "ci": [
+            0.3489583333333333,
+            0.46875
+          ],
+          "mean": 0.4114583333333333,
+          "n": 16
+        }
+      },
+      "lif": {
+        "bias": {
+          "ci": [
+            -20.578125,
+            -7.1875
+          ],
+          "mean": -13.578125,
+          "n": 16
+        },
+        "f1": {
+          "ci": [
+            0.37812377842928213,
+            0.55453996757285
+          ],
+          "mean": 0.4652041133617626,
+          "n": 16
+        },
+        "f1Active": {
+          "ci": [
+            0.0031746031746031746,
+            0.02809997630893153
+          ],
+          "mean": 0.014657664060649134,
+          "n": 15
+        },
+        "failures": 0,
+        "loss": {
+          "ci": [
+            9.218320385412206,
+            13.036316390036434
+          ],
+          "mean": 11.068936721347407,
+          "n": 16
+        },
+        "rateMAE": {
+          "ci": [
+            8.0625,
+            20.844140624999994
+          ],
+          "mean": 14.140625,
+          "n": 16
+        },
+        "rmse": {
+          "ci": [
+            8.063463676228805,
+            11.419832562203878
+          ],
+          "mean": 9.65487422134741,
+          "n": 16
+        },
+        "silentBoth": {
+          "ci": [
+            0.375,
+            0.546875
+          ],
+          "mean": 0.4583333333333333,
+          "n": 16
+        }
+      },
+      "nominal": {
+        "bias": {
+          "ci": [
+            -9.234375,
+            4.161718749999996
+          ],
+          "mean": -2.2916666666666665,
+          "n": 16
+        },
+        "f1": {
+          "ci": [
+            0.4518365728104398,
+            0.5645994208492591
+          ],
+          "mean": 0.5082893241527735,
+          "n": 16
+        },
+        "f1Active": {
+          "ci": [
+            0.12333889107587313,
+            0.23448951501959692
+          ],
+          "mean": 0.17744896323158282,
+          "n": 15
+        },
+        "failures": 0,
+        "loss": {
+          "ci": [
+            16.216566788071326,
+            20.666277451844174
+          ],
+          "mean": 18.33039045325264,
+          "n": 16
+        },
+        "rateMAE": {
+          "ci": [
+            8.483984375,
+            15.625390624999994
+          ],
+          "mean": 11.875,
+          "n": 16
+        },
+        "rmse": {
+          "ci": [
+            15.036705985195859,
+            19.465150346424572
+          ],
+          "mean": 17.142890453252637,
+          "n": 16
+        },
+        "silentBoth": {
+          "ci": [
+            0.3489583333333333,
+            0.46875
+          ],
+          "mean": 0.4114583333333333,
+          "n": 16
+        }
+      },
+      "shifted": {
+        "bias": {
+          "ci": [
+            -13.921875,
+            -0.7966145833333371
+          ],
+          "mean": -7.067708333333333,
+          "n": 16
+        },
+        "f1": {
+          "ci": [
+            0.15038324743530848,
+            0.32138233120952936
+          ],
+          "mean": 0.23487004822002344,
+          "n": 16
+        },
+        "f1Active": {
+          "ci": [
+            0.041672139542286483,
+            0.08125217978993876
+          ],
+          "mean": 0.06134806312731454,
+          "n": 15
+        },
+        "failures": 0,
+        "loss": {
+          "ci": [
+            26.09750625531441,
+            30.534220990466817
+          ],
+          "mean": 28.276350500370242,
+          "n": 16
+        },
+        "rateMAE": {
+          "ci": [
+            12.385026041666668,
+            24.094010416666663
+          ],
+          "mean": 17.901041666666668,
+          "n": 16
+        },
+        "rmse": {
+          "ci": [
+            24.492722265057246,
+            28.64675909339199
+          ],
+          "mean": 26.486246333703576,
+          "n": 16
+        },
+        "silentBoth": {
+          "ci": [
+            0.109375,
+            0.296875
+          ],
+          "mean": 0.203125,
+          "n": 16
+        }
+      },
+      "wide": {
+        "bias": {
+          "ci": [
+            -19.375260416666666,
+            -6.2394531250000025
+          ],
+          "mean": -12.510416666666668,
+          "n": 16
+        },
+        "f1": {
+          "ci": [
+            0.3697292091557129,
+            0.48261676953065824
+          ],
+          "mean": 0.4281150451101644,
+          "n": 16
+        },
+        "f1Active": {
+          "ci": [
+            0.016940692158083463,
+            0.0430256005812785
+          ],
+          "mean": 0.030018438887936896,
+          "n": 15
+        },
+        "failures": 0,
+        "loss": {
+          "ci": [
+            10.680132015730768,
+            14.636058858203423
+          ],
+          "mean": 12.61976811615716,
+          "n": 16
+        },
+        "rateMAE": {
+          "ci": [
+            7.65078125,
+            19.854296875
+          ],
+          "mean": 13.416666666666666,
+          "n": 16
+        },
+        "rmse": {
+          "ci": [
+            9.691761730632773,
+            12.994249552094994
+          ],
+          "mean": 11.278101449490492,
+          "n": 16
+        },
+        "silentBoth": {
+          "ci": [
+            0.3489583333333333,
+            0.46875
+          ],
+          "mean": 0.4114583333333333,
+          "n": 16
+        }
+      },
+      "zero": {
+        "bias": {
+          "ci": [
+            -21.297265625,
+            -8.202734375000006
+          ],
+          "mean": -14.421875,
+          "n": 16
+        },
+        "f1": {
+          "ci": [
+            0.375,
+            0.5833333333333333
+          ],
+          "mean": 0.4739583333333333,
+          "n": 16
+        },
+        "f1Active": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "n": 15
+        },
+        "failures": 0,
+        "loss": {
+          "ci": [
+            22.876762538307787,
+            27.661181663742774
+          ],
+          "mean": 25.211273856290205,
+          "n": 16
+        },
+        "rateMAE": {
+          "ci": [
+            8.202734375,
+            21.297265624999994
+          ],
+          "mean": 14.421875,
+          "n": 16
+        },
+        "rmse": {
+          "ci": [
+            21.645641738699343,
+            26.089772263074703
+          ],
+          "mean": 23.769086356290202,
+          "n": 16
+        },
+        "silentBoth": {
+          "ci": [
+            0.375,
+            0.5833333333333333
+          ],
+          "mean": 0.4739583333333333,
+          "n": 16
+        }
+      }
+    },
+    "superiority": false
+  },
+  "secondary": {
+    "commands": 13,
+    "donors": [
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 0,
+            "bias": 3.0,
+            "f1": 0.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 10.32296548138863,
+            "rateMAE": 3.0,
+            "rmse": 10.02296548138863,
+            "silentBoth": 0.0,
+            "successfulCommands": 1
+          },
+          "lif": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 2.0087561700022043,
+            "rateMAE": 0.0,
+            "rmse": 2.0087561700022043,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "nominal": {
+            "activeCommands": 0,
+            "bias": 1.0,
+            "f1": 0.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 7.762678485580421,
+            "rateMAE": 1.0,
+            "rmse": 7.662678485580422,
+            "silentBoth": 0.0,
+            "successfulCommands": 1
+          },
+          "reverse": {
+            "activeCommands": 0,
+            "bias": 3.0,
+            "f1": 0.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 10.550505750602003,
+            "rateMAE": 3.0,
+            "rmse": 10.250505750602002,
+            "silentBoth": 0.0,
+            "successfulCommands": 1
+          },
+          "wide": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 3.398368373436845,
+            "rateMAE": 0.0,
+            "rmse": 3.398368373436845,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "zero": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 11.752709029245548,
+            "rateMAE": 0.0,
+            "rmse": 11.752709029245548,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          }
+        },
+        "donor": 322489543,
+        "n": 1
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 5.1684008638953145,
+            "rateMAE": 0.0,
+            "rmse": 5.1684008638953145,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "lif": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 3.5919468185060013,
+            "rateMAE": 0.0,
+            "rmse": 3.5919468185060013,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "nominal": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 7.684982188616633,
+            "rateMAE": 0.0,
+            "rmse": 7.684982188616633,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "reverse": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 5.366334764612606,
+            "rateMAE": 0.0,
+            "rmse": 5.366334764612606,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "wide": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 5.288852044136791,
+            "rateMAE": 0.0,
+            "rmse": 5.288852044136791,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "zero": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 10.010286301523259,
+            "rateMAE": 0.0,
+            "rmse": 10.010286301523259,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          }
+        },
+        "donor": 325632911,
+        "n": 1
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 7.6729443679075855,
+            "rateMAE": 0.0,
+            "rmse": 7.6729443679075855,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "lif": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 6.341324106041993,
+            "rateMAE": 0.0,
+            "rmse": 6.341324106041993,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "nominal": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 9.162028438665645,
+            "rateMAE": 0.0,
+            "rmse": 9.162028438665645,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "reverse": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 7.752674822534961,
+            "rateMAE": 0.0,
+            "rmse": 7.752674822534961,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "wide": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 7.601050039629358,
+            "rateMAE": 0.0,
+            "rmse": 7.601050039629358,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "zero": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 10.646962476738372,
+            "rateMAE": 0.0,
+            "rmse": 10.646962476738372,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          }
+        },
+        "donor": 325632989,
+        "n": 1
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 9.250405479271029,
+            "rateMAE": 0.0,
+            "rmse": 9.250405479271029,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "lif": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 8.027268716656142,
+            "rateMAE": 0.0,
+            "rmse": 8.027268716656142,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "nominal": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 10.434152868250528,
+            "rateMAE": 0.0,
+            "rmse": 10.434152868250528,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "reverse": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 9.270692980014344,
+            "rateMAE": 0.0,
+            "rmse": 9.270692980014344,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "wide": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 9.131915412916971,
+            "rateMAE": 0.0,
+            "rmse": 9.131915412916971,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "zero": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 11.635567323735128,
+            "rateMAE": 0.0,
+            "rmse": 11.635567323735128,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          }
+        },
+        "donor": 476487149,
+        "n": 1
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 0,
+            "bias": 8.0,
+            "f1": 0.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 20.64755410739663,
+            "rateMAE": 8.0,
+            "rmse": 19.84755410739663,
+            "silentBoth": 0.0,
+            "successfulCommands": 1
+          },
+          "lif": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 13.035719865741568,
+            "rateMAE": 0.0,
+            "rmse": 13.035719865741568,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "nominal": {
+            "activeCommands": 0,
+            "bias": 8.0,
+            "f1": 0.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 22.960953834625787,
+            "rateMAE": 8.0,
+            "rmse": 22.160953834625786,
+            "silentBoth": 0.0,
+            "successfulCommands": 1
+          },
+          "reverse": {
+            "activeCommands": 0,
+            "bias": 8.0,
+            "f1": 0.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 20.67531965778846,
+            "rateMAE": 8.0,
+            "rmse": 19.87531965778846,
+            "silentBoth": 0.0,
+            "successfulCommands": 1
+          },
+          "wide": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 14.161219716769262,
+            "rateMAE": 0.0,
+            "rmse": 14.161219716769262,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "zero": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 29.25828074592618,
+            "rateMAE": 0.0,
+            "rmse": 29.25828074592618,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          }
+        },
+        "donor": 476487153,
+        "n": 1
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 6.673754582571091,
+            "rateMAE": 0.0,
+            "rmse": 6.673754582571091,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "lif": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 5.378031762566506,
+            "rateMAE": 0.0,
+            "rmse": 5.378031762566506,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "nominal": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 8.166533121917892,
+            "rateMAE": 0.0,
+            "rmse": 8.166533121917892,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "reverse": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 6.792549752427937,
+            "rateMAE": 0.0,
+            "rmse": 6.792549752427937,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "wide": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 6.613501561399327,
+            "rateMAE": 0.0,
+            "rmse": 6.613501561399327,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "zero": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 9.653972315668963,
+            "rateMAE": 0.0,
+            "rmse": 9.653972315668963,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          }
+        },
+        "donor": 478055511,
+        "n": 1
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 0,
+            "bias": 3.0,
+            "f1": 0.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 12.637785286314314,
+            "rateMAE": 3.0,
+            "rmse": 12.337785286314313,
+            "silentBoth": 0.0,
+            "successfulCommands": 1
+          },
+          "lif": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 8.073250159326637,
+            "rateMAE": 0.0,
+            "rmse": 8.073250159326637,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "nominal": {
+            "activeCommands": 0,
+            "bias": 1.0,
+            "f1": 0.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 14.428749792016015,
+            "rateMAE": 1.0,
+            "rmse": 14.328749792016016,
+            "silentBoth": 0.0,
+            "successfulCommands": 1
+          },
+          "reverse": {
+            "activeCommands": 0,
+            "bias": 3.0,
+            "f1": 0.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 13.017265944550601,
+            "rateMAE": 3.0,
+            "rmse": 12.7172659445506,
+            "silentBoth": 0.0,
+            "successfulCommands": 1
+          },
+          "wide": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 10.231030151562699,
+            "rateMAE": 0.0,
+            "rmse": 10.231030151562699,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "zero": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 18.691775551840838,
+            "rateMAE": 0.0,
+            "rmse": 18.691775551840838,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          }
+        },
+        "donor": 479695219,
+        "n": 1
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 7.272151350262322,
+            "rateMAE": 0.0,
+            "rmse": 7.272151350262322,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "lif": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 6.209560070867476,
+            "rateMAE": 0.0,
+            "rmse": 6.209560070867476,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "nominal": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 10.801395519526965,
+            "rateMAE": 0.0,
+            "rmse": 10.801395519526965,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "reverse": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 7.84107809895832,
+            "rateMAE": 0.0,
+            "rmse": 7.84107809895832,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "wide": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 7.970990254375023,
+            "rateMAE": 0.0,
+            "rmse": 7.970990254375023,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "zero": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 13.802919998012166,
+            "rateMAE": 0.0,
+            "rmse": 13.802919998012166,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          }
+        },
+        "donor": 481097234,
+        "n": 1
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 7.969526626310829,
+            "rateMAE": 0.0,
+            "rmse": 7.969526626310829,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "lif": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 6.505426736792109,
+            "rateMAE": 0.0,
+            "rmse": 6.505426736792109,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "nominal": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 9.772253143659755,
+            "rateMAE": 0.0,
+            "rmse": 9.772253143659755,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "reverse": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 8.075726892372968,
+            "rateMAE": 0.0,
+            "rmse": 8.075726892372968,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "wide": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 7.935188408666193,
+            "rateMAE": 0.0,
+            "rmse": 7.935188408666193,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "zero": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 11.527880700995421,
+            "rateMAE": 0.0,
+            "rmse": 11.527880700995421,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          }
+        },
+        "donor": 487607564,
+        "n": 1
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 5.202639869145601,
+            "rateMAE": 0.0,
+            "rmse": 5.202639869145601,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "lif": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 3.8467443725902055,
+            "rateMAE": 0.0,
+            "rmse": 3.8467443725902055,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "nominal": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 8.156410863228183,
+            "rateMAE": 0.0,
+            "rmse": 8.156410863228183,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "reverse": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 5.567166912489353,
+            "rateMAE": 0.0,
+            "rmse": 5.567166912489353,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "wide": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 5.554626016631428,
+            "rateMAE": 0.0,
+            "rmse": 5.554626016631428,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "zero": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 10.828132535470862,
+            "rateMAE": 0.0,
+            "rmse": 10.828132535470862,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          }
+        },
+        "donor": 489768880,
+        "n": 1
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 0,
+            "bias": 7.0,
+            "f1": 0.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 13.503311600292674,
+            "rateMAE": 7.0,
+            "rmse": 12.803311600292675,
+            "silentBoth": 0.0,
+            "successfulCommands": 1
+          },
+          "lif": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 4.161230390781191,
+            "rateMAE": 0.0,
+            "rmse": 4.161230390781191,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "nominal": {
+            "activeCommands": 0,
+            "bias": 5.0,
+            "f1": 0.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 7.547895799879579,
+            "rateMAE": 5.0,
+            "rmse": 7.047895799879579,
+            "silentBoth": 0.0,
+            "successfulCommands": 1
+          },
+          "reverse": {
+            "activeCommands": 0,
+            "bias": 7.0,
+            "f1": 0.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 13.722483755480509,
+            "rateMAE": 7.0,
+            "rmse": 13.02248375548051,
+            "silentBoth": 0.0,
+            "successfulCommands": 1
+          },
+          "wide": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 2.5788407210819098,
+            "rateMAE": 0.0,
+            "rmse": 2.5788407210819098,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "zero": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 11.585594579208367,
+            "rateMAE": 0.0,
+            "rmse": 11.585594579208367,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          }
+        },
+        "donor": 497082794,
+        "n": 1
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 5.271740083827892,
+            "rateMAE": 0.0,
+            "rmse": 5.271740083827892,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "lif": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 4.091139248255372,
+            "rateMAE": 0.0,
+            "rmse": 4.091139248255372,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "nominal": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 6.4648923953246396,
+            "rateMAE": 0.0,
+            "rmse": 6.4648923953246396,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "reverse": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 5.3364708235931095,
+            "rateMAE": 0.0,
+            "rmse": 5.3364708235931095,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "wide": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 5.170407640059946,
+            "rateMAE": 0.0,
+            "rmse": 5.170407640059946,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "zero": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 7.681231229017767,
+            "rateMAE": 0.0,
+            "rmse": 7.681231229017767,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          }
+        },
+        "donor": 500966314,
+        "n": 1
+      },
+      {
+        "arms": {
+          "constrained": {
+            "activeCommands": 0,
+            "bias": 2.0,
+            "f1": 0.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 9.375903241528023,
+            "rateMAE": 2.0,
+            "rmse": 9.175903241528024,
+            "silentBoth": 0.0,
+            "successfulCommands": 1
+          },
+          "lif": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 4.042199480177686,
+            "rateMAE": 0.0,
+            "rmse": 4.042199480177686,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "nominal": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 9.769531353628011,
+            "rateMAE": 0.0,
+            "rmse": 9.769531353628011,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "reverse": {
+            "activeCommands": 0,
+            "bias": 2.0,
+            "f1": 0.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 9.592858131864807,
+            "rateMAE": 2.0,
+            "rmse": 9.392858131864807,
+            "silentBoth": 0.0,
+            "successfulCommands": 1
+          },
+          "wide": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 6.050891772011815,
+            "rateMAE": 0.0,
+            "rmse": 6.050891772011815,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          },
+          "zero": {
+            "activeCommands": 0,
+            "bias": 0.0,
+            "f1": 1.0,
+            "f1Active": null,
+            "failures": 0,
+            "loss": 13.84262208672035,
+            "rateMAE": 0.0,
+            "rmse": 13.84262208672035,
+            "silentBoth": 1.0,
+            "successfulCommands": 1
+          }
+        },
+        "donor": 503235585,
+        "n": 1
+      }
+    ],
+    "effects": {
+      "lif": {
+        "ci": [
+          -5.212802495737335,
+          -1.9873074641454196
+        ],
+        "components": {
+          "bias": {
+            "ci": [
+              -3.3846153846153846,
+              -0.46153846153846156
+            ],
+            "commands": 13,
+            "mean": -1.7692307692307692,
+            "n": 13
+          },
+          "f1": {
+            "ci": [
+              0.15384615384615385,
+              0.6923076923076923
+            ],
+            "commands": 13,
+            "mean": 0.38461538461538464,
+            "n": 13
+          },
+          "f1Active": {
+            "ci": null,
+            "commands": 0,
+            "mean": null,
+            "n": 0
+          },
+          "rateMAE": {
+            "ci": [
+              -3.3846153846153846,
+              -0.46153846153846156
+            ],
+            "commands": 13,
+            "mean": -1.7692307692307692,
+            "n": 13
+          },
+          "rmse": {
+            "ci": [
+              -4.902609777846688,
+              -1.9135321993853907
+            ],
+            "commands": 13,
+            "mean": -3.3351142339851423,
+            "n": 13
+          },
+          "silentBoth": {
+            "ci": [
+              0.15384615384615385,
+              0.6923076923076923
+            ],
+            "commands": 13,
+            "mean": 0.38461538461538464,
+            "n": 13
+          }
+        },
+        "dz": -1.1237200168797752,
+        "mean": -3.512037310908219,
+        "median": -1.46409988951872,
+        "n": 13,
+        "tail": 1.0,
+        "wins": 0
+      },
+      "nominal": {
+        "ci": [
+          -0.5391097550931155,
+          2.073967403656759
+        ],
+        "components": {
+          "bias": {
+            "ci": [
+              -1.0769230769230769,
+              -0.15384615384615385
+            ],
+            "commands": 13,
+            "mean": -0.6153846153846154,
+            "n": 13
+          },
+          "f1": {
+            "ci": [
+              0.0,
+              0.23076923076923078
+            ],
+            "commands": 13,
+            "mean": 0.07692307692307693,
+            "n": 13
+          },
+          "f1Active": {
+            "ci": null,
+            "commands": 0,
+            "mean": null,
+            "n": 0
+          },
+          "rateMAE": {
+            "ci": [
+              -1.0769230769230769,
+              -0.15384615384615385
+            ],
+            "commands": 13,
+            "mean": -0.6153846153846154,
+            "n": 13
+          },
+          "rmse": {
+            "ci": [
+              -0.44082678338033876,
+              2.1003289123726265
+            ],
+            "commands": 13,
+            "mean": 0.9956442203698554,
+            "n": 13
+          },
+          "silentBoth": {
+            "ci": [
+              0.0,
+              0.23076923076923078
+            ],
+            "commands": 13,
+            "mean": 0.07692307692307693,
+            "n": 13
+          }
+        },
+        "dz": 0.3677393464306999,
+        "mean": 0.9341057588313938,
+        "median": 1.4927785393468014,
+        "n": 13,
+        "tail": 0.046142578125,
+        "wins": 10
+      },
+      "reverse": {
+        "ci": [
+          0.121519995794633,
+          0.2875958420926347
+        ],
+        "components": {
+          "bias": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "commands": 13,
+            "mean": 0.0,
+            "n": 13
+          },
+          "f1": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "commands": 13,
+            "mean": 0.0,
+            "n": 13
+          },
+          "f1Active": {
+            "ci": null,
+            "commands": 0,
+            "mean": null,
+            "n": 0
+          },
+          "rateMAE": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "commands": 13,
+            "mean": 0.0,
+            "n": 13
+          },
+          "rmse": {
+            "ci": [
+              0.121519995794633,
+              0.2875958420926347
+            ],
+            "commands": 13,
+            "mean": 0.19938810362908027,
+            "n": 13
+          },
+          "silentBoth": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "commands": 13,
+            "mean": 0.0,
+            "n": 13
+          }
+        },
+        "dz": 1.2467464996267232,
+        "mean": 0.19938810362908027,
+        "median": 0.19793390071729178,
+        "n": 13,
+        "tail": 0.9998779296875,
+        "wins": 1
+      },
+      "wide": {
+        "ci": [
+          -4.292414444608203,
+          -0.5226461118606552
+        ],
+        "components": {
+          "bias": {
+            "ci": [
+              -3.3846153846153846,
+              -0.46153846153846156
+            ],
+            "commands": 13,
+            "mean": -1.7692307692307692,
+            "n": 13
+          },
+          "f1": {
+            "ci": [
+              0.15384615384615385,
+              0.6923076923076923
+            ],
+            "commands": 13,
+            "mean": 0.38461538461538464,
+            "n": 13
+          },
+          "f1Active": {
+            "ci": null,
+            "commands": 0,
+            "mean": null,
+            "n": 0
+          },
+          "rateMAE": {
+            "ci": [
+              -3.3846153846153846,
+              -0.46153846153846156
+            ],
+            "commands": 13,
+            "mean": -1.7692307692307692,
+            "n": 13
+          },
+          "rmse": {
+            "ci": [
+              -3.9772847249646333,
+              -0.4623833549622559
+            ],
+            "commands": 13,
+            "mean": -2.0755539098026436,
+            "n": 13
+          },
+          "silentBoth": {
+            "ci": [
+              0.15384615384615385,
+              0.6923076923076923
+            ],
+            "commands": 13,
+            "mean": 0.38461538461538464,
+            "n": 13
+          }
+        },
+        "dz": -0.6151034147734807,
+        "mean": -2.2524769867257204,
+        "median": -0.10133244376794526,
+        "n": 13,
+        "tail": 0.9998779296875,
+        "wins": 1
+      },
+      "zero": {
+        "ci": [
+          2.443795555112052,
+          5.20446599034234
+        ],
+        "components": {
+          "bias": {
+            "ci": [
+              -3.3846153846153846,
+              -0.46153846153846156
+            ],
+            "commands": 13,
+            "mean": -1.7692307692307692,
+            "n": 13
+          },
+          "f1": {
+            "ci": [
+              0.15384615384615385,
+              0.6923076923076923
+            ],
+            "commands": 13,
+            "mean": 0.38461538461538464,
+            "n": 13
+          },
+          "f1Active": {
+            "ci": null,
+            "commands": 0,
+            "mean": null,
+            "n": 0
+          },
+          "rateMAE": {
+            "ci": [
+              -3.3846153846153846,
+              -0.46153846153846156
+            ],
+            "commands": 13,
+            "mean": -1.7692307692307692,
+            "n": 13
+          },
+          "rmse": {
+            "ci": [
+              2.657101185259236,
+              5.42801349447929
+            ],
+            "commands": 13,
+            "mean": 4.019142456460868,
+            "n": 13
+          },
+          "silentBoth": {
+            "ci": [
+              0.15384615384615385,
+              0.6923076923076923
+            ],
+            "commands": 13,
+            "mean": 0.38461538461538464,
+            "n": 13
+          }
+        },
+        "dz": 1.4506834583657622,
+        "mean": 3.842219379537792,
+        "median": 3.5583540746845923,
+        "n": 13,
+        "tail": 0.001708984375,
+        "wins": 12
+      }
+    },
+    "n": 13,
+    "summaries": {
+      "constrained": {
+        "bias": {
+          "ci": [
+            0.46153846153846156,
+            3.3846153846153846
+          ],
+          "mean": 1.7692307692307692,
+          "n": 13
+        },
+        "f1": {
+          "ci": [
+            0.3076923076923077,
+            0.8461538461538461
+          ],
+          "mean": 0.6153846153846154,
+          "n": 13
+        },
+        "f1Active": {
+          "ci": null,
+          "mean": null,
+          "n": 0
+        },
+        "failures": 0,
+        "loss": {
+          "ci": [
+            7.30573574156686,
+            11.778389284895168
+          ],
+          "mean": 9.305314072316301,
+          "n": 13
+        },
+        "rateMAE": {
+          "ci": [
+            0.46153846153846156,
+            3.3846153846153846
+          ],
+          "mean": 1.7692307692307692,
+          "n": 13
+        },
+        "rmse": {
+          "ci": [
+            7.250049576575369,
+            11.449954426574521
+          ],
+          "mean": 9.128390995393225,
+          "n": 13
+        },
+        "silentBoth": {
+          "ci": [
+            0.3076923076923077,
+            0.8461538461538461
+          ],
+          "mean": 0.6153846153846154,
+          "n": 13
+        }
+      },
+      "lif": {
+        "bias": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "n": 13
+        },
+        "f1": {
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0,
+          "n": 13
+        },
+        "f1Active": {
+          "ci": null,
+          "mean": null,
+          "n": 0
+        },
+        "failures": 0,
+        "loss": {
+          "ci": [
+            4.46535414382515,
+            7.371603496081672
+          ],
+          "mean": 5.793276761408085,
+          "n": 13
+        },
+        "rateMAE": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "n": 13
+        },
+        "rmse": {
+          "ci": [
+            4.46535414382515,
+            7.371603496081672
+          ],
+          "mean": 5.793276761408085,
+          "n": 13
+        },
+        "silentBoth": {
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0,
+          "n": 13
+        }
+      },
+      "nominal": {
+        "bias": {
+          "ci": [
+            0.07692307692307693,
+            2.6153846153846154
+          ],
+          "mean": 1.1538461538461537,
+          "n": 13
+        },
+        "f1": {
+          "ci": [
+            0.46153846153846156,
+            0.9230769230769231
+          ],
+          "mean": 0.6923076923076923,
+          "n": 13
+        },
+        "f1Active": {
+          "ci": null,
+          "mean": null,
+          "n": 0
+        },
+        "failures": 0,
+        "loss": {
+          "ci": [
+            8.409189003190027,
+            12.792091871529342
+          ],
+          "mean": 10.239419831147696,
+          "n": 13
+        },
+        "rateMAE": {
+          "ci": [
+            0.07692307692307693,
+            2.6153846153846154
+          ],
+          "mean": 1.1538461538461537,
+          "n": 13
+        },
+        "rmse": {
+          "ci": [
+            8.347533479814977,
+            12.54823399521766
+          ],
+          "mean": 10.12403521576308,
+          "n": 13
+        },
+        "silentBoth": {
+          "ci": [
+            0.46153846153846156,
+            0.9230769230769231
+          ],
+          "mean": 0.6923076923076923,
+          "n": 13
+        }
+      },
+      "reverse": {
+        "bias": {
+          "ci": [
+            0.46153846153846156,
+            3.3846153846153846
+          ],
+          "mean": 1.7692307692307692,
+          "n": 13
+        },
+        "f1": {
+          "ci": [
+            0.3076923076923077,
+            0.8461538461538461
+          ],
+          "mean": 0.6153846153846154,
+          "n": 13
+        },
+        "f1Active": {
+          "ci": null,
+          "mean": null,
+          "n": 0
+        },
+        "failures": 0,
+        "loss": {
+          "ci": [
+            7.500421543036148,
+            11.969484554310332
+          ],
+          "mean": 9.504702175945383,
+          "n": 13
+        },
+        "rateMAE": {
+          "ci": [
+            0.46153846153846156,
+            3.3846153846153846
+          ],
+          "mean": 1.7692307692307692,
+          "n": 13
+        },
+        "rmse": {
+          "ci": [
+            7.443378278725304,
+            11.631633635043151
+          ],
+          "mean": 9.327779099022306,
+          "n": 13
+        },
+        "silentBoth": {
+          "ci": [
+            0.3076923076923077,
+            0.8461538461538461
+          ],
+          "mean": 0.6153846153846154,
+          "n": 13
+        }
+      },
+      "wide": {
+        "bias": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "n": 13
+        },
+        "f1": {
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0,
+          "n": 13
+        },
+        "f1Active": {
+          "ci": null,
+          "mean": null,
+          "n": 0
+        },
+        "failures": 0,
+        "loss": {
+          "ci": [
+            5.554113922098204,
+            8.680182889602886
+          ],
+          "mean": 7.052837085590582,
+          "n": 13
+        },
+        "rateMAE": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "n": 13
+        },
+        "rmse": {
+          "ci": [
+            5.554113922098204,
+            8.680182889602886
+          ],
+          "mean": 7.052837085590582,
+          "n": 13
+        },
+        "silentBoth": {
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0,
+          "n": 13
+        }
+      },
+      "zero": {
+        "bias": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "n": 13
+        },
+        "f1": {
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0,
+          "n": 13
+        },
+        "f1Active": {
+          "ci": null,
+          "mean": null,
+          "n": 0
+        },
+        "failures": 0,
+        "loss": {
+          "ci": [
+            10.807089344056863,
+            16.441871605392276
+          ],
+          "mean": 13.147533451854091,
+          "n": 13
+        },
+        "rateMAE": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "n": 13
+        },
+        "rmse": {
+          "ci": [
+            10.807089344056863,
+            16.441871605392276
+          ],
+          "mean": 13.147533451854091,
+          "n": 13
+        },
+        "silentBoth": {
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0,
+          "n": 13
+        }
+      }
+    }
+  }
+}

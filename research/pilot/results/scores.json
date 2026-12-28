@@ -1,0 +1,4853 @@
+[
+  {
+    "amplitude": -70,
+    "donor": 325632911,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 8.586464914147303,
+        "rateMAE": 0,
+        "rmse": 8.586464914147303,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 4.042384362386989,
+        "rateMAE": 0,
+        "rmse": 4.042384362386989,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 10.879692362658087,
+        "rateMAE": 0,
+        "rmse": 10.879692362658087,
+        "silentBoth": 1
+      },
+      "shifted": {
+        "bias": 16,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 39.31425267969622,
+        "rateMAE": 16,
+        "rmse": 37.714252679696216,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 7.754848103723467,
+        "rateMAE": 0,
+        "rmse": 7.754848103723467,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 13.69806063677851,
+        "rateMAE": 0,
+        "rmse": 13.69806063677851,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 38,
+    "specimen": 328015342,
+    "sweep": 25
+  },
+  {
+    "amplitude": 70,
+    "donor": 325632911,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 8.33279142246069,
+        "rateMAE": 0,
+        "rmse": 8.33279142246069,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 7.830034065664939,
+        "rateMAE": 0,
+        "rmse": 7.830034065664939,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 13.918011420508185,
+        "rateMAE": 0,
+        "rmse": 13.918011420508185,
+        "silentBoth": 1
+      },
+      "shifted": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 22.877885526051372,
+        "rateMAE": 0,
+        "rmse": 22.877885526051372,
+        "silentBoth": 1
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 10.10688756000495,
+        "rateMAE": 0,
+        "rmse": 10.10688756000495,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 17.771079783882048,
+        "rateMAE": 0,
+        "rmse": 17.771079783882048,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 25,
+    "specimen": 328015342,
+    "sweep": 32
+  },
+  {
+    "amplitude": 150,
+    "donor": 325632911,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": -9,
+        "f1": 0.12903225806451613,
+        "f1Active": 0.12903225806451613,
+        "loss": 18.10024015764039,
+        "rateMAE": 9,
+        "rmse": 17.20024015764039,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -20,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 10.113872299375007,
+        "rateMAE": 20,
+        "rmse": 8.113872299375007,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": -4,
+        "f1": 0.1111111111111111,
+        "f1Active": 0.1111111111111111,
+        "loss": 19.825166982180285,
+        "rateMAE": 4,
+        "rmse": 19.425166982180286,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -20,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 19.795207665582442,
+        "rateMAE": 20,
+        "rmse": 17.795207665582442,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -19,
+        "f1": 0.09523809523809523,
+        "f1Active": 0.09523809523809523,
+        "loss": 11.132733585472733,
+        "rateMAE": 19,
+        "rmse": 9.232733585472733,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -20,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 29.254514288723783,
+        "rateMAE": 20,
+        "rmse": 27.254514288723783,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 32,
+    "specimen": 328015342,
+    "sweep": 36
+  },
+  {
+    "amplitude": 190,
+    "donor": 325632911,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": -15,
+        "f1": 0.2553191489361702,
+        "f1Active": 0.2553191489361702,
+        "loss": 18.91934935253513,
+        "rateMAE": 15,
+        "rmse": 17.41934935253513,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -31,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 10.54668474519247,
+        "rateMAE": 31,
+        "rmse": 7.446684745192471,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": -6,
+        "f1": 0.42857142857142855,
+        "f1Active": 0.42857142857142855,
+        "loss": 19.585952497670913,
+        "rateMAE": 6,
+        "rmse": 18.98595249767091,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -20,
+        "f1": 0.14285714285714285,
+        "f1Active": 0.14285714285714285,
+        "loss": 20.565965470204613,
+        "rateMAE": 20,
+        "rmse": 18.565965470204613,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -26,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 15.031425364165946,
+        "rateMAE": 26,
+        "rmse": 12.431425364165946,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -31,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 32.85917907187015,
+        "rateMAE": 31,
+        "rmse": 29.75917907187015,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 36,
+    "specimen": 328015342,
+    "sweep": 38
+  },
+  {
+    "amplitude": null,
+    "donor": 325632911,
+    "family": "Noise 1",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 5.1684008638953145,
+        "rateMAE": 0,
+        "rmse": 5.1684008638953145,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 3.5919468185060013,
+        "rateMAE": 0,
+        "rmse": 3.5919468185060013,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 7.684982188616633,
+        "rateMAE": 0,
+        "rmse": 7.684982188616633,
+        "silentBoth": 1
+      },
+      "reverse": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 5.366334764612606,
+        "rateMAE": 0,
+        "rmse": 5.366334764612606,
+        "silentBoth": 1
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 5.288852044136791,
+        "rateMAE": 0,
+        "rmse": 5.288852044136791,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 10.010286301523259,
+        "rateMAE": 0,
+        "rmse": 10.010286301523259,
+        "silentBoth": 1
+      }
+    },
+    "specimen": 328015342,
+    "sweep": 46
+  },
+  {
+    "amplitude": -70,
+    "donor": 503235585,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 8.34164798051038,
+        "rateMAE": 0,
+        "rmse": 8.34164798051038,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 3.6338857699751554,
+        "rateMAE": 0,
+        "rmse": 3.6338857699751554,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 10.63066798843863,
+        "rateMAE": 0,
+        "rmse": 10.63066798843863,
+        "silentBoth": 1
+      },
+      "shifted": {
+        "bias": 21,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 42.491586583671825,
+        "rateMAE": 21,
+        "rmse": 40.391586583671824,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 7.4920049499733805,
+        "rateMAE": 0,
+        "rmse": 7.4920049499733805,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 13.453859557939113,
+        "rateMAE": 0,
+        "rmse": 13.453859557939113,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 36,
+    "specimen": 503866640,
+    "sweep": 21
+  },
+  {
+    "amplitude": 70,
+    "donor": 503235585,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 5.296967019106961,
+        "rateMAE": 0,
+        "rmse": 5.296967019106961,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 4.770766069351496,
+        "rateMAE": 0,
+        "rmse": 4.770766069351496,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 10.732985267819373,
+        "rateMAE": 0,
+        "rmse": 10.732985267819373,
+        "silentBoth": 1
+      },
+      "shifted": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 19.729104335560496,
+        "rateMAE": 0,
+        "rmse": 19.729104335560496,
+        "silentBoth": 1
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 6.961058041980997,
+        "rateMAE": 0,
+        "rmse": 6.961058041980997,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 14.60845636214292,
+        "rateMAE": 0,
+        "rmse": 14.60845636214292,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 21,
+    "specimen": 503866640,
+    "sweep": 28
+  },
+  {
+    "amplitude": 150,
+    "donor": 503235585,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 10,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 16.471836249160493,
+        "rateMAE": 10,
+        "rmse": 15.471836249160493,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -1,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 4.762813249420439,
+        "rateMAE": 1,
+        "rmse": 4.66281324942044,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": 15,
+        "f1": 0.11764705882352941,
+        "f1Active": 0.11764705882352941,
+        "loss": 18.722838300340264,
+        "rateMAE": 15,
+        "rmse": 17.222838300340264,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -1,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 15.541880608675632,
+        "rateMAE": 1,
+        "rmse": 15.441880608675632,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 7.805508124232799,
+        "rateMAE": 0,
+        "rmse": 7.805508124232799,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -1,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 25.2600956111309,
+        "rateMAE": 1,
+        "rmse": 25.1600956111309,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 28,
+    "specimen": 503866640,
+    "sweep": 32
+  },
+  {
+    "amplitude": 230,
+    "donor": 503235585,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 18,
+        "f1": 0.08333333333333333,
+        "f1Active": 0.08333333333333333,
+        "loss": 17.62775746458682,
+        "rateMAE": 18,
+        "rmse": 15.82775746458682,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": 3,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 13.493863821164885,
+        "rateMAE": 3,
+        "rmse": 13.193863821164884,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": 36,
+        "f1": 0.047619047619047616,
+        "f1Active": 0.047619047619047616,
+        "loss": 19.60187777778199,
+        "rateMAE": 36,
+        "rmse": 16.00187777778199,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": 8,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 18.614577561867275,
+        "rateMAE": 8,
+        "rmse": 17.814577561867274,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 5,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 11.656411988962274,
+        "rateMAE": 5,
+        "rmse": 11.156411988962274,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -3,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 29.332100874387542,
+        "rateMAE": 3,
+        "rmse": 29.03210087438754,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 32,
+    "specimen": 503866640,
+    "sweep": 36
+  },
+  {
+    "amplitude": null,
+    "donor": 503235585,
+    "family": "Noise 1",
+    "scores": {
+      "constrained": {
+        "bias": 2,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 9.375903241528023,
+        "rateMAE": 2,
+        "rmse": 9.175903241528024,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 4.042199480177686,
+        "rateMAE": 0,
+        "rmse": 4.042199480177686,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 9.769531353628011,
+        "rateMAE": 0,
+        "rmse": 9.769531353628011,
+        "silentBoth": 1
+      },
+      "reverse": {
+        "bias": 2,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 9.592858131864807,
+        "rateMAE": 2,
+        "rmse": 9.392858131864807,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 6.050891772011815,
+        "rateMAE": 0,
+        "rmse": 6.050891772011815,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 13.84262208672035,
+        "rateMAE": 0,
+        "rmse": 13.84262208672035,
+        "silentBoth": 1
+      }
+    },
+    "specimen": 503866640,
+    "sweep": 43
+  },
+  {
+    "amplitude": -70,
+    "donor": 479695219,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 9.16327387939323,
+        "rateMAE": 0,
+        "rmse": 9.16327387939323,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 4.386506848746638,
+        "rateMAE": 0,
+        "rmse": 4.386506848746638,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 11.450264219764875,
+        "rateMAE": 0,
+        "rmse": 11.450264219764875,
+        "silentBoth": 1
+      },
+      "shifted": {
+        "bias": 21,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 43.23829900908382,
+        "rateMAE": 21,
+        "rmse": 41.138299009083816,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 8.304209609064355,
+        "rateMAE": 0,
+        "rmse": 8.304209609064355,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 14.266508759216897,
+        "rateMAE": 0,
+        "rmse": 14.266508759216897,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 35,
+    "specimen": 480171188,
+    "sweep": 20
+  },
+  {
+    "amplitude": 70,
+    "donor": 479695219,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 8.876299633534538,
+        "rateMAE": 0,
+        "rmse": 8.876299633534538,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 8.706632238091938,
+        "rateMAE": 0,
+        "rmse": 8.706632238091938,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 14.68263732250818,
+        "rateMAE": 0,
+        "rmse": 14.68263732250818,
+        "silentBoth": 1
+      },
+      "shifted": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 23.664521904573913,
+        "rateMAE": 0,
+        "rmse": 23.664521904573913,
+        "silentBoth": 1
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 10.911614151274685,
+        "rateMAE": 0,
+        "rmse": 10.911614151274685,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 18.54849762495933,
+        "rateMAE": 0,
+        "rmse": 18.54849762495933,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 20,
+    "specimen": 480171188,
+    "sweep": 27
+  },
+  {
+    "amplitude": 150,
+    "donor": 479695219,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 11,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 16.94434317439753,
+        "rateMAE": 11,
+        "rmse": 15.844343174397531,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 5.794464917261693,
+        "rateMAE": 0,
+        "rmse": 5.794464917261693,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 16,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 19.649811915137512,
+        "rateMAE": 16,
+        "rmse": 18.04981191513751,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 16.38139582014657,
+        "rateMAE": 0,
+        "rmse": 16.38139582014657,
+        "silentBoth": 1
+      },
+      "wide": {
+        "bias": 1,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 8.119119407666672,
+        "rateMAE": 1,
+        "rmse": 8.019119407666672,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 26.158231866607036,
+        "rateMAE": 0,
+        "rmse": 26.158231866607036,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 27,
+    "specimen": 480171188,
+    "sweep": 31
+  },
+  {
+    "amplitude": 230,
+    "donor": 479695219,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 20,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 17.531546567952645,
+        "rateMAE": 20,
+        "rmse": 15.531546567952647,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": 5,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 13.441844458133748,
+        "rateMAE": 5,
+        "rmse": 12.941844458133748,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": 38,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 19.424180369991213,
+        "rateMAE": 38,
+        "rmse": 15.624180369991214,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": 10,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 18.391157411770088,
+        "rateMAE": 10,
+        "rmse": 17.391157411770088,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 7,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 11.936916477073154,
+        "rateMAE": 7,
+        "rmse": 11.236916477073155,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -1,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 28.857647291789583,
+        "rateMAE": 1,
+        "rmse": 28.75764729178958,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 31,
+    "specimen": 480171188,
+    "sweep": 35
+  },
+  {
+    "amplitude": null,
+    "donor": 479695219,
+    "family": "Noise 1",
+    "scores": {
+      "constrained": {
+        "bias": 3,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 12.637785286314314,
+        "rateMAE": 3,
+        "rmse": 12.337785286314313,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 8.073250159326637,
+        "rateMAE": 0,
+        "rmse": 8.073250159326637,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 1,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 14.428749792016015,
+        "rateMAE": 1,
+        "rmse": 14.328749792016016,
+        "silentBoth": 0
+      },
+      "reverse": {
+        "bias": 3,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 13.017265944550601,
+        "rateMAE": 3,
+        "rmse": 12.7172659445506,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 10.231030151562699,
+        "rateMAE": 0,
+        "rmse": 10.231030151562699,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 18.691775551840838,
+        "rateMAE": 0,
+        "rmse": 18.691775551840838,
+        "silentBoth": 1
+      }
+    },
+    "specimen": 480171188,
+    "sweep": 49
+  },
+  {
+    "amplitude": -70,
+    "donor": 497082794,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 3.7796150005861926,
+        "rateMAE": 0,
+        "rmse": 3.7796150005861926,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 1.5206362162427407,
+        "rateMAE": 0,
+        "rmse": 1.5206362162427407,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 6.066012081612737,
+        "rateMAE": 0,
+        "rmse": 6.066012081612737,
+        "silentBoth": 1
+      },
+      "shifted": {
+        "bias": 21,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 38.2999635829133,
+        "rateMAE": 21,
+        "rmse": 36.1999635829133,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 2.9551609434982047,
+        "rateMAE": 0,
+        "rmse": 2.9551609434982047,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 8.894747690794322,
+        "rateMAE": 0,
+        "rmse": 8.894747690794322,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 39,
+    "specimen": 497560724,
+    "sweep": 24
+  },
+  {
+    "amplitude": 70,
+    "donor": 497082794,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 3.1496515357923416,
+        "rateMAE": 0,
+        "rmse": 3.1496515357923416,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 1.8469083351458302,
+        "rateMAE": 0,
+        "rmse": 1.8469083351458302,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 4.576759175437287,
+        "rateMAE": 0,
+        "rmse": 4.576759175437287,
+        "silentBoth": 1
+      },
+      "shifted": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 13.590956817543969,
+        "rateMAE": 0,
+        "rmse": 13.590956817543969,
+        "silentBoth": 1
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 1.0063295522335665,
+        "rateMAE": 0,
+        "rmse": 1.0063295522335665,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 8.463491402671588,
+        "rateMAE": 0,
+        "rmse": 8.463491402671588,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 24,
+    "specimen": 497560724,
+    "sweep": 31
+  },
+  {
+    "amplitude": 150,
+    "donor": 497082794,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 11,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 14.57780093856861,
+        "rateMAE": 11,
+        "rmse": 13.47780093856861,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 4.262692297197429,
+        "rateMAE": 0,
+        "rmse": 4.262692297197429,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 16,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 13.386334023824181,
+        "rateMAE": 16,
+        "rmse": 11.786334023824182,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 8.255347250020726,
+        "rateMAE": 0,
+        "rmse": 8.255347250020726,
+        "silentBoth": 1
+      },
+      "wide": {
+        "bias": 1,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 11.565375900839111,
+        "rateMAE": 1,
+        "rmse": 11.465375900839112,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 17.76793348257649,
+        "rateMAE": 0,
+        "rmse": 17.76793348257649,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 31,
+    "specimen": 497560724,
+    "sweep": 35
+  },
+  {
+    "amplitude": 230,
+    "donor": 497082794,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 19,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 17.213158157280347,
+        "rateMAE": 19,
+        "rmse": 15.313158157280347,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": 4,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 12.414249452539813,
+        "rateMAE": 4,
+        "rmse": 12.014249452539813,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": 37,
+        "f1": 0.04878048780487805,
+        "f1Active": 0.04878048780487805,
+        "loss": 18.20574698265452,
+        "rateMAE": 37,
+        "rmse": 14.50574698265452,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": 9,
+        "f1": 0.15384615384615385,
+        "f1Active": 0.15384615384615385,
+        "loss": 17.178150739192095,
+        "rateMAE": 9,
+        "rmse": 16.278150739192096,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 6,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 12.32289438449306,
+        "rateMAE": 6,
+        "rmse": 11.72289438449306,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -2,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 27.301206370702815,
+        "rateMAE": 2,
+        "rmse": 27.101206370702815,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 35,
+    "specimen": 497560724,
+    "sweep": 39
+  },
+  {
+    "amplitude": null,
+    "donor": 497082794,
+    "family": "Noise 1",
+    "scores": {
+      "constrained": {
+        "bias": 7,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 13.503311600292674,
+        "rateMAE": 7,
+        "rmse": 12.803311600292675,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 4.161230390781191,
+        "rateMAE": 0,
+        "rmse": 4.161230390781191,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 5,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 7.547895799879579,
+        "rateMAE": 5,
+        "rmse": 7.047895799879579,
+        "silentBoth": 0
+      },
+      "reverse": {
+        "bias": 7,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 13.722483755480509,
+        "rateMAE": 7,
+        "rmse": 13.02248375548051,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 2.5788407210819098,
+        "rateMAE": 0,
+        "rmse": 2.5788407210819098,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 11.585594579208367,
+        "rateMAE": 0,
+        "rmse": 11.585594579208367,
+        "silentBoth": 1
+      }
+    },
+    "specimen": 497560724,
+    "sweep": 51
+  },
+  {
+    "amplitude": -70,
+    "donor": 481097238,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 8.174157766671037,
+        "rateMAE": 0,
+        "rmse": 8.174157766671037,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 3.626179319228818,
+        "rateMAE": 0,
+        "rmse": 3.626179319228818,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 10.467796139678999,
+        "rateMAE": 0,
+        "rmse": 10.467796139678999,
+        "silentBoth": 1
+      },
+      "shifted": {
+        "bias": 21,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 42.35782978972131,
+        "rateMAE": 21,
+        "rmse": 40.257829789721306,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 7.348896165135671,
+        "rateMAE": 0,
+        "rmse": 7.348896165135671,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 13.298214617989107,
+        "rateMAE": 0,
+        "rmse": 13.298214617989107,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 36,
+    "specimen": 482692974,
+    "sweep": 21
+  },
+  {
+    "amplitude": 70,
+    "donor": 481097238,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 6.364135087307894,
+        "rateMAE": 0,
+        "rmse": 6.364135087307894,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 5.903763855525996,
+        "rateMAE": 0,
+        "rmse": 5.903763855525996,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 11.861109544298905,
+        "rateMAE": 0,
+        "rmse": 11.861109544298905,
+        "silentBoth": 1
+      },
+      "shifted": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 20.871409078611727,
+        "rateMAE": 0,
+        "rmse": 20.871409078611727,
+        "silentBoth": 1
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 8.103139865320353,
+        "rateMAE": 0,
+        "rmse": 8.103139865320353,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 15.747924002067892,
+        "rateMAE": 0,
+        "rmse": 15.747924002067892,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 21,
+    "specimen": 482692974,
+    "sweep": 28
+  },
+  {
+    "amplitude": 150,
+    "donor": 481097238,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": -16,
+        "f1": 0.15789473684210525,
+        "f1Active": 0.15789473684210525,
+        "loss": 19.695129779682,
+        "rateMAE": 16,
+        "rmse": 18.095129779681997,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -27,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 12.014730838385873,
+        "rateMAE": 27,
+        "rmse": 9.314730838385874,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": -11,
+        "f1": 0.18604651162790697,
+        "f1Active": 0.18604651162790697,
+        "loss": 21.98706948893343,
+        "rateMAE": 11,
+        "rmse": 20.887069488933427,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -27,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 22.307746021433637,
+        "rateMAE": 27,
+        "rmse": 19.607746021433638,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -26,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 12.02114955002648,
+        "rateMAE": 26,
+        "rmse": 9.421149550026481,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -27,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 31.82342782886263,
+        "rateMAE": 27,
+        "rmse": 29.12342782886263,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 28,
+    "specimen": 482692974,
+    "sweep": 32
+  },
+  {
+    "amplitude": 230,
+    "donor": 481097238,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": -40,
+        "f1": 0.4146341463414634,
+        "f1Active": 0.4146341463414634,
+        "loss": 22.409242024615146,
+        "rateMAE": 40,
+        "rmse": 18.409242024615146,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -55,
+        "f1": 0.14925373134328357,
+        "f1Active": 0.14925373134328357,
+        "loss": 23.31385581593476,
+        "rateMAE": 55,
+        "rmse": 17.81385581593476,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": -22,
+        "f1": 0.52,
+        "f1Active": 0.52,
+        "loss": 22.730219540230035,
+        "rateMAE": 22,
+        "rmse": 20.530219540230036,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -50,
+        "f1": 0.1388888888888889,
+        "f1Active": 0.1388888888888889,
+        "loss": 27.080062029351506,
+        "rateMAE": 50,
+        "rmse": 22.080062029351506,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -53,
+        "f1": 0.11594202898550725,
+        "f1Active": 0.11594202898550725,
+        "loss": 18.76285230652055,
+        "rateMAE": 53,
+        "rmse": 13.46285230652055,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -61,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 40.21262685788426,
+        "rateMAE": 61,
+        "rmse": 34.11262685788426,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 32,
+    "specimen": 482692974,
+    "sweep": 36
+  },
+  {
+    "amplitude": -70,
+    "donor": 478055511,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 11.002683286100785,
+        "rateMAE": 0,
+        "rmse": 11.002683286100785,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 6.38964522245892,
+        "rateMAE": 0,
+        "rmse": 6.38964522245892,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 13.299084030950802,
+        "rateMAE": 0,
+        "rmse": 13.299084030950802,
+        "silentBoth": 1
+      },
+      "shifted": {
+        "bias": 19,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 43.40960433923571,
+        "rateMAE": 19,
+        "rmse": 41.509604339235715,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 10.17931304451755,
+        "rateMAE": 0,
+        "rmse": 10.17931304451755,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 16.127187009890797,
+        "rateMAE": 0,
+        "rmse": 16.127187009890797,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 39,
+    "specimen": 478716304,
+    "sweep": 25
+  },
+  {
+    "amplitude": 70,
+    "donor": 478055511,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": -7,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 15.726348118796487,
+        "rateMAE": 7,
+        "rmse": 15.026348118796488,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -7,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 15.29563228855267,
+        "rateMAE": 7,
+        "rmse": 14.59563228855267,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": -7,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 21.09712169676574,
+        "rateMAE": 7,
+        "rmse": 20.39712169676574,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -7,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 29.884348814704058,
+        "rateMAE": 7,
+        "rmse": 29.18434881470406,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -7,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 17.456110999329724,
+        "rateMAE": 7,
+        "rmse": 16.756110999329724,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -7,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 24.868175207754955,
+        "rateMAE": 7,
+        "rmse": 24.168175207754956,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 25,
+    "specimen": 478716304,
+    "sweep": 32
+  },
+  {
+    "amplitude": 150,
+    "donor": 478055511,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": -31,
+        "f1": 0.22641509433962265,
+        "f1Active": 0.22641509433962265,
+        "loss": 20.79718512633818,
+        "rateMAE": 31,
+        "rmse": 17.69718512633818,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -42,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 13.611354204954722,
+        "rateMAE": 42,
+        "rmse": 9.411354204954723,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": -26,
+        "f1": 0.2413793103448276,
+        "f1Active": 0.2413793103448276,
+        "loss": 22.590511295869256,
+        "rateMAE": 26,
+        "rmse": 19.990511295869254,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -42,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 22.862217592846267,
+        "rateMAE": 42,
+        "rmse": 18.662217592846268,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -41,
+        "f1": 0.046511627906976744,
+        "f1Active": 0.046511627906976744,
+        "loss": 14.313550127418083,
+        "rateMAE": 41,
+        "rmse": 10.213550127418081,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -42,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 32.10070443234483,
+        "rateMAE": 42,
+        "rmse": 27.900704432344824,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 32,
+    "specimen": 478716304,
+    "sweep": 36
+  },
+  {
+    "amplitude": 210,
+    "donor": 478055511,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": -47,
+        "f1": 0.32941176470588235,
+        "f1Active": 0.32941176470588235,
+        "loss": 22.223125201681846,
+        "rateMAE": 47,
+        "rmse": 17.523125201681847,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -66,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 15.36423850458295,
+        "rateMAE": 66,
+        "rmse": 8.76423850458295,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": -34,
+        "f1": 0.30612244897959184,
+        "f1Active": 0.30612244897959184,
+        "loss": 21.846061984290756,
+        "rateMAE": 34,
+        "rmse": 18.446061984290758,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -55,
+        "f1": 0.2597402597402597,
+        "f1Active": 0.2597402597402597,
+        "loss": 24.26899249230869,
+        "rateMAE": 55,
+        "rmse": 18.76899249230869,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -59,
+        "f1": 0.0821917808219178,
+        "f1Active": 0.0821917808219178,
+        "loss": 19.72672980535788,
+        "rateMAE": 59,
+        "rmse": 13.82672980535788,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -66,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 36.07135688557608,
+        "rateMAE": 66,
+        "rmse": 29.471356885576082,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 36,
+    "specimen": 478716304,
+    "sweep": 39
+  },
+  {
+    "amplitude": null,
+    "donor": 478055511,
+    "family": "Noise 1",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 6.673754582571091,
+        "rateMAE": 0,
+        "rmse": 6.673754582571091,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 5.378031762566506,
+        "rateMAE": 0,
+        "rmse": 5.378031762566506,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 8.166533121917892,
+        "rateMAE": 0,
+        "rmse": 8.166533121917892,
+        "silentBoth": 1
+      },
+      "reverse": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 6.792549752427937,
+        "rateMAE": 0,
+        "rmse": 6.792549752427937,
+        "silentBoth": 1
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 6.613501561399327,
+        "rateMAE": 0,
+        "rmse": 6.613501561399327,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 9.653972315668963,
+        "rateMAE": 0,
+        "rmse": 9.653972315668963,
+        "silentBoth": 1
+      }
+    },
+    "specimen": 478716304,
+    "sweep": 45
+  },
+  {
+    "amplitude": -70,
+    "donor": 500966314,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 12.36590850389589,
+        "rateMAE": 0,
+        "rmse": 12.36590850389589,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 7.663090674537442,
+        "rateMAE": 0,
+        "rmse": 7.663090674537442,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 14.657097844119688,
+        "rateMAE": 0,
+        "rmse": 14.657097844119688,
+        "silentBoth": 1
+      },
+      "shifted": {
+        "bias": 16,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 42.82687045782124,
+        "rateMAE": 16,
+        "rmse": 41.226870457821235,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 11.522383634677775,
+        "rateMAE": 0,
+        "rmse": 11.522383634677775,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 17.475005751507048,
+        "rateMAE": 0,
+        "rmse": 17.475005751507048,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 40,
+    "specimen": 501730497,
+    "sweep": 27
+  },
+  {
+    "amplitude": 70,
+    "donor": 500966314,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": -13,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 13.218082564648007,
+        "rateMAE": 13,
+        "rmse": 11.918082564648007,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -13,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 13.005939680262381,
+        "rateMAE": 13,
+        "rmse": 11.70593968026238,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": -13,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 18.42891687545842,
+        "rateMAE": 13,
+        "rmse": 17.12891687545842,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -13,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 27.049586873174036,
+        "rateMAE": 13,
+        "rmse": 25.749586873174035,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -13,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 14.96520780301771,
+        "rateMAE": 13,
+        "rmse": 13.66520780301771,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -13,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 22.105724535308934,
+        "rateMAE": 13,
+        "rmse": 20.805724535308933,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 27,
+    "specimen": 501730497,
+    "sweep": 34
+  },
+  {
+    "amplitude": 150,
+    "donor": 500966314,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": -28,
+        "f1": 0.16,
+        "f1Active": 0.16,
+        "loss": 21.64605983835579,
+        "rateMAE": 28,
+        "rmse": 18.84605983835579,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -39,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 14.974183419104076,
+        "rateMAE": 39,
+        "rmse": 11.074183419104076,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": -23,
+        "f1": 0.14545454545454545,
+        "f1Active": 0.14545454545454545,
+        "loss": 23.596644558314072,
+        "rateMAE": 23,
+        "rmse": 21.29664455831407,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -39,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 23.652099614625087,
+        "rateMAE": 39,
+        "rmse": 19.752099614625084,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -38,
+        "f1": 0.05,
+        "f1Active": 0.05,
+        "loss": 15.53841856534411,
+        "rateMAE": 38,
+        "rmse": 11.738418565344109,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -39,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 32.7639626833606,
+        "rateMAE": 39,
+        "rmse": 28.863962683360604,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 34,
+    "specimen": 501730497,
+    "sweep": 38
+  },
+  {
+    "amplitude": 190,
+    "donor": 500966314,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": -31,
+        "f1": 0.25396825396825395,
+        "f1Active": 0.25396825396825395,
+        "loss": 22.213664751538392,
+        "rateMAE": 31,
+        "rmse": 19.11366475153839,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -47,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 15.060333186128119,
+        "rateMAE": 47,
+        "rmse": 10.36033318612812,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": -22,
+        "f1": 0.3611111111111111,
+        "f1Active": 0.3611111111111111,
+        "loss": 22.853050161806674,
+        "rateMAE": 22,
+        "rmse": 20.653050161806675,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -36,
+        "f1": 0.2413793103448276,
+        "f1Active": 0.2413793103448276,
+        "loss": 23.81854720568736,
+        "rateMAE": 36,
+        "rmse": 20.218547205687358,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -42,
+        "f1": 0.11538461538461539,
+        "f1Active": 0.11538461538461539,
+        "loss": 18.29436171554886,
+        "rateMAE": 42,
+        "rmse": 14.09436171554886,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -47,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 35.882272870854294,
+        "rateMAE": 47,
+        "rmse": 31.182272870854295,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 38,
+    "specimen": 501730497,
+    "sweep": 40
+  },
+  {
+    "amplitude": null,
+    "donor": 500966314,
+    "family": "Noise 1",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 5.271740083827892,
+        "rateMAE": 0,
+        "rmse": 5.271740083827892,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 4.091139248255372,
+        "rateMAE": 0,
+        "rmse": 4.091139248255372,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 6.4648923953246396,
+        "rateMAE": 0,
+        "rmse": 6.4648923953246396,
+        "silentBoth": 1
+      },
+      "reverse": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 5.3364708235931095,
+        "rateMAE": 0,
+        "rmse": 5.3364708235931095,
+        "silentBoth": 1
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 5.170407640059946,
+        "rateMAE": 0,
+        "rmse": 5.170407640059946,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 7.681231229017767,
+        "rateMAE": 0,
+        "rmse": 7.681231229017767,
+        "silentBoth": 1
+      }
+    },
+    "specimen": 501730497,
+    "sweep": 46
+  },
+  {
+    "amplitude": -90,
+    "donor": 476487153,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 8.534022305902468,
+        "rateMAE": 0,
+        "rmse": 8.534022305902468,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 2.922713196474724,
+        "rateMAE": 0,
+        "rmse": 2.922713196474724,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 11.342925239160516,
+        "rateMAE": 0,
+        "rmse": 11.342925239160516,
+        "silentBoth": 1
+      },
+      "shifted": {
+        "bias": 21,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 43.83614994284985,
+        "rateMAE": 21,
+        "rmse": 41.73614994284985,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 7.44946271311107,
+        "rateMAE": 0,
+        "rmse": 7.44946271311107,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 14.886412065492582,
+        "rateMAE": 0,
+        "rmse": 14.886412065492582,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 39,
+    "specimen": 476751360,
+    "sweep": 23
+  },
+  {
+    "amplitude": 70,
+    "donor": 476487153,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 7.710565237109306,
+        "rateMAE": 0,
+        "rmse": 7.710565237109306,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 7.271002171058362,
+        "rateMAE": 0,
+        "rmse": 7.271002171058362,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 13.236179075496688,
+        "rateMAE": 0,
+        "rmse": 13.236179075496688,
+        "silentBoth": 1
+      },
+      "shifted": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 23.477412048639977,
+        "rateMAE": 0,
+        "rmse": 23.477412048639977,
+        "silentBoth": 1
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 9.485288928983344,
+        "rateMAE": 0,
+        "rmse": 9.485288928983344,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 17.128016063610726,
+        "rateMAE": 0,
+        "rmse": 17.128016063610726,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 23,
+    "specimen": 476751360,
+    "sweep": 31
+  },
+  {
+    "amplitude": 150,
+    "donor": 476487153,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 11,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 21.467168623590965,
+        "rateMAE": 11,
+        "rmse": 20.367168623590963,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 12.150916531091704,
+        "rateMAE": 0,
+        "rmse": 12.150916531091704,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 16,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 25.758470004388712,
+        "rateMAE": 16,
+        "rmse": 24.15847000438871,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 23.268075984875747,
+        "rateMAE": 0,
+        "rmse": 23.268075984875747,
+        "silentBoth": 1
+      },
+      "wide": {
+        "bias": 1,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 10.488972714240182,
+        "rateMAE": 1,
+        "rmse": 10.388972714240182,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 33.038207034033825,
+        "rateMAE": 0,
+        "rmse": 33.038207034033825,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 31,
+    "specimen": 476751360,
+    "sweep": 35
+  },
+  {
+    "amplitude": 230,
+    "donor": 476487153,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 21,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 22.19085564672505,
+        "rateMAE": 21,
+        "rmse": 20.09085564672505,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": 6,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 20.52146668356384,
+        "rateMAE": 6,
+        "rmse": 19.92146668356384,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": 39,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 26.718636860539256,
+        "rateMAE": 39,
+        "rmse": 22.818636860539254,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": 11,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 25.17072374806613,
+        "rateMAE": 11,
+        "rmse": 24.07072374806613,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 8,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 14.142394164050597,
+        "rateMAE": 8,
+        "rmse": 13.342394164050596,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 37.63391807113544,
+        "rateMAE": 0,
+        "rmse": 37.63391807113544,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 35,
+    "specimen": 476751360,
+    "sweep": 39
+  },
+  {
+    "amplitude": null,
+    "donor": 476487153,
+    "family": "Noise 1",
+    "scores": {
+      "constrained": {
+        "bias": 8,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 20.64755410739663,
+        "rateMAE": 8,
+        "rmse": 19.84755410739663,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 13.035719865741568,
+        "rateMAE": 0,
+        "rmse": 13.035719865741568,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 8,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 22.960953834625787,
+        "rateMAE": 8,
+        "rmse": 22.160953834625786,
+        "silentBoth": 0
+      },
+      "reverse": {
+        "bias": 8,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 20.67531965778846,
+        "rateMAE": 8,
+        "rmse": 19.87531965778846,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 14.161219716769262,
+        "rateMAE": 0,
+        "rmse": 14.161219716769262,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 29.25828074592618,
+        "rateMAE": 0,
+        "rmse": 29.25828074592618,
+        "silentBoth": 1
+      }
+    },
+    "specimen": 476751360,
+    "sweep": 54
+  },
+  {
+    "amplitude": -90,
+    "donor": 481097234,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 8.078915856484283,
+        "rateMAE": 0,
+        "rmse": 8.078915856484283,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 2.5748500563988452,
+        "rateMAE": 0,
+        "rmse": 2.5748500563988452,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 10.886954079370554,
+        "rateMAE": 0,
+        "rmse": 10.886954079370554,
+        "silentBoth": 1
+      },
+      "shifted": {
+        "bias": 21,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 43.410453463303,
+        "rateMAE": 21,
+        "rmse": 41.310453463303,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 6.9935341533212485,
+        "rateMAE": 0,
+        "rmse": 6.9935341533212485,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 14.43113850416985,
+        "rateMAE": 0,
+        "rmse": 14.43113850416985,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 38,
+    "specimen": 482690728,
+    "sweep": 22
+  },
+  {
+    "amplitude": 70,
+    "donor": 481097234,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 7.373849455548253,
+        "rateMAE": 0,
+        "rmse": 7.373849455548253,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 7.089771443946158,
+        "rateMAE": 0,
+        "rmse": 7.089771443946158,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 13.004152271600255,
+        "rateMAE": 0,
+        "rmse": 13.004152271600255,
+        "silentBoth": 1
+      },
+      "shifted": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 23.251511730896514,
+        "rateMAE": 0,
+        "rmse": 23.251511730896514,
+        "silentBoth": 1
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 9.2698034858961,
+        "rateMAE": 0,
+        "rmse": 9.2698034858961,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 16.89937920147389,
+        "rateMAE": 0,
+        "rmse": 16.89937920147389,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 22,
+    "specimen": 482690728,
+    "sweep": 30
+  },
+  {
+    "amplitude": 150,
+    "donor": 481097234,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": -53,
+        "f1": 0.16,
+        "f1Active": 0.16,
+        "loss": 20.793281519427197,
+        "rateMAE": 53,
+        "rmse": 15.493281519427196,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -64,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 13.792188707442374,
+        "rateMAE": 64,
+        "rmse": 7.392188707442373,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": -48,
+        "f1": 0.3,
+        "f1Active": 0.3,
+        "loss": 20.019948255641598,
+        "rateMAE": 48,
+        "rmse": 15.219948255641597,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -64,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 19.53725058454846,
+        "rateMAE": 64,
+        "rmse": 13.137250584548461,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -63,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 18.04085569099135,
+        "rateMAE": 63,
+        "rmse": 11.74085569099135,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -64,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 28.29618759738991,
+        "rateMAE": 64,
+        "rmse": 21.896187597389908,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 30,
+    "specimen": 482690728,
+    "sweep": 34
+  },
+  {
+    "amplitude": 230,
+    "donor": 481097234,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": -93,
+        "f1": 0.3111111111111111,
+        "f1Active": 0.3111111111111111,
+        "loss": 26.247258420786913,
+        "rateMAE": 93,
+        "rmse": 16.947258420786913,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -108,
+        "f1": 0.1,
+        "f1Active": 0.1,
+        "loss": 23.18144920813041,
+        "rateMAE": 108,
+        "rmse": 12.381449208130409,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": -75,
+        "f1": 0.5098039215686274,
+        "f1Active": 0.5098039215686274,
+        "loss": 21.142881242633592,
+        "rateMAE": 75,
+        "rmse": 13.64288124263359,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -103,
+        "f1": 0.176,
+        "f1Active": 0.176,
+        "loss": 26.040548471358413,
+        "rateMAE": 103,
+        "rmse": 15.74054847135841,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -106,
+        "f1": 0.13114754098360656,
+        "f1Active": 0.13114754098360656,
+        "loss": 26.81504071874139,
+        "rateMAE": 106,
+        "rmse": 16.21504071874139,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -114,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 33.94571393045916,
+        "rateMAE": 114,
+        "rmse": 22.545713930459165,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 34,
+    "specimen": 482690728,
+    "sweep": 38
+  },
+  {
+    "amplitude": null,
+    "donor": 481097234,
+    "family": "Noise 1",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 7.272151350262322,
+        "rateMAE": 0,
+        "rmse": 7.272151350262322,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 6.209560070867476,
+        "rateMAE": 0,
+        "rmse": 6.209560070867476,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 10.801395519526965,
+        "rateMAE": 0,
+        "rmse": 10.801395519526965,
+        "silentBoth": 1
+      },
+      "reverse": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 7.84107809895832,
+        "rateMAE": 0,
+        "rmse": 7.84107809895832,
+        "silentBoth": 1
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 7.970990254375023,
+        "rateMAE": 0,
+        "rmse": 7.970990254375023,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 13.802919998012166,
+        "rateMAE": 0,
+        "rmse": 13.802919998012166,
+        "silentBoth": 1
+      }
+    },
+    "specimen": 482690728,
+    "sweep": 44
+  },
+  {
+    "amplitude": -70,
+    "donor": 476487149,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 18.807578272904706,
+        "rateMAE": 0,
+        "rmse": 18.807578272904706,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 13.992744093466117,
+        "rateMAE": 0,
+        "rmse": 13.992744093466117,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 21.09949482878421,
+        "rateMAE": 0,
+        "rmse": 21.09949482878421,
+        "silentBoth": 1
+      },
+      "shifted": {
+        "bias": 11,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 44.82958652429501,
+        "rateMAE": 11,
+        "rmse": 43.72958652429501,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 17.949577221082066,
+        "rateMAE": 0,
+        "rmse": 17.949577221082066,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 23.915033638104564,
+        "rateMAE": 0,
+        "rmse": 23.915033638104564,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 43,
+    "specimen": 476741830,
+    "sweep": 32
+  },
+  {
+    "amplitude": 70,
+    "donor": 476487149,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": -4,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 17.469570951452905,
+        "rateMAE": 4,
+        "rmse": 17.069570951452906,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -4,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 17.361102508909937,
+        "rateMAE": 4,
+        "rmse": 16.96110250890994,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": -4,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 23.378966655317523,
+        "rateMAE": 4,
+        "rmse": 22.978966655317524,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -4,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 32.328870665814854,
+        "rateMAE": 4,
+        "rmse": 31.928870665814852,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -4,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 19.606843680598093,
+        "rateMAE": 4,
+        "rmse": 19.206843680598094,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -4,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 27.231786816973823,
+        "rateMAE": 4,
+        "rmse": 26.831786816973825,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 32,
+    "specimen": 476741830,
+    "sweep": 39
+  },
+  {
+    "amplitude": 150,
+    "donor": 476487149,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 3,
+        "f1": 0.21052631578947367,
+        "f1Active": 0.21052631578947367,
+        "loss": 20.99701223104267,
+        "rateMAE": 3,
+        "rmse": 20.69701223104267,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -8,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 13.323125523942572,
+        "rateMAE": 8,
+        "rmse": 12.523125523942571,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": 8,
+        "f1": 0.16666666666666666,
+        "f1Active": 0.16666666666666666,
+        "loss": 25.445038128981246,
+        "rateMAE": 8,
+        "rmse": 24.645038128981245,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -8,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 24.392025578077277,
+        "rateMAE": 8,
+        "rmse": 23.592025578077276,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -7,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 11.55938030335007,
+        "rateMAE": 7,
+        "rmse": 10.85938030335007,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -8,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 34.201327325547645,
+        "rateMAE": 8,
+        "rmse": 33.40132732554765,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 39,
+    "specimen": 476741830,
+    "sweep": 43
+  },
+  {
+    "amplitude": null,
+    "donor": 476487149,
+    "family": "Noise 1",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 9.250405479271029,
+        "rateMAE": 0,
+        "rmse": 9.250405479271029,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 8.027268716656142,
+        "rateMAE": 0,
+        "rmse": 8.027268716656142,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 10.434152868250528,
+        "rateMAE": 0,
+        "rmse": 10.434152868250528,
+        "silentBoth": 1
+      },
+      "reverse": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 9.270692980014344,
+        "rateMAE": 0,
+        "rmse": 9.270692980014344,
+        "silentBoth": 1
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 9.131915412916971,
+        "rateMAE": 0,
+        "rmse": 9.131915412916971,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 11.635567323735128,
+        "rateMAE": 0,
+        "rmse": 11.635567323735128,
+        "silentBoth": 1
+      }
+    },
+    "specimen": 476741830,
+    "sweep": 52
+  },
+  {
+    "amplitude": -70,
+    "donor": 487607564,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 9.979450924665475,
+        "rateMAE": 0,
+        "rmse": 9.979450924665475,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 5.388173550366018,
+        "rateMAE": 0,
+        "rmse": 5.388173550366018,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 12.27675651497938,
+        "rateMAE": 0,
+        "rmse": 12.27675651497938,
+        "silentBoth": 1
+      },
+      "shifted": {
+        "bias": 19,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 42.45905903241731,
+        "rateMAE": 19,
+        "rmse": 40.55905903241731,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 9.156707013713662,
+        "rateMAE": 0,
+        "rmse": 9.156707013713662,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 15.105159503092901,
+        "rateMAE": 0,
+        "rmse": 15.105159503092901,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 41,
+    "specimen": 488677318,
+    "sweep": 27
+  },
+  {
+    "amplitude": 70,
+    "donor": 487607564,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": -1,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 17.119340889397318,
+        "rateMAE": 1,
+        "rmse": 17.019340889397316,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -1,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 16.756311849982364,
+        "rateMAE": 1,
+        "rmse": 16.656311849982362,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": -1,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 22.751069289850733,
+        "rateMAE": 1,
+        "rmse": 22.65106928985073,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -1,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 31.66211298331637,
+        "rateMAE": 1,
+        "rmse": 31.562112983316368,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -1,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 18.991885472850086,
+        "rateMAE": 1,
+        "rmse": 18.891885472850085,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -1,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 26.58096739981388,
+        "rateMAE": 1,
+        "rmse": 26.480967399813878,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 27,
+    "specimen": 488677318,
+    "sweep": 34
+  },
+  {
+    "amplitude": 150,
+    "donor": 487607564,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": -29,
+        "f1": 0.1568627450980392,
+        "f1Active": 0.1568627450980392,
+        "loss": 22.824900772060133,
+        "rateMAE": 29,
+        "rmse": 19.92490077206013,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -40,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 16.387182516575347,
+        "rateMAE": 40,
+        "rmse": 12.387182516575347,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": -24,
+        "f1": 0.17857142857142858,
+        "f1Active": 0.17857142857142858,
+        "loss": 25.63531934242925,
+        "rateMAE": 24,
+        "rmse": 23.235319342429246,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -40,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 25.990582037528497,
+        "rateMAE": 40,
+        "rmse": 21.990582037528497,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -39,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 15.866857269084889,
+        "rateMAE": 39,
+        "rmse": 11.966857269084889,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -40,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 35.18087245857446,
+        "rateMAE": 40,
+        "rmse": 31.180872458574463,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 34,
+    "specimen": 488677318,
+    "sweep": 38
+  },
+  {
+    "amplitude": 210,
+    "donor": 487607564,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": -66,
+        "f1": 0.2692307692307692,
+        "f1Active": 0.2692307692307692,
+        "loss": 25.2328361747405,
+        "rateMAE": 66,
+        "rmse": 18.632836174740497,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -85,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 19.066020890329778,
+        "rateMAE": 85,
+        "rmse": 10.566020890329778,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": -53,
+        "f1": 0.46153846153846156,
+        "f1Active": 0.46153846153846156,
+        "loss": 24.709967797296127,
+        "rateMAE": 53,
+        "rmse": 19.409967797296126,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -74,
+        "f1": 0.1875,
+        "f1Active": 0.1875,
+        "loss": 27.378296380692525,
+        "rateMAE": 74,
+        "rmse": 19.978296380692527,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -78,
+        "f1": 0.08695652173913043,
+        "f1Active": 0.08695652173913043,
+        "loss": 22.846198780139815,
+        "rateMAE": 78,
+        "rmse": 15.046198780139814,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -85,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 38.658533155687124,
+        "rateMAE": 85,
+        "rmse": 30.158533155687124,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 38,
+    "specimen": 488677318,
+    "sweep": 41
+  },
+  {
+    "amplitude": null,
+    "donor": 487607564,
+    "family": "Noise 1",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 7.969526626310829,
+        "rateMAE": 0,
+        "rmse": 7.969526626310829,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 6.505426736792109,
+        "rateMAE": 0,
+        "rmse": 6.505426736792109,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 9.772253143659755,
+        "rateMAE": 0,
+        "rmse": 9.772253143659755,
+        "silentBoth": 1
+      },
+      "reverse": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 8.075726892372968,
+        "rateMAE": 0,
+        "rmse": 8.075726892372968,
+        "silentBoth": 1
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 7.935188408666193,
+        "rateMAE": 0,
+        "rmse": 7.935188408666193,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 11.527880700995421,
+        "rateMAE": 0,
+        "rmse": 11.527880700995421,
+        "silentBoth": 1
+      }
+    },
+    "specimen": 488677318,
+    "sweep": 47
+  },
+  {
+    "amplitude": -70,
+    "donor": 489768880,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 7.080021135589027,
+        "rateMAE": 0,
+        "rmse": 7.080021135589027,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 2.823472890261413,
+        "rateMAE": 0,
+        "rmse": 2.823472890261413,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 9.369701273844809,
+        "rateMAE": 0,
+        "rmse": 9.369701273844809,
+        "silentBoth": 1
+      },
+      "shifted": {
+        "bias": 21,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 41.325895970654386,
+        "rateMAE": 21,
+        "rmse": 39.225895970654385,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 6.279973203967397,
+        "rateMAE": 0,
+        "rmse": 6.279973203967397,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 12.199166637588412,
+        "rateMAE": 0,
+        "rmse": 12.199166637588412,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 38,
+    "specimen": 490173806,
+    "sweep": 23
+  },
+  {
+    "amplitude": 70,
+    "donor": 489768880,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 5.756816719624917,
+        "rateMAE": 0,
+        "rmse": 5.756816719624917,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 5.298952995774383,
+        "rateMAE": 0,
+        "rmse": 5.298952995774383,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 11.18094909914791,
+        "rateMAE": 0,
+        "rmse": 11.18094909914791,
+        "silentBoth": 1
+      },
+      "shifted": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 20.204609461824454,
+        "rateMAE": 0,
+        "rmse": 20.204609461824454,
+        "silentBoth": 1
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 7.4523318199825175,
+        "rateMAE": 0,
+        "rmse": 7.4523318199825175,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 15.077791957277157,
+        "rateMAE": 0,
+        "rmse": 15.077791957277157,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 23,
+    "specimen": 490173806,
+    "sweep": 30
+  },
+  {
+    "amplitude": 150,
+    "donor": 489768880,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": -6,
+        "f1": 0.07142857142857142,
+        "f1Active": 0.07142857142857142,
+        "loss": 18.831806157926827,
+        "rateMAE": 6,
+        "rmse": 18.231806157926826,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -17,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 10.918311942016572,
+        "rateMAE": 17,
+        "rmse": 9.218311942016571,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": -1,
+        "f1": 0.18181818181818182,
+        "f1Active": 0.18181818181818182,
+        "loss": 20.95024855747859,
+        "rateMAE": 1,
+        "rmse": 20.85024855747859,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -17,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 21.270742779094835,
+        "rateMAE": 17,
+        "rmse": 19.570742779094836,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -16,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 10.856516583713207,
+        "rateMAE": 16,
+        "rmse": 9.256516583713207,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -17,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 30.712155845253537,
+        "rateMAE": 17,
+        "rmse": 29.012155845253538,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 30,
+    "specimen": 490173806,
+    "sweep": 34
+  },
+  {
+    "amplitude": 230,
+    "donor": 489768880,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": -15,
+        "f1": 0.2807017543859649,
+        "f1Active": 0.2807017543859649,
+        "loss": 19.53036642787562,
+        "rateMAE": 15,
+        "rmse": 18.03036642787562,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -30,
+        "f1": 0.09523809523809523,
+        "f1Active": 0.09523809523809523,
+        "loss": 19.88005229246492,
+        "rateMAE": 30,
+        "rmse": 16.88005229246492,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": 3,
+        "f1": 0.3466666666666667,
+        "f1Active": 0.3466666666666667,
+        "loss": 19.76632872050406,
+        "rateMAE": 3,
+        "rmse": 19.46632872050406,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -25,
+        "f1": 0.1702127659574468,
+        "f1Active": 0.1702127659574468,
+        "loss": 23.72408211268014,
+        "rateMAE": 25,
+        "rmse": 21.22408211268014,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -28,
+        "f1": 0.09090909090909091,
+        "f1Active": 0.09090909090909091,
+        "loss": 15.376923700651766,
+        "rateMAE": 28,
+        "rmse": 12.576923700651765,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -36,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 36.58219875228612,
+        "rateMAE": 36,
+        "rmse": 32.982198752286116,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 34,
+    "specimen": 490173806,
+    "sweep": 38
+  },
+  {
+    "amplitude": null,
+    "donor": 489768880,
+    "family": "Noise 1",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 5.202639869145601,
+        "rateMAE": 0,
+        "rmse": 5.202639869145601,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 3.8467443725902055,
+        "rateMAE": 0,
+        "rmse": 3.8467443725902055,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 8.156410863228183,
+        "rateMAE": 0,
+        "rmse": 8.156410863228183,
+        "silentBoth": 1
+      },
+      "reverse": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 5.567166912489353,
+        "rateMAE": 0,
+        "rmse": 5.567166912489353,
+        "silentBoth": 1
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 5.554626016631428,
+        "rateMAE": 0,
+        "rmse": 5.554626016631428,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 10.828132535470862,
+        "rateMAE": 0,
+        "rmse": 10.828132535470862,
+        "silentBoth": 1
+      }
+    },
+    "specimen": 490173806,
+    "sweep": 45
+  },
+  {
+    "amplitude": -70,
+    "donor": 475196498,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 7.275279047268586,
+        "rateMAE": 0,
+        "rmse": 7.275279047268586,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 2.7398695121559835,
+        "rateMAE": 0,
+        "rmse": 2.7398695121559835,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 9.567044793420546,
+        "rateMAE": 0,
+        "rmse": 9.567044793420546,
+        "silentBoth": 1
+      },
+      "shifted": {
+        "bias": 21,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 41.515640995498515,
+        "rateMAE": 21,
+        "rmse": 39.415640995498514,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 6.441943403710995,
+        "rateMAE": 0,
+        "rmse": 6.441943403710995,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 12.395311803807765,
+        "rateMAE": 0,
+        "rmse": 12.395311803807765,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 38,
+    "specimen": 475542743,
+    "sweep": 23
+  },
+  {
+    "amplitude": 70,
+    "donor": 475196498,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 4.853505409397843,
+        "rateMAE": 0,
+        "rmse": 4.853505409397843,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 4.205145458977642,
+        "rateMAE": 0,
+        "rmse": 4.205145458977642,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 10.157791182703665,
+        "rateMAE": 0,
+        "rmse": 10.157791182703665,
+        "silentBoth": 1
+      },
+      "shifted": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 19.158789750230643,
+        "rateMAE": 0,
+        "rmse": 19.158789750230643,
+        "silentBoth": 1
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 6.3917004976937735,
+        "rateMAE": 0,
+        "rmse": 6.3917004976937735,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 14.037741822729684,
+        "rateMAE": 0,
+        "rmse": 14.037741822729684,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 23,
+    "specimen": 475542743,
+    "sweep": 30
+  },
+  {
+    "amplitude": 150,
+    "donor": 475196498,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 3,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 18.757296899956433,
+        "rateMAE": 3,
+        "rmse": 18.457296899956432,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -8,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 9.871446720206993,
+        "rateMAE": 8,
+        "rmse": 9.071446720206993,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": 8,
+        "f1": 0.16666666666666666,
+        "f1Active": 0.16666666666666666,
+        "loss": 21.732469825315363,
+        "rateMAE": 8,
+        "rmse": 20.932469825315362,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -8,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 20.664008289624913,
+        "rateMAE": 8,
+        "rmse": 19.864008289624913,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -7,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 9.888692955119446,
+        "rateMAE": 7,
+        "rmse": 9.188692955119446,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -8,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 30.156572302889355,
+        "rateMAE": 8,
+        "rmse": 29.356572302889354,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 30,
+    "specimen": 475542743,
+    "sweep": 34
+  },
+  {
+    "amplitude": 230,
+    "donor": 475196498,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": -15,
+        "f1": 0.3508771929824561,
+        "f1Active": 0.3508771929824561,
+        "loss": 19.954976346591273,
+        "rateMAE": 15,
+        "rmse": 18.454976346591273,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -30,
+        "f1": 0.09523809523809523,
+        "f1Active": 0.09523809523809523,
+        "loss": 20.679948358001198,
+        "rateMAE": 30,
+        "rmse": 17.679948358001198,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": 3,
+        "f1": 0.21333333333333335,
+        "f1Active": 0.21333333333333335,
+        "loss": 20.79272250937954,
+        "rateMAE": 3,
+        "rmse": 20.49272250937954,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -25,
+        "f1": 0.1276595744680851,
+        "f1Active": 0.1276595744680851,
+        "loss": 24.093374684329206,
+        "rateMAE": 25,
+        "rmse": 21.593374684329206,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -28,
+        "f1": 0.13636363636363635,
+        "f1Active": 0.13636363636363635,
+        "loss": 16.408300592623785,
+        "rateMAE": 28,
+        "rmse": 13.608300592623786,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -36,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 37.16269994868716,
+        "rateMAE": 36,
+        "rmse": 33.56269994868716,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 34,
+    "specimen": 475542743,
+    "sweep": 38
+  },
+  {
+    "amplitude": -70,
+    "donor": 473879705,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 16.906088708138984,
+        "rateMAE": 0,
+        "rmse": 16.906088708138984,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 12.068214653346265,
+        "rateMAE": 0,
+        "rmse": 12.068214653346265,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 19.19224222827311,
+        "rateMAE": 0,
+        "rmse": 19.19224222827311,
+        "silentBoth": 1
+      },
+      "shifted": {
+        "bias": 16,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 47.08590629298214,
+        "rateMAE": 16,
+        "rmse": 45.485906292982136,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 16.043723845268147,
+        "rateMAE": 0,
+        "rmse": 16.043723845268147,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 22.006866710510828,
+        "rateMAE": 0,
+        "rmse": 22.006866710510828,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 38,
+    "specimen": 475047891,
+    "sweep": 25
+  },
+  {
+    "amplitude": 70,
+    "donor": 473879705,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": -9,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 20.740548384367603,
+        "rateMAE": 9,
+        "rmse": 19.840548384367604,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -9,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 20.332437320890673,
+        "rateMAE": 9,
+        "rmse": 19.432437320890674,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": -9,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 26.331793296921553,
+        "rateMAE": 9,
+        "rmse": 25.431793296921555,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -9,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 35.13963551026364,
+        "rateMAE": 9,
+        "rmse": 34.23963551026364,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -9,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 22.585369214012513,
+        "rateMAE": 9,
+        "rmse": 21.685369214012514,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -9,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 30.110698655710554,
+        "rateMAE": 9,
+        "rmse": 29.210698655710555,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 25,
+    "specimen": 475047891,
+    "sweep": 32
+  },
+  {
+    "amplitude": 150,
+    "donor": 473879705,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 5,
+        "f1": 0.23529411764705882,
+        "f1Active": 0.23529411764705882,
+        "loss": 25.596830680922405,
+        "rateMAE": 5,
+        "rmse": 25.096830680922405,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -6,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 18.212840659924616,
+        "rateMAE": 6,
+        "rmse": 17.612840659924615,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": 10,
+        "f1": 0.09090909090909091,
+        "f1Active": 0.09090909090909091,
+        "loss": 30.669324317218685,
+        "rateMAE": 10,
+        "rmse": 29.669324317218685,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -6,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 29.64091342663496,
+        "rateMAE": 6,
+        "rmse": 29.04091342663496,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -5,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 14.895898790082846,
+        "rateMAE": 5,
+        "rmse": 14.395898790082846,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -6,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 39.3771171043462,
+        "rateMAE": 6,
+        "rmse": 38.777117104346196,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 32,
+    "specimen": 475047891,
+    "sweep": 36
+  },
+  {
+    "amplitude": 190,
+    "donor": 473879705,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 8,
+        "f1": 0.08333333333333333,
+        "f1Active": 0.08333333333333333,
+        "loss": 24.904801672492862,
+        "rateMAE": 8,
+        "rmse": 24.10480167249286,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -8,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 14.664800900952365,
+        "rateMAE": 8,
+        "rmse": 13.864800900952364,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": 17,
+        "f1": 0.18181818181818182,
+        "f1Active": 0.18181818181818182,
+        "loss": 29.994385015832645,
+        "rateMAE": 17,
+        "rmse": 28.294385015832646,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": 3,
+        "f1": 0.10526315789473684,
+        "f1Active": 0.10526315789473684,
+        "loss": 26.928182102509222,
+        "rateMAE": 3,
+        "rmse": 26.62818210250922,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -3,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 15.701402546015924,
+        "rateMAE": 3,
+        "rmse": 15.401402546015923,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -8,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 41.28756652849588,
+        "rateMAE": 8,
+        "rmse": 40.48756652849588,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 36,
+    "specimen": 475047891,
+    "sweep": 38
+  },
+  {
+    "amplitude": -70,
+    "donor": 325632989,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 17.970309875671887,
+        "rateMAE": 0,
+        "rmse": 17.970309875671887,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 13.174289691706049,
+        "rateMAE": 0,
+        "rmse": 13.174289691706049,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 20.263690231526347,
+        "rateMAE": 0,
+        "rmse": 20.263690231526347,
+        "silentBoth": 1
+      },
+      "shifted": {
+        "bias": 16,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 48.14107421789313,
+        "rateMAE": 16,
+        "rmse": 46.541074217893126,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 17.119034069534784,
+        "rateMAE": 0,
+        "rmse": 17.119034069534784,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 23.083481414601508,
+        "rateMAE": 0,
+        "rmse": 23.083481414601508,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 35,
+    "specimen": 328954223,
+    "sweep": 22
+  },
+  {
+    "amplitude": 70,
+    "donor": 325632989,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": -12,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 22.173825747592375,
+        "rateMAE": 12,
+        "rmse": 20.973825747592375,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -12,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 21.88100583658808,
+        "rateMAE": 12,
+        "rmse": 20.68100583658808,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": -12,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 27.776125449198464,
+        "rateMAE": 12,
+        "rmse": 26.576125449198464,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -12,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 36.563485315380575,
+        "rateMAE": 12,
+        "rmse": 35.36348531538057,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -12,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 24.083859015769043,
+        "rateMAE": 12,
+        "rmse": 22.883859015769044,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -12,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 31.546986821371288,
+        "rateMAE": 12,
+        "rmse": 30.34698682137129,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 22,
+    "specimen": 328954223,
+    "sweep": 29
+  },
+  {
+    "amplitude": 150,
+    "donor": 325632989,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": -40,
+        "f1": 0.12903225806451613,
+        "f1Active": 0.12903225806451613,
+        "loss": 29.305594562135354,
+        "rateMAE": 40,
+        "rmse": 25.305594562135354,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -51,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 23.42281251866363,
+        "rateMAE": 51,
+        "rmse": 18.32281251866363,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": -35,
+        "f1": 0.3283582089552239,
+        "f1Active": 0.3283582089552239,
+        "loss": 32.98628997405074,
+        "rateMAE": 35,
+        "rmse": 29.48628997405074,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -51,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 33.99278029281259,
+        "rateMAE": 51,
+        "rmse": 28.892780292812592,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -50,
+        "f1": 0.038461538461538464,
+        "f1Active": 0.038461538461538464,
+        "loss": 20.67295614744168,
+        "rateMAE": 50,
+        "rmse": 15.672956147441681,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -51,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 43.416201123938414,
+        "rateMAE": 51,
+        "rmse": 38.31620112393841,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 29,
+    "specimen": 328954223,
+    "sweep": 33
+  },
+  {
+    "amplitude": 190,
+    "donor": 325632989,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": -31,
+        "f1": 0.2857142857142857,
+        "f1Active": 0.2857142857142857,
+        "loss": 28.539665969931487,
+        "rateMAE": 31,
+        "rmse": 25.439665969931486,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -47,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 20.92906505966602,
+        "rateMAE": 47,
+        "rmse": 16.22906505966602,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": -22,
+        "f1": 0.3055555555555556,
+        "f1Active": 0.3055555555555556,
+        "loss": 32.087728562313984,
+        "rateMAE": 22,
+        "rmse": 29.88772856231398,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -36,
+        "f1": 0.2413793103448276,
+        "f1Active": 0.2413793103448276,
+        "loss": 31.539485482142258,
+        "rateMAE": 36,
+        "rmse": 27.939485482142256,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -42,
+        "f1": 0.07692307692307693,
+        "f1Active": 0.07692307692307693,
+        "loss": 21.81811937026363,
+        "rateMAE": 42,
+        "rmse": 17.61811937026363,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -47,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 46.316112320912296,
+        "rateMAE": 47,
+        "rmse": 41.61611232091229,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 33,
+    "specimen": 328954223,
+    "sweep": 35
+  },
+  {
+    "amplitude": null,
+    "donor": 325632989,
+    "family": "Noise 1",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 7.6729443679075855,
+        "rateMAE": 0,
+        "rmse": 7.6729443679075855,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 6.341324106041993,
+        "rateMAE": 0,
+        "rmse": 6.341324106041993,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 9.162028438665645,
+        "rateMAE": 0,
+        "rmse": 9.162028438665645,
+        "silentBoth": 1
+      },
+      "reverse": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 7.752674822534961,
+        "rateMAE": 0,
+        "rmse": 7.752674822534961,
+        "silentBoth": 1
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 7.601050039629358,
+        "rateMAE": 0,
+        "rmse": 7.601050039629358,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 10.646962476738372,
+        "rateMAE": 0,
+        "rmse": 10.646962476738372,
+        "silentBoth": 1
+      }
+    },
+    "specimen": 328954223,
+    "sweep": 44
+  },
+  {
+    "amplitude": -70,
+    "donor": 322489543,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 5.097794351406799,
+        "rateMAE": 0,
+        "rmse": 5.097794351406799,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 1.1790154253418328,
+        "rateMAE": 0,
+        "rmse": 1.1790154253418328,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 7.388199520005323,
+        "rateMAE": 0,
+        "rmse": 7.388199520005323,
+        "silentBoth": 1
+      },
+      "shifted": {
+        "bias": 21,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 39.50905298168101,
+        "rateMAE": 21,
+        "rmse": 37.40905298168101,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 4.268877465262625,
+        "rateMAE": 0,
+        "rmse": 4.268877465262625,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 10.217023205623597,
+        "rateMAE": 0,
+        "rmse": 10.217023205623597,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 36,
+    "specimen": 324466628,
+    "sweep": 21
+  },
+  {
+    "amplitude": 70,
+    "donor": 322489543,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 2.779777945323902,
+        "rateMAE": 0,
+        "rmse": 2.779777945323902,
+        "silentBoth": 1
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 1.1925322769105848,
+        "rateMAE": 0,
+        "rmse": 1.1925322769105848,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 6.410003423610999,
+        "rateMAE": 0,
+        "rmse": 6.410003423610999,
+        "silentBoth": 1
+      },
+      "shifted": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 15.426133510068306,
+        "rateMAE": 0,
+        "rmse": 15.426133510068306,
+        "silentBoth": 1
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 2.7125233713002945,
+        "rateMAE": 0,
+        "rmse": 2.7125233713002945,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 10.299629823740611,
+        "rateMAE": 0,
+        "rmse": 10.299629823740611,
+        "silentBoth": 1
+      }
+    },
+    "shiftedFrom": 21,
+    "specimen": 324466628,
+    "sweep": 28
+  },
+  {
+    "amplitude": 150,
+    "donor": 322489543,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 10,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 16.939583854201807,
+        "rateMAE": 10,
+        "rmse": 15.939583854201807,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -1,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 5.453094394096433,
+        "rateMAE": 1,
+        "rmse": 5.353094394096433,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": 15,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 19.415459600322734,
+        "rateMAE": 15,
+        "rmse": 17.915459600322734,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -1,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 16.159242275232348,
+        "rateMAE": 1,
+        "rmse": 16.059242275232346,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 7.895214007943398,
+        "rateMAE": 0,
+        "rmse": 7.895214007943398,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -1,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 25.96002191754098,
+        "rateMAE": 1,
+        "rmse": 25.86002191754098,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 28,
+    "specimen": 324466628,
+    "sweep": 32
+  },
+  {
+    "amplitude": 230,
+    "donor": 322489543,
+    "family": "Long Square",
+    "scores": {
+      "constrained": {
+        "bias": 9,
+        "f1": 0.18181818181818182,
+        "f1Active": 0.18181818181818182,
+        "loss": 17.696505367771646,
+        "rateMAE": 9,
+        "rmse": 16.796505367771648,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": -6,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 15.02211212895581,
+        "rateMAE": 6,
+        "rmse": 14.42211212895581,
+        "silentBoth": 0
+      },
+      "nominal": {
+        "bias": 27,
+        "f1": 0.19607843137254902,
+        "f1Active": 0.19607843137254902,
+        "loss": 19.644276787224072,
+        "rateMAE": 27,
+        "rmse": 16.944276787224073,
+        "silentBoth": 0
+      },
+      "shifted": {
+        "bias": -1,
+        "f1": 0.08695652173913043,
+        "f1Active": 0.08695652173913043,
+        "loss": 18.40100919667428,
+        "rateMAE": 1,
+        "rmse": 18.30100919667428,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": -4,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 12.442451061662364,
+        "rateMAE": 4,
+        "rmse": 12.042451061662364,
+        "silentBoth": 0
+      },
+      "zero": {
+        "bias": -12,
+        "f1": 0.0,
+        "f1Active": 0.0,
+        "loss": 31.02195338658553,
+        "rateMAE": 12,
+        "rmse": 29.82195338658553,
+        "silentBoth": 0
+      }
+    },
+    "shiftedFrom": 32,
+    "specimen": 324466628,
+    "sweep": 36
+  },
+  {
+    "amplitude": null,
+    "donor": 322489543,
+    "family": "Noise 1",
+    "scores": {
+      "constrained": {
+        "bias": 3,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 10.32296548138863,
+        "rateMAE": 3,
+        "rmse": 10.02296548138863,
+        "silentBoth": 0
+      },
+      "lif": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 2.0087561700022043,
+        "rateMAE": 0,
+        "rmse": 2.0087561700022043,
+        "silentBoth": 1
+      },
+      "nominal": {
+        "bias": 1,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 7.762678485580421,
+        "rateMAE": 1,
+        "rmse": 7.662678485580422,
+        "silentBoth": 0
+      },
+      "reverse": {
+        "bias": 3,
+        "f1": 0.0,
+        "f1Active": null,
+        "loss": 10.550505750602003,
+        "rateMAE": 3,
+        "rmse": 10.250505750602002,
+        "silentBoth": 0
+      },
+      "wide": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 3.398368373436845,
+        "rateMAE": 0,
+        "rmse": 3.398368373436845,
+        "silentBoth": 1
+      },
+      "zero": {
+        "bias": 0,
+        "f1": 1.0,
+        "f1Active": null,
+        "loss": 11.752709029245548,
+        "rateMAE": 0,
+        "rmse": 11.752709029245548,
+        "silentBoth": 1
+      }
+    },
+    "specimen": 324466628,
+    "sweep": 40
+  }
+]

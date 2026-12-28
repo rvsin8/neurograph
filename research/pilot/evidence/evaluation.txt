@@ -1,0 +1,28 @@
+Verified before acquiring test files 57f5711fbc0246d72fffe78598ffbf3f104ae53911a36a76ce76deff978bb6ab
+test 491199825 5 commands
+test 567470106 5 commands
+test 496158174 5 commands
+test 515412122 5 commands
+test 491315999 4 commands
+test 491202431 5 commands
+test 515394336 5 commands
+test 491316840 5 commands
+test 491316449 5 commands
+test 496605015 4 commands
+test 496606260 5 commands
+test 497262742 5 commands
+test 491202451 4 commands
+test 491202388 4 commands
+test 664827651 5 commands
+test 491199737 5 commands
+constrained 1.162 wall seconds including transport, 76 traces
+nominal 0.940 wall seconds including transport, 76 traces
+lif 0.854 wall seconds including transport, 76 traces
+wide 1.001 wall seconds including transport, 76 traces
+Primary gates: {'nominal': True, 'lif': False, 'wide': False, 'controls': True, 'complete': True}
+Joint superiority: False
+NG-Allen-1 16 donors, 76 traces. Recomputed all controls, scores, donor means, intervals, exact tails and decision.
+
+real	2m53.522s
+user	0m13.351s
+sys	0m6.978s
