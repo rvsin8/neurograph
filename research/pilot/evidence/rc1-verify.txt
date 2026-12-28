@@ -1,0 +1,2 @@
+Max rate error 0.105000 Hz, cell correlation 0.999662
+Verified paired readouts, 12 wiring controls, Allen MAEs and intervals, scaling arithmetic and digests.

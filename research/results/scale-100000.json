@@ -1,0 +1,32 @@
+{
+  "n": 100000,
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "node": "v24.22.3",
+  "maxRssKiB": 216752,
+  "samples": [
+    {
+      "seed": 1,
+      "steps": 1000,
+      "ms": 7440.799271,
+      "spikes": 6665,
+      "digest": "69285555",
+      "updatesPerSecond": 13439416.433358587
+    },
+    {
+      "seed": 2,
+      "steps": 1000,
+      "ms": 7265.656829,
+      "spikes": 6632,
+      "digest": "3d1a8d75",
+      "updatesPerSecond": 13763380.56607105
+    },
+    {
+      "seed": 3,
+      "steps": 1000,
+      "ms": 7775.899257999998,
+      "spikes": 6725,
+      "digest": "38a29975",
+      "updatesPerSecond": 12860248.9155345
+    }
+  ]
+}

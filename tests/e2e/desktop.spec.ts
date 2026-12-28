@@ -135,6 +135,12 @@ test('says how the model compares with recordings', async ({ page }) => {
   await expect(page.getByRole('img', { name: 'Inside the published range' })).toHaveCount(agree);
   const [table, panel] = [(await page.locator('.comparisons').boundingBox())!, (await page.locator('.side').boundingBox())!];
   expect(table.x + table.width).toBeLessThanOrEqual(panel.x + panel.width);
+  await page.getByText("Does a fit transfer to other cells?").click();
+  await page.getByRole('combobox', { name: 'Allen specimen' }).selectOption("2");
+  await expect(page.getByRole("table", { name: "Spike counts per pulse" }).getByRole("row")).toHaveCount(18);
+  await page.getByText("Can spikes identify an input after damage?").click();
+  await page.getByRole('combobox', { name: 'Wiring', exact: true }).selectOption("9");
+  await expect(page.getByRole("table", { name: "Held-out classification accuracy" })).toContainText("50.0%");
 });
 
 test('keeps the run button in reach and brings the outcome into view', async ({ page }) => {
@@ -234,6 +240,13 @@ test('finds cells and populations by name', async ({ page }) => {
   await page.getByRole('option').first().click();
   await expect(page.getByRole('heading', { name: 'L5 pyramidal' })).toBeVisible();
   expect(await read(page, ({ store }) => store.getState().selection)).toEqual({ kind: 'population', pop: 5 });
+  await page.getByText("Population activity and wiring").click();
+  const maps = page.getByRole("region", { name: "Population maps" });
+  const path = maps.getByRole("button", { name: /^L5 pyramidal → L4 spiny stellate,/ });
+  await path.click();
+  await expect(path).toHaveAttribute("aria-pressed", "true");
+  await maps.getByRole("button", { name: "Inspect L4 spiny stellate" }).click();
+  await expect(page.getByRole("heading", { name: "L4 spiny stellate" })).toBeVisible();
 });
 
 test('pauses, steps and scrubs through recorded states only', async ({ page }) => {
@@ -318,4 +331,20 @@ test('fits every window size, with the scene never squeezed out', async ({ page 
     const free = await page.evaluate(() => document.querySelector('.side')!.getBoundingClientRect().left - (document.querySelector('.setup .scroller')?.getBoundingClientRect().right ?? 0));
     expect(free, `${width} px`).toBeGreaterThan(480);
   }
+});
+
+test('exports a clipped structural section without altering circuit state', async ({ page }) => {
+  await open(page);
+  await page.getByRole('navigation', { name: 'Panels' }).getByRole('button', { name: 'View' }).click();
+  await page.getByText('Optical section').click();
+  const before = await read(page, ({ store }) => store.getState().session!.test.fingerprint);
+  await page.getByRole('slider', { name: 'Section centre' }).press('ArrowRight');
+  await expect(page.getByRole('img', { name: /Structural section from -15 to 25/ })).toBeVisible();
+  const file = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Save section as SVG' }).click();
+  const svg = await readFile(await (await file).path(), 'utf8');
+  expect(svg).toContain('z = -15 to 25 µm');
+  expect(svg).toContain('<circle');
+  expect(svg).not.toMatch(/NaN|undefined/);
+  expect(await read(page, ({ store }) => store.getState().session!.test.fingerprint)).toBe(before);
 });

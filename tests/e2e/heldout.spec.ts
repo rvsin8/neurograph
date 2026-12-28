@@ -1,0 +1,81 @@
+import { readFile } from 'node:fs/promises';
+import { gunzipSync } from 'node:zlib';
+import type InspectorIndex from '../../research/pilot/results/inspector.json';
+import type { Trial } from '../../src/ui/heldout/traces.ts';
+import { num } from '../../src/ui/format.ts';
+import { expect, open, read, test } from './lab.ts';
+
+test('held-out inspector uses the sealed archive, exports the trial and isolates the live circuit', async ({ page }) => {
+  const evidence: typeof InspectorIndex = JSON.parse(await readFile("research/pilot/results/inspector.json", "utf8"));
+  const before = evidence.archive[0];
+  const records = JSON.parse(gunzipSync(await readFile(`public/pilot/${before.donor}.json.gz`)).toString()) as Trial[];
+  const original = records.findLast(t => t.family === 'Long Square')!;
+  const noise = records.findIndex(t => t.family === 'Noise 1');
+  expect(noise).toBeGreaterThanOrEqual(0);
+  await open(page);
+  const state = await read(page, ({ store }) => store.getState().session!.test.fingerprint);
+  await page.getByRole('button', { name: 'Model', exact: true }).click();
+  const launch = page.getByRole('button', { name: 'Inspect held-out traces' });
+  await launch.click();
+  const dialog = page.getByRole('dialog', { name: 'Held-out responses' });
+  const plot = dialog.getByRole('img', { name: /Baseline-relative voltage/ });
+  await expect(plot).toBeVisible();
+  await expect(plot).toHaveAccessibleName(new RegExp(original.recorded.events.length + ' measured spikes'));
+  await expect(dialog.getByRole('combobox', { name: 'Mouse donor' })).toHaveValue('0');
+  const menu = dialog.getByRole('combobox', { name: 'Prediction' });
+  await dialog.getByRole('button', { name: 'Fitted LIF', exact: true }).click();
+  await expect(menu).toHaveValue('lif');
+  await dialog.getByRole('button', { name: '50 ms', exact: true }).click();
+  await expect(plot).toHaveAccessibleName(/from 224 to 274 ms/);
+  const cursor = dialog.getByRole('slider', { name: 'Inspect time bin' });
+  await cursor.press('ArrowRight');
+  await expect(cursor).toHaveAttribute('aria-valuetext', new RegExp('measured ' + num(original.recorded.voltage[250], 2)));
+  await dialog.getByRole('button', { name: 'Model losses' }).click();
+  await expect(dialog.getByRole('region', { name: 'Donor results' })).toContainText(num(evidence.primary.loss.lif.mean, 2));
+  await dialog.getByRole('combobox', { name: 'Stimulus', exact: true }).selectOption(String(noise));
+  await expect(dialog.getByRole('region', { name: 'Donor results' })).toContainText(num(evidence.secondary.loss.lif.mean, 2));
+  await expect(dialog).toContainText('Timing accuracy cannot be assessed');
+  const saved = page.waitForEvent('download');
+  await dialog.getByRole('button', { name: 'Save sweep JSON' }).click();
+  const file = await saved;
+  const output = JSON.parse(await readFile(await file.path(), 'utf8'));
+  expect(output.lockSHA256).toBe(evidence.lock);
+  expect(output.trial).toEqual(records[noise]);
+  await dialog.getByRole('combobox', { name: 'Mouse donor' }).selectOption('1');
+  await expect(dialog).toContainText(String(evidence.archive[1].specimen));
+  await expect(menu).toHaveValue('lif');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(launch).toBeFocused();
+  expect(await read(page, ({ store }) => store.getState().session!.test.fingerprint)).toBe(state);
+});
+
+test('held-out inspector rejects altered data and retries without stale traces', async ({ page }) => {
+  await open(page);
+  const evidence: typeof InspectorIndex = JSON.parse(await readFile("research/pilot/results/inspector.json", "utf8"));
+  const url = '**/pilot/' + evidence.archive[0].donor + '.json.gz';
+  await page.route(url, async route => {
+    const raw = gunzipSync(await readFile(`public/pilot/${evidence.archive[0].donor}.json.gz`)).toString();
+    const changed = JSON.parse(raw);
+    changed[0].recorded.voltage[0] += 0.125;
+    await route.fulfill({ contentType: 'application/json', body: JSON.stringify(changed) });
+  }, { times: 1 });
+  await page.getByRole('button', { name: 'Model', exact: true }).click();
+  await page.getByRole('button', { name: 'Inspect held-out traces' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Held-out responses' });
+  await expect(dialog.getByRole('alert')).toContainText('Could not verify');
+  await expect(dialog.getByRole('img')).toHaveCount(0);
+  await dialog.getByRole('button', { name: 'Retry' }).click();
+  await expect(dialog.getByRole('img', { name: /Baseline-relative/ })).toBeVisible();
+});
+
+test('held-out inspector requires a verified source even when Web Crypto is unavailable', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => Object.defineProperty(globalThis.crypto, 'subtle', { value: undefined }));
+  await page.getByRole('button', { name: 'Model', exact: true }).click();
+  await page.getByRole('button', { name: 'Inspect held-out traces' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Held-out responses' });
+  await expect(dialog.getByRole('alert')).toContainText('localhost or HTTPS');
+  await expect(dialog.getByRole('img')).toHaveCount(0);
+  await expect(dialog.getByRole('button', { name: 'Save sweep JSON' })).toHaveCount(0);
+});

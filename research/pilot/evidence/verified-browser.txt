@@ -1,0 +1,48 @@
+
+> neurograph@0.2.0-rc.1 test:e2e
+> playwright test --trace off
+
+[WebServer] (node:15949) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 29 tests using 2 workers
+
+(node:15962) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15961) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [desktop] › tests/e2e/desktop.spec.ts:10:1 › loads without errors, draws the circuit, and leaves the view to it (7.0s)
+  ✓   3 [desktop] › tests/e2e/desktop.spec.ts:58:1 › switches experiments, and their controls change the model (16.8s)
+  ✓   1 [desktop] › tests/e2e/desktop.spec.ts:28:1 › runs the evoked response and reports what was measured (32.4s)
+  ✓   4 [desktop] › tests/e2e/desktop.spec.ts:77:1 › silences one type of cell and sets the effect beside a recording (36.6s)
+  ✓   5 [desktop] › tests/e2e/desktop.spec.ts:105:1 › sweeps a parameter and saves the numbers (33.6s)
+  ✓   6 [desktop] › tests/e2e/desktop.spec.ts:128:1 › says how the model compares with recordings (6.9s)
+  ✓   7 [desktop] › tests/e2e/desktop.spec.ts:146:1 › keeps the run button in reach and brings the outcome into view (15.7s)
+  ✓   8 [desktop] › tests/e2e/desktop.spec.ts:172:1 › orbits, zooms and returns to the overview (45.1s)
+  ✓  10 [desktop] › tests/e2e/desktop.spec.ts:229:1 › finds cells and populations by name (36.2s)
+  ✓   9 [desktop] › tests/e2e/desktop.spec.ts:190:1 › inspects a cell clicked in the scene, then acts on it (1.3m)
+  ✓  11 [desktop] › tests/e2e/desktop.spec.ts:252:1 › pauses, steps and scrubs through recorded states only (36.6s)
+  ✓  12 [desktop] › tests/e2e/desktop.spec.ts:274:1 › view switches change what is drawn, and the key explains it (29.5s)
+  ✓  13 [desktop] › tests/e2e/desktop.spec.ts:289:1 › a link restores the whole set-up (7.5s)
+  ✓  14 [desktop] › tests/e2e/desktop.spec.ts:295:1 › saves the run and the morphology as files that can be read back (33.5s)
+  ✓  15 [desktop] › tests/e2e/desktop.spec.ts:322:1 › fits every window size, with the scene never squeezed out (32.7s)
+  ✓  16 [desktop] › tests/e2e/desktop.spec.ts:336:1 › exports a clipped structural section without altering circuit state (11.4s)
+  ✓  17 [desktop] › tests/e2e/heldout.spec.ts:8:1 › held-out inspector uses the sealed archive, exports the trial and isolates the live circuit (11.6s)
+  ✓  18 [desktop] › tests/e2e/heldout.spec.ts:53:1 › held-out inspector rejects altered data and retries without stale traces (10.4s)
+  ✓  19 [desktop] › tests/e2e/heldout.spec.ts:72:1 › held-out inspector requires a verified source even when Web Crypto is unavailable (11.4s)
+  ✓  20 [desktop] › tests/e2e/resilience.spec.ts:3:1 › without WebGL 2 the simulation, plots and experiments still work (4.2s)
+  ✓  21 [desktop] › tests/e2e/resilience.spec.ts:17:1 › without half-float rendering it says so instead of showing a black scene (2.1s)
+  ✓  22 [desktop] › tests/e2e/resilience.spec.ts:29:1 › a lost graphics context keeps the recording and can be recovered (13.7s)
+  ✓  23 [desktop] › tests/e2e/resilience.spec.ts:46:1 › lowers the resolution when frames run long, unless a quality was asked for (34.1s)
+(node:16982) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  25 [mobile] › tests/e2e/mobile.spec.ts:3:1 › fits a phone, with every control in reach (6.9s)
+  ✓  24 [desktop] › tests/e2e/resilience.spec.ts:66:3 › with motion allowed › the first experiment plays by itself and stops at its end (30.5s)
+(node:17090) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  27 [mobile] › tests/e2e/mobile.spec.ts:30:1 › keeps a selected cell visible above the inspector sheet (11.3s)
+  ✓  28 [mobile] › tests/e2e/mobile.spec.ts:57:1 › works on a phone held sideways (9.6s)
+  ✓  26 [mobile] › tests/e2e/mobile.spec.ts:17:1 › chooses and runs an experiment from the sheet (26.7s)
+  ✓  29 [mobile] › tests/e2e/mobile.spec.ts:68:1 › held-out recordings fit a phone and keep all comparison controls reachable (6.1s)
+
+  29 passed (5.4m)

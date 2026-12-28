@@ -2,6 +2,26 @@
 
 A model of a small piece of cortex that you can watch, disturb and measure in the browser. 94 neurons with full branches, 1,614 synapses, and a spiking simulation that drives every light on screen.
 
+**NG-Allen-1 · Independent donor study** · [Manuscript](research/pilot/NeuroGraph-Donor-Study.pdf) · [Reproduce](research/pilot/README.md) · [Protocol](research/pilot/PROTOCOL.md) · [All estimates](research/pilot/results/report.json) · [Review record](research/pilot/REVIEW.md)
+
+**The constrained fit failed its prespecified test.** Across 16 held-out
+mouse donors it improved over the original model and lost to both fitted
+alternatives. Fitted LIF had the lowest combined loss but emitted just 54
+spikes on commands with 919 recorded events. In **Model → Inspect held-out
+traces**, compare all four predictions with the measured response, zoom
+to individual events and export any of the 76 held-out commands. The
+archived recordings are separate from the live circuit.
+
+[![Recorded and modeled responses with a current command and event markers](research/pilot/evidence/inspector-1440.png)](research/pilot/README.md)
+
+**Research candidate 0.2.0-rc.1** · [Reproduce the results](RESEARCH_STATE.md) · [Technical report](research/NeuroGraph.pdf) · [Numerical gates](SIMULATOR_COMPARISON.md) · [What failed](EXPERIMENT_LOG.md)
+
+Choose **View → Optical section** to move a 40 µm plane through the synthetic arbors. Search for a population and open **Population activity and wiring** to inspect recorded bins beside the anatomical connections. The **Model** panel includes a separate archive of held-out donor results and decoder ablations.
+
+[![Paused at 128 ms with the structural section open](docs/screenshots/section.jpg)](docs/screenshots/population-map.jpg)
+
+The 94-cell network passed its specified Brian2 rate checks. The fitted gain failed to establish an advantage across new donors. Direct connections alone performed as well as the full circuit within the resolution of the readout experiment. These are model checks with [documented limitations](LIMITATIONS.md).
+
 ![The whole circuit, 28 ms after a brief input to layer 4](docs/screenshots/overview.jpg)
 
 **Nothing glows unless the simulation says so.** Tissue at rest is grey and lit like an electron micrograph. Light is data:
@@ -20,10 +40,10 @@ This is a teaching and exploration model, not a reconstruction of a brain. [LIMI
 
 ## Run it
 
-Needs Node 22.18 or newer and a browser with WebGL 2.
+Use Node 24.22.3 and a browser with WebGL 2 for the verified review build.
 
 ```bash
-npm install
+npm ci
 npm run dev      # http://localhost:3000
 ```
 

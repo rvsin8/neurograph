@@ -1,0 +1,26 @@
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+/tmp/allpy/lib/python3.12/site-packages/nest/lib/hl_api_helper.py:111: UserWarning:
+Provided for backward compatibility only. Set `nest.verbosity = nest.VerbosityLevel.XYZ` instead.
+
+             -- N E S T --
+
+ Copyright (C) 2004 The NEST Initiative
+
+ Version: 3.11.0
+ Built  : Dec 17 2026 09:48:38
+
+ This program is provided AS IS and comes with NO WARRANTY.
+ See the file LICENSE for details.
+
+ Problems or suggestions?
+   Visit https://www.nest-simulator.org
+
+ Type 'nest.help()' to find out more about NEST.
+
+{
+  "analytic": 4.263256414560601e-14,
+  "nest_exact": 4.973799150320701e-14,
+  "neuron_backward": 2.842170943040401e-14,
+  "discretization": 0.007342298726825902
+}

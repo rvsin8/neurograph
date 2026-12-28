@@ -1,0 +1,5 @@
+No donor or source overlap. All 456 per-command model and control records agree.
+primary: 16 donors. Means, paired differences, percentile intervals, standardized effects and enumerated sign probabilities agree.
+secondary: 13 donors. Means, paired differences, percentile intervals, standardized effects and enumerated sign probabilities agree.
+Primary joint superiority: False
+All 121 sweeps in 28 cached NWBs match independent selection, onsets, QC, waveform and event hashes.

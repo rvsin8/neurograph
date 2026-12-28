@@ -1,0 +1,30 @@
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 440 packages in 18s
+
+> neurograph@0.2.0-rc.1 typecheck
+> tsc --noEmit
+
+
+> neurograph@0.2.0-rc.1 lint
+> eslint .
+
+
+> neurograph@0.2.0-rc.1 test
+> vitest run --maxWorkers=1
+
+
+ RUN  v5.1.2 /workspace/scratch/ngpilot/review-clean
+
+
+ Test Files  18 passed (18)
+      Tests  171 passed (171)
+   Start at  02:53:19
+   Duration  79.93s (tests 83%, import 15%, transform 1%)
+
+
+> neurograph@0.2.0-rc.1 report
+> node scripts/report.ts --check
+
+docs/VALIDATION.md is up to date
+docs/validation/silencing.svg is up to date

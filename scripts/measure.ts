@@ -60,11 +60,12 @@ interface Handle {
 }
 declare const window: { neurograph: Handle };
 
-const server = spawn(process.execPath, ['scripts/serve.ts', String(PORT)], { stdio: 'ignore' });
 const browser = await chromium.launch({
   headless: !gpu,
   args: gpu ? ['--enable-gpu', '--ignore-gpu-blocklist'] : ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
 });
+
+const server = spawn(process.execPath, ['scripts/serve.ts', String(PORT)], { stdio: ['ignore', 'pipe', 'inherit'] });
 
 async function watch(name: string, width: number, height: number, dpr: number, touch: boolean): Promise<void> {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: dpr, hasTouch: touch, isMobile: touch, reducedMotion: 'reduce' });
@@ -91,6 +92,7 @@ async function watch(name: string, width: number, height: number, dpr: number, t
     const from = viewport.drawn;
     const gaps: number[] = [];
     let last = performance.now();
+    const began = last;
     const end = last + 6000;
     while (last < end) {
       await new Promise(requestAnimationFrame);
@@ -100,9 +102,10 @@ async function watch(name: string, width: number, height: number, dpr: number, t
     }
     gaps.sort((a, b) => a - b);
     const { calls, triangles } = viewport.renderer.info.render;
-    return { scale: viewport.scale, targets: viewport.targets, drawn: viewport.drawn - from, median: gaps[gaps.length >> 1], p95: gaps[Math.floor(gaps.length * 0.95)], calls, triangles };
+    return { elapsed: last - began, scale: viewport.scale, targets: viewport.targets, drawn: viewport.drawn - from, median: gaps[gaps.length >> 1], p95: gaps[Math.floor(gaps.length * 0.95)], calls, triangles };
   });
   const cost = (await script()) - before;
+  line('drawn frames per second', (1000 * seen.drawn / seen.elapsed).toFixed(2));
   line('frame time, playing, median / p95', `${seen.median.toFixed(1)} / ${seen.p95.toFixed(1)} ms`);
   line('resolution it settled on', `${Math.round(seen.scale * 100)}% of full, per side`);
   line('script time per drawn frame', `${(cost / seen.drawn).toFixed(2)} ms`);
@@ -137,6 +140,12 @@ async function watch(name: string, width: number, height: number, dpr: number, t
 }
 
 try {
+  // serve.ts announces readiness only from the listen callback.
+  await new Promise<void>((resolve, reject) => {
+    server.once('error', reject);
+    server.once('exit', code => reject(new Error('Preview server stopped: ' + code)));
+    server.stdout.once('data', () => resolve());
+  });
   await watch('Desktop', 1440, 900, gpu ? 2 : 1, false);
   await watch('Phone', 390, 844, gpu ? 3 : 1, true);
 } finally {

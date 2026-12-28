@@ -7,3 +7,7 @@ test-results/
 playwright-report/
 .DS_Store
 *.log
+__pycache__/
+
+*.nwb
+*.nwb.part

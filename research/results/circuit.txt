@@ -1,0 +1,11 @@
+built in 863 ms: 94 cells, 613 connections, 1614 contacts, max delay 4.2 ms
+dendrite nodes 55562 (240.2 mm), axon nodes 23895 (150.2 mm)
+L23E    dend  2487.1 um  tips  28.0  axon  1949.6 um  in   8.0  out   7.6
+L23PV   dend  1786.8 um  tips  18.2  axon   764.2 um  in  13.4  out   4.2
+L23SST  dend  1431.5 um  tips  15.5  axon  1329.5 um  in   5.3  out   5.5
+L4E     dend  1811.8 um  tips  23.7  axon  2022.6 um  in   3.2  out   9.3
+L4PV    dend  1829.3 um  tips  18.3  axon  1057.3 um  in   4.5  out   5.0
+L5E     dend  4804.1 um  tips  39.3  axon  1245.1 um  in   8.2  out   3.8
+L5PV    dend  1821.0 um  tips  18.8  axon   547.1 um  in   5.4  out   2.4
+L5SST   dend  1458.2 um  tips  14.8  axon  1618.6 um  in   5.5  out   5.8
+delay ms  min 0.6 median 1.7 p95 3.0 max 4.2

@@ -12,6 +12,7 @@ import { Button, Disclosure, Icon, IconButton, Slider, Toggle } from './controls
 import { download } from './download.ts';
 import { num } from './format.ts';
 import { Live } from './live.tsx';
+import { PopulationMaps } from './PopulationMaps.tsx';
 import { CellTraces, PopulationTraces, TraceKey } from './Traces.tsx';
 
 const percent = (v: number): string => `${Math.round(v)}%`;
@@ -276,6 +277,7 @@ function PopulationInspector({ circuit, pop }: { circuit: Circuit; pop: number }
       <div className="row">
         <Toggle label="Show only this population" checked={isolated} onChange={() => setIsolated(!isolated)} />
       </div>
+      <Disclosure title="Population activity and wiring"><PopulationMaps circuit={circuit} pop={pop} /></Disclosure>
       <Disclosure title={`Inputs from ${inputs.length} populations`}>{list(inputs, 'pre')}</Disclosure>
       <Disclosure title={`Outputs to ${outputs.length} populations`}>{list(outputs, 'post')}</Disclosure>
       <Disclosure title="Cells">

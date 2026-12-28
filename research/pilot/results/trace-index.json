@@ -1,0 +1,98 @@
+[
+  {
+    "donor": 325632911,
+    "specimen": 328015342,
+    "sweeps": 5,
+    "uncompressedSHA256": "693b966b0c7aee4801187e84f6612988125a3be567c1007c75e58542be5b96af"
+  },
+  {
+    "donor": 503235585,
+    "specimen": 503866640,
+    "sweeps": 5,
+    "uncompressedSHA256": "feb286073a58eb26b6ce80fe354ba3abf9ccda67f884bdcbe4cca9817b6ef8d0"
+  },
+  {
+    "donor": 479695219,
+    "specimen": 480171188,
+    "sweeps": 5,
+    "uncompressedSHA256": "1ee4951c8b5836dbeb4b3f1231903985303325816c03209e3635435f4216f5d2"
+  },
+  {
+    "donor": 497082794,
+    "specimen": 497560724,
+    "sweeps": 5,
+    "uncompressedSHA256": "344559b43653596855215627893936a73a958a9ff3c5da47a583a46a43a59237"
+  },
+  {
+    "donor": 481097238,
+    "specimen": 482692974,
+    "sweeps": 4,
+    "uncompressedSHA256": "cf8003ad10b68b5d6f5644bbe637137d3afd10873978e09bded9aad1f23a88a0"
+  },
+  {
+    "donor": 478055511,
+    "specimen": 478716304,
+    "sweeps": 5,
+    "uncompressedSHA256": "a233f5362d91364b23dd04f01172e566e01b2f9ae180669fb58c0dc8471482cd"
+  },
+  {
+    "donor": 500966314,
+    "specimen": 501730497,
+    "sweeps": 5,
+    "uncompressedSHA256": "56ad0312ab3f3ca10e4ee3f63d08cd48b473348c102150ca3e963cfe372601d5"
+  },
+  {
+    "donor": 476487153,
+    "specimen": 476751360,
+    "sweeps": 5,
+    "uncompressedSHA256": "09a16fb2bb74ae44dc05e0822d3dbbd081a0a1e0e1b112d4a8a59b2ffec8c8f7"
+  },
+  {
+    "donor": 481097234,
+    "specimen": 482690728,
+    "sweeps": 5,
+    "uncompressedSHA256": "63a44951259bcebcf4e6ba63217854f114d97a854cf793bb2586c45b3db0fc83"
+  },
+  {
+    "donor": 476487149,
+    "specimen": 476741830,
+    "sweeps": 4,
+    "uncompressedSHA256": "7bfef988ad0f2298f158dbefeac7b25d4951daa3cce920d19684ff7944c7615d"
+  },
+  {
+    "donor": 487607564,
+    "specimen": 488677318,
+    "sweeps": 5,
+    "uncompressedSHA256": "7c650ffd1569454c3ea0c0d3831da09177063b1ca307090566dd79f196ef8527"
+  },
+  {
+    "donor": 489768880,
+    "specimen": 490173806,
+    "sweeps": 5,
+    "uncompressedSHA256": "2b30ae5c35fad86ef67d0aa9700b571147fb5fbeb9a8bf13f56edee598cc3301"
+  },
+  {
+    "donor": 475196498,
+    "specimen": 475542743,
+    "sweeps": 4,
+    "uncompressedSHA256": "6eab56c4c9e76cb42bbf52333ff145bea9e01626afc65b88304a462efdfcb5a5"
+  },
+  {
+    "donor": 473879705,
+    "specimen": 475047891,
+    "sweeps": 4,
+    "uncompressedSHA256": "2eabcc3ec7385ca29b0ceced1c90f7b5702e955e3b4ee8dd768ed4b719cef1c7"
+  },
+  {
+    "donor": 325632989,
+    "specimen": 328954223,
+    "sweeps": 5,
+    "uncompressedSHA256": "b2fbda43bd95e0ff37fbd6e1534093d11d3ba165765fbb833cfa4d3d24c26f64"
+  },
+  {
+    "donor": 322489543,
+    "specimen": 324466628,
+    "sweeps": 5,
+    "uncompressedSHA256": "189a54284d1bc3596436bdcc049a9806a7ba588abd1c68ae052abbb8df4a339b"
+  }
+]

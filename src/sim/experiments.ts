@@ -39,6 +39,8 @@ export interface Experiment {
   id: ExperimentId;
   title: string;
   question: string;
+  /** Directional teaching prediction for default settings, independent of observed results. */
+  hypothesis: string;
   /** What is set up before time zero */
   initial: string;
   /** What the two arms receive */
@@ -90,6 +92,7 @@ export const EXPERIMENTS: Record<ExperimentId, Experiment> = {
   evoked: {
     id: 'evoked',
     title: 'Evoked response',
+    hypothesis: 'The pulse increases the average L2/3 pyramidal firing rate over the following 60 ms relative to no pulse.',
     question: 'How does a brief input to layer 4 travel through the circuit?',
     initial: 'Every cell starts at rest. 200 ms of background activity runs and is discarded before time zero.',
     protocol: 'At 100 ms a current step is injected into all 24 layer 4 excitatory cells. The control circuit gets the same background noise and no current.',
@@ -154,6 +157,7 @@ export const EXPERIMENTS: Record<ExperimentId, Experiment> = {
   connectivity: {
     id: 'connectivity',
     title: 'Connectivity perturbation',
+    hypothesis: 'Cutting the L4 excitatory projection to L2/3 pyramidal cells reduces their firing rate in the first 60 ms after the pulse starts.',
     question: 'Which pathway carries the response between layers?',
     initial: 'Every cell starts at rest, followed by 200 ms of discarded background activity. The chosen pathway is rescaled at time zero.',
     protocol: 'Both circuits receive the same layer 4 current step at 100 ms. Only the test circuit has the pathway changed.',
@@ -224,10 +228,11 @@ export const EXPERIMENTS: Record<ExperimentId, Experiment> = {
   inhibition: {
     id: 'inhibition',
     title: 'Excitation and inhibition',
+    hypothesis: 'Reducing inhibitory conductance to 25% increases mean excitatory firing over the next 400 ms.',
     question: 'What does inhibition hold in check?',
     initial: 'Every cell starts at rest, followed by 200 ms of discarded background activity. Both circuits run unchanged for the first 100 ms.',
-    protocol: 'At 100 ms all inhibitory (GABA-A) conductances in the test circuit are rescaled, as a bath-applied blocker would. Nothing is injected.',
-    measures: 'All values cover the 400 ms after the change. Synchrony compares the membrane potentials of excitatory cells, from 0 (independent) to 1 (locked). gI / gE is their mean inhibitory conductance divided by the excitatory one.',
+    protocol: 'From 100 ms, incoming inhibitory contacts and inhibitory background events in the test circuit are rescaled. Existing conductance keeps decaying. Nothing is injected.',
+    measures: 'Rates cover the 400 ms after the change. Conductance and synchrony omit the first 20 ms. Synchrony compares the membrane potentials of excitatory cells, from 0 (independent) to 1 (locked). gI / gE is their mean inhibitory conductance divided by the excitatory one.',
     testLabel: 'Rescaled',
     controlLabel: 'Unchanged',
     duration: 500,
@@ -276,9 +281,10 @@ export const EXPERIMENTS: Record<ExperimentId, Experiment> = {
   silencing: {
     id: 'silencing',
     title: 'Silencing cells',
+    hypothesis: 'Negative current reduces the selected population’s mean firing rate over the next 400 ms.',
     question: 'What happens when one type of cell is switched off?',
     initial: 'Every cell starts at rest, followed by 200 ms of discarded background activity. Both circuits run unchanged for the first 100 ms.',
-    protocol: 'From 100 ms on, a constant negative current holds down every cell of the chosen type in the test circuit, as a light-driven proton pump does in the published experiments. A positive current drives the cells instead.',
+    protocol: 'From 100 ms, the same negative current is applied to every cell of the chosen type in the test circuit. Some cells may still spike. Positive current drives the cells instead.',
     measures: 'Rates are averages per cell over the 400 ms with the current on.',
     testLabel: 'Silenced',
     controlLabel: 'Untouched',

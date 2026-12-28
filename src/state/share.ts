@@ -5,6 +5,9 @@ import type { Recorder } from '../sim/recorder.ts';
 import { SETTLE_STEPS } from '../sim/session.ts';
 import type { LabState } from './store.ts';
 
+const revision = process.env.NEXT_PUBLIC_REVISION ?? 'unknown';
+const release = process.env.NEXT_PUBLIC_RELEASE ?? 'unknown';
+
 /** Everything needed to repeat a run, as URL parameters. */
 export function encodeSetup(s: Pick<LabState, 'circuitSeed' | 'noiseSeed' | 'experiment' | 'values'>): URLSearchParams {
   const q = new URLSearchParams({ circuit: String(s.circuitSeed), noise: String(s.noiseSeed), experiment: s.experiment ?? 'free' });
@@ -53,11 +56,13 @@ export function runRecord(s: Pick<LabState, 'circuitSeed' | 'noiseSeed' | 'exper
   const spikes = (r: Recorder) => ({ cell: [...r.spikeCell], ms: r.spikeStep.map(toMs) });
   return {
     format: 'neurograph-run-1',
+    revision, release,
     circuitSeed: s.circuitSeed,
     noiseSeed: s.noiseSeed,
     stepMs: DT,
     settledMs: toMs(SETTLE_STEPS),
     experiment: s.experiment,
+    defaultPrediction: s.experiment ? EXPERIMENTS[s.experiment].hypothesis : null,
     values: s.experiment ? s.values[s.experiment] : null,
     simulatedMs: toMs(session.head),
     recordedFromMs: toMs(session.rec.firstStep),
@@ -89,8 +94,9 @@ export function batchCSV(s: Pick<LabState, 'circuitSeed' | 'noiseSeed' | 'experi
       round(r.test),
       round(r.diff),
       round(r.ci),
+      revision, release,
     ]),
   );
-  const head = ['experiment', 'circuit_seed', 'first_noise_seed', 'runs', ...keys, 'measure', 'unit', 'control', 'test', 'difference', 'ci95_half_width'];
+  const head = ['experiment', 'circuit_seed', 'first_noise_seed', 'runs', ...keys, 'measure', 'unit', 'control', 'test', 'difference', 'ci95_half_width', 'revision', 'release'];
   return [head, ...lines].map((l) => l.map(quote).join(',')).join('\n') + '\n';
 }

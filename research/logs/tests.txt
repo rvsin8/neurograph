@@ -1,0 +1,11 @@
+> neurograph@0.2.0-rc.1 test
+> vitest run --maxWorkers=2
+
+
+ RUN  v5.1.2 /workspace/neurograph
+
+
+ Test Files  17 passed (17)
+      Tests  167 passed (167)
+   Start at  01:35:13
+   Duration  51.02s (tests 85%, import 14%)

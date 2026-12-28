@@ -139,3 +139,9 @@ Repeats over 20 noise seeds and sweeps of a parameter each run in a worker of th
 - **A population or a pathway:** add a row to `POPULATIONS` or `RULES` in [`sim/cells.ts`](../src/sim/cells.ts). Drawing, picking, plots and search follow. Fingerprints change, so update the ones in `tests/unit/engine.test.ts` and in [MODEL.md](MODEL.md).
 - **A published measurement:** add it to [`sim/published.ts`](../src/sim/published.ts) with its source and, *before running the model against it*, the rule for agreement. Then `npm run recordings` and `npm run report`.
 - **An experiment:** add its name to `ExperimentId` and an entry to `EXPERIMENTS` in [`sim/experiments.ts`](../src/sim/experiments.ts) (question, protocol, limits, parameters, a plan of interventions and what to measure), and a tab to `EXPERIMENT_TABS` in [`ui/Experiment.tsx`](../src/ui/Experiment.tsx). The panel, the shared link, the repeats and the sweep work from that entry.
+
+## Research candidate extensions
+
+The same Engine accepts an EngineCircuit subset. Geometry remains in the full Circuit, while sparse.ts supplies only cell types, parameter columns and directed contact rows. A delay slot doubles its capacity when full. Snapshot restore grows a slot before copying events and retains the original accumulation order. See [the performance ledger](../PERFORMANCE_LEDGER.md).
+
+PopulationMaps reads the structural matrix from Circuit and complete time bins from Recorder, ending at the playhead. Section clips synthetic branch segments to a z slab without changing Engine. Research reads archived results at a specified revision and does not recompute them when the user changes the live circuit. These files are built into the static export. The complete research workflow lives outside the app under research and needs no browser for simulation.

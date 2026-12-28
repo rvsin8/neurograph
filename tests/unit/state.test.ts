@@ -269,7 +269,7 @@ describe('batches', () => {
     lab().setValue('cells', POP_INDEX.L23SST);
     const rows = replicate(c, 'silencing', lab().values.silencing, 1, 3);
     const [head, ...lines] = batchCSV(lab(), [{ value: -60, rows }]).trimEnd().split('\n').map((l) => l.split(','));
-    expect(head).toEqual(['experiment', 'circuit_seed', 'first_noise_seed', 'runs', 'current', 'cells', 'measure', 'unit', 'control', 'test', 'difference', 'ci95_half_width']);
+    expect(head).toEqual(['experiment', 'circuit_seed', 'first_noise_seed', 'runs', 'current', 'cells', 'measure', 'unit', 'control', 'test', 'difference', 'ci95_half_width', 'revision', 'release']);
     expect(lines).toHaveLength(rows.length);
     expect(lines[0].slice(0, 8)).toEqual(['silencing', '7', '1', '3', '-60', 'L23SST', 'L2/3 Martinotti', 'Hz']);
     expect(Number(lines[0][10])).toBeCloseTo(rows[0].diff, 4);
@@ -287,6 +287,7 @@ describe('run record', () => {
     const text = JSON.stringify(runRecord(lab()));
     const r = JSON.parse(text) as NonNullable<ReturnType<typeof runRecord>>;
     expect(r.interventions).toHaveLength(2);
+    expect(r.defaultPrediction).toContain('pulse');
     // Rebuild the run from the file alone.
     const steps = (ms: number): number => Math.round(ms / r.stepMs);
     const plan = r.interventions.map(({ atMs, ...iv }) => ({ ...iv, at: steps(atMs), ...('duration' in iv ? { duration: steps(iv.duration as number) } : {}) }) as Intervention);

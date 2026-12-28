@@ -1,0 +1,20 @@
+train 491202488 4 commands
+train 491216145 4 commands
+train 567444780 4 commands
+train 497262496 4 commands
+train 491199315 3 commands
+train 491202348 3 commands
+train 491202776 4 commands
+train 515389992 4 commands
+validation 491202642 4 commands
+validation 496602548 3 commands
+validation 496161039 4 commands
+validation 491316323 4 commands
+constrained 8.748 wall seconds including transport and scoring, 3960 attempted traces, choice 109 selected train/validation failures [0, 0]
+lif 3.784 wall seconds including transport and scoring, 3960 attempted traces, choice 113 selected train/validation failures [0, 0]
+wide 9.369 wall seconds including transport and scoring, 3960 attempted traces, choice 106 selected train/validation failures [0, 0]
+Fit and source lock verified 57f5711fbc0246d72fffe78598ffbf3f104ae53911a36a76ce76deff978bb6ab
+
+real	0m25.887s
+user	0m30.192s
+sys	0m2.596s

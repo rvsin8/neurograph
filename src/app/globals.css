@@ -1768,3 +1768,12 @@ kbd {
     forced-color-adjust: none;
   }
 }
+
+.model select {
+  font: inherit;
+  color: #ece8df;
+  background: #192124;
+  border: 1px solid #617073;
+  border-radius: 5px;
+  padding: 6px 8px;
+}

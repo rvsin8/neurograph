@@ -1,0 +1,285 @@
+{
+  "runs": {
+    "8": {
+      "intact_pattern": 0.9375,
+      "intact_sum": 0.575,
+      "partial_pattern": 1.0,
+      "partial_frozen": 0.85,
+      "partial_sum": 0.625,
+      "disconnected_pattern": 0.5,
+      "disconnected_frozen": 0.5,
+      "disconnected_sum": 0.5,
+      "direct_pattern": 0.925,
+      "direct_frozen": 0.85,
+      "direct_sum": 0.4375,
+      "intact_minus_direct": 0.0125,
+      "intact_minus_intact_sum": 0.3625,
+      "intact_minus_partial_pattern": -0.0625,
+      "intact_minus_partial_frozen": 0.0875
+    },
+    "9": {
+      "intact_pattern": 0.9375,
+      "intact_sum": 0.6875,
+      "partial_pattern": 1.0,
+      "partial_frozen": 0.775,
+      "partial_sum": 0.7125,
+      "disconnected_pattern": 0.5,
+      "disconnected_frozen": 0.5,
+      "disconnected_sum": 0.5,
+      "direct_pattern": 0.975,
+      "direct_frozen": 0.95,
+      "direct_sum": 0.5125,
+      "intact_minus_direct": -0.0375,
+      "intact_minus_intact_sum": 0.25,
+      "intact_minus_partial_pattern": -0.0625,
+      "intact_minus_partial_frozen": 0.1625
+    },
+    "10": {
+      "intact_pattern": 1.0,
+      "intact_sum": 0.675,
+      "partial_pattern": 0.975,
+      "partial_frozen": 0.8625,
+      "partial_sum": 0.375,
+      "disconnected_pattern": 0.5,
+      "disconnected_frozen": 0.5,
+      "disconnected_sum": 0.5,
+      "direct_pattern": 1.0,
+      "direct_frozen": 0.9875,
+      "direct_sum": 0.625,
+      "intact_minus_direct": 0.0,
+      "intact_minus_intact_sum": 0.325,
+      "intact_minus_partial_pattern": 0.025,
+      "intact_minus_partial_frozen": 0.1375
+    },
+    "11": {
+      "intact_pattern": 0.9375,
+      "intact_sum": 0.5875,
+      "partial_pattern": 0.925,
+      "partial_frozen": 0.6125,
+      "partial_sum": 0.45,
+      "disconnected_pattern": 0.5,
+      "disconnected_frozen": 0.5,
+      "disconnected_sum": 0.5,
+      "direct_pattern": 1.0,
+      "direct_frozen": 0.9,
+      "direct_sum": 0.5375,
+      "intact_minus_direct": -0.0625,
+      "intact_minus_intact_sum": 0.35,
+      "intact_minus_partial_pattern": 0.0125,
+      "intact_minus_partial_frozen": 0.325
+    },
+    "12": {
+      "intact_pattern": 0.9875,
+      "intact_sum": 0.725,
+      "partial_pattern": 0.9875,
+      "partial_frozen": 0.8375,
+      "partial_sum": 0.6,
+      "disconnected_pattern": 0.5,
+      "disconnected_frozen": 0.5,
+      "disconnected_sum": 0.5,
+      "direct_pattern": 0.975,
+      "direct_frozen": 1.0,
+      "direct_sum": 0.625,
+      "intact_minus_direct": 0.0125,
+      "intact_minus_intact_sum": 0.2625,
+      "intact_minus_partial_pattern": 0.0,
+      "intact_minus_partial_frozen": 0.15
+    },
+    "13": {
+      "intact_pattern": 0.9875,
+      "intact_sum": 0.675,
+      "partial_pattern": 0.9875,
+      "partial_frozen": 0.875,
+      "partial_sum": 0.5875,
+      "disconnected_pattern": 0.5,
+      "disconnected_frozen": 0.5,
+      "disconnected_sum": 0.5,
+      "direct_pattern": 1.0,
+      "direct_frozen": 1.0,
+      "direct_sum": 0.4875,
+      "intact_minus_direct": -0.0125,
+      "intact_minus_intact_sum": 0.3125,
+      "intact_minus_partial_pattern": 0.0,
+      "intact_minus_partial_frozen": 0.1125
+    },
+    "14": {
+      "intact_pattern": 0.95,
+      "intact_sum": 0.75,
+      "partial_pattern": 0.9875,
+      "partial_frozen": 0.7875,
+      "partial_sum": 0.725,
+      "disconnected_pattern": 0.5,
+      "disconnected_frozen": 0.5,
+      "disconnected_sum": 0.5,
+      "direct_pattern": 0.95,
+      "direct_frozen": 0.925,
+      "direct_sum": 0.775,
+      "intact_minus_direct": 0.0,
+      "intact_minus_intact_sum": 0.2,
+      "intact_minus_partial_pattern": -0.0375,
+      "intact_minus_partial_frozen": 0.1625
+    },
+    "15": {
+      "intact_pattern": 0.9875,
+      "intact_sum": 0.65,
+      "partial_pattern": 0.975,
+      "partial_frozen": 0.8,
+      "partial_sum": 0.7875,
+      "disconnected_pattern": 0.5,
+      "disconnected_frozen": 0.5,
+      "disconnected_sum": 0.5,
+      "direct_pattern": 0.9875,
+      "direct_frozen": 0.9875,
+      "direct_sum": 0.55,
+      "intact_minus_direct": 0.0,
+      "intact_minus_intact_sum": 0.3375,
+      "intact_minus_partial_pattern": 0.0125,
+      "intact_minus_partial_frozen": 0.1875
+    },
+    "16": {
+      "intact_pattern": 1.0,
+      "intact_sum": 0.875,
+      "partial_pattern": 1.0,
+      "partial_frozen": 0.8875,
+      "partial_sum": 0.65,
+      "disconnected_pattern": 0.5,
+      "disconnected_frozen": 0.5,
+      "disconnected_sum": 0.5,
+      "direct_pattern": 1.0,
+      "direct_frozen": 0.9875,
+      "direct_sum": 0.875,
+      "intact_minus_direct": 0.0,
+      "intact_minus_intact_sum": 0.125,
+      "intact_minus_partial_pattern": 0.0,
+      "intact_minus_partial_frozen": 0.1125
+    },
+    "17": {
+      "intact_pattern": 1.0,
+      "intact_sum": 0.5375,
+      "partial_pattern": 0.8875,
+      "partial_frozen": 0.6625,
+      "partial_sum": 0.575,
+      "disconnected_pattern": 0.5,
+      "disconnected_frozen": 0.5,
+      "disconnected_sum": 0.5,
+      "direct_pattern": 1.0,
+      "direct_frozen": 0.9125,
+      "direct_sum": 0.5375,
+      "intact_minus_direct": 0.0,
+      "intact_minus_intact_sum": 0.4625,
+      "intact_minus_partial_pattern": 0.1125,
+      "intact_minus_partial_frozen": 0.3375
+    },
+    "18": {
+      "intact_pattern": 1.0,
+      "intact_sum": 0.475,
+      "partial_pattern": 0.95,
+      "partial_frozen": 0.775,
+      "partial_sum": 0.45,
+      "disconnected_pattern": 0.5,
+      "disconnected_frozen": 0.5,
+      "disconnected_sum": 0.5,
+      "direct_pattern": 1.0,
+      "direct_frozen": 1.0,
+      "direct_sum": 0.6125,
+      "intact_minus_direct": 0.0,
+      "intact_minus_intact_sum": 0.525,
+      "intact_minus_partial_pattern": 0.05,
+      "intact_minus_partial_frozen": 0.225
+    },
+    "19": {
+      "intact_pattern": 0.9875,
+      "intact_sum": 0.475,
+      "partial_pattern": 0.9875,
+      "partial_frozen": 0.925,
+      "partial_sum": 0.575,
+      "disconnected_pattern": 0.5,
+      "disconnected_frozen": 0.5,
+      "disconnected_sum": 0.5,
+      "direct_pattern": 0.9875,
+      "direct_frozen": 0.9875,
+      "direct_sum": 0.675,
+      "intact_minus_direct": 0.0,
+      "intact_minus_intact_sum": 0.5125,
+      "intact_minus_partial_pattern": 0.0,
+      "intact_minus_partial_frozen": 0.0625
+    }
+  },
+  "summary": {
+    "intact_pattern": [
+      0.9760416666666667,
+      0.9614583333333333,
+      0.9895833333333335
+    ],
+    "intact_sum": [
+      0.6406249999999999,
+      0.5781249999999999,
+      0.7062500000000002
+    ],
+    "partial_pattern": [
+      0.9718749999999999,
+      0.9510416666666667,
+      0.9885416666666668
+    ],
+    "partial_frozen": [
+      0.8041666666666667,
+      0.7500000000000001,
+      0.8520833333333333
+    ],
+    "partial_sum": [
+      0.5927083333333334,
+      0.5260416666666667,
+      0.6562500000000001
+    ],
+    "disconnected_pattern": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "disconnected_frozen": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "disconnected_sum": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "direct_pattern": [
+      0.9833333333333334,
+      0.9697916666666666,
+      0.9947916666666666
+    ],
+    "direct_frozen": [
+      0.9572916666666668,
+      0.9291666666666667,
+      0.9822916666666668
+    ],
+    "direct_sum": [
+      0.6041666666666666,
+      0.54375,
+      0.6750000000000002
+    ],
+    "intact_minus_direct": [
+      -0.007291666666666666,
+      -0.01979166666666667,
+      0.0031250000000000006
+    ],
+    "intact_minus_intact_sum": [
+      0.3354166666666667,
+      0.2708333333333333,
+      0.4010416666666667
+    ],
+    "intact_minus_partial_pattern": [
+      0.004166666666666668,
+      -0.019791666666666666,
+      0.03125
+    ],
+    "intact_minus_partial_frozen": [
+      0.17187500000000003,
+      0.12812500000000002,
+      0.22190104166666633
+    ]
+  }
+}

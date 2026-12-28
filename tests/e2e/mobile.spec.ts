@@ -64,3 +64,21 @@ test('works on a phone held sideways', async ({ page }) => {
   // The slice moves over to the part of the screen that is still free.
   await expect.poll(() => litShare(page, { x: 100, y: 60, width: 300, height: 150 })).toBeGreaterThan(0.08);
 });
+
+test('held-out recordings fit a phone and keep all comparison controls reachable', async ({ page }) => {
+  await open(page);
+  await page.getByRole('button', { name: 'Model', exact: true }).tap();
+  await page.getByRole('button', { name: 'Inspect held-out traces' }).tap();
+  const dialog = page.getByRole('dialog', { name: 'Held-out responses' });
+  const plot = dialog.getByRole('img', { name: /Baseline-relative voltage/ });
+  await expect(plot).toBeVisible();
+  await dialog.getByRole('button', { name: '250 ms' }).tap();
+  await expect(plot).toHaveAccessibleName(/from 124 to 374 ms/);
+  await expect(dialog.getByRole('slider', { name: 'Inspect time bin' })).toBeVisible();
+  await dialog.getByRole('button', { name: 'Wide LTS', exact: true }).tap();
+  await expect(dialog.getByRole('combobox', { name: 'Prediction' })).toHaveValue('wide');
+  await dialog.getByRole('button', { name: 'Model losses' }).tap();
+  expect(await dialog.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+  await dialog.getByRole('button', { name: 'Close held-out responses' }).tap();
+  await expect(dialog).toHaveCount(0);
+});

@@ -1,0 +1,5 @@
+> neurograph@0.2.0-rc.1 report
+> node scripts/report.ts --check
+
+docs/VALIDATION.md is up to date
+docs/validation/silencing.svg is up to date

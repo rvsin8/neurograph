@@ -1,0 +1,16 @@
+population-map {
+  view: 1280,
+  circuit: 7,
+  noise: 1,
+  digest: '8d28f69e',
+  experiment: 'evoked',
+  overflow: 0
+}
+section {
+  view: 1280,
+  circuit: 7,
+  noise: 1,
+  digest: '8d28f69e',
+  experiment: 'evoked',
+  overflow: 0
+}

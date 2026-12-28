@@ -1,0 +1,39 @@
+
+> neurograph@0.2.0-rc.1 measure
+> node scripts/measure.ts
+
+
+Model (AMD EPYC 9V74 80-Core Processor, one thread, Node 24.22.3)
+  build circuit, low detail          1.4 s, 348k triangles, 10.0 MB
+  build circuit, medium detail       1.5 s, 584k triangles, 17.3 MB
+  build circuit, high detail         2.0 s, 1142k triangles, 33.6 MB
+  step, circuit + control + recording 13.7 us (7.3x real time)
+
+Download
+  scripts, both workers included     537 kB compressed (1848 kB)
+  styles                             7 kB compressed (26 kB)
+  fonts                              89 kB compressed (89 kB)
+
+Desktop, 1440x900 at 1x
+  ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  first picture after                4.7 s
+  drawn frames per second            1.28
+  frame time, playing, median / p95  806.5 / 1497.2 ms
+  resolution it settled on           85% of full, per side
+  script time per drawn frame        3.35 ms
+  per frame                          20 draw calls, 588k triangles
+  render targets                     39 MB
+  frames drawn in 1 s while paused   0
+  memory                             8 geometries, 16 textures, 8 MB heap
+  memory after three new circuits    8 geometries, 16 textures, 10 MB heap
+
+Phone, 390x844 at 1x
+  ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  first picture after                2.8 s
+  drawn frames per second            2.39
+  frame time, playing, median / p95  413.1 / 572.3 ms
+  resolution it settled on           85% of full, per side
+  script time per drawn frame        2.39 ms
+  per frame                          20 draw calls, 588k triangles
+  render targets                     10 MB
+  frames drawn in 1 s while paused   0

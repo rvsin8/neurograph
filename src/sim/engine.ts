@@ -22,13 +22,25 @@ export interface Snapshot {
   u: Float64Array;
   gE: Float64Array;
   gI: Float64Array;
-  queue: { step: number; items: Uint16Array }[];
+  queue: { step: number; items: Uint32Array }[];
   pathway: Float64Array;
   connection: Float64Array;
   inhibition: number;
   stimuli: Stimulus[];
   hash: number;
   spikes: number;
+}
+
+/** Dynamics-only input. CSR rows hold contacts in stable transmission order.
+ * Require 1 <= delay <= maxDelay and valid cell and connection indices.
+ */
+export interface EngineCircuit extends Pick<Circuit, 'neurons' | 'maxDelay' | 'outStart'> {
+  cells: Pick<Circuit['cells'][number], 'pop' | 'dynamics'>[];
+  connections: { length: number };
+  synapses: Pick<Circuit['synapses'], 'count' | 'g' | 'delay' | 'sign' | 'connection'> & {
+    pre: Uint16Array | Uint32Array;
+    post: Uint16Array | Uint32Array;
+  };
 }
 
 /**
@@ -42,8 +54,8 @@ export interface Snapshot {
  * step the membrane is integrated with a second-order scheme and the mean of
  * the decaying conductances. scripts/brian2 checks the result against Brian2.
  */
-export class Engine {
-  readonly circuit: Circuit;
+export class Engine<T extends EngineCircuit = Circuit> {
+  readonly circuit: T;
   readonly n: number;
   readonly noiseSeed: number;
   private readonly refine: number;
@@ -58,7 +70,7 @@ export class Engine {
   /** Injected current during the last step, pA */
   stim: Float64Array;
   /** Cells that fired during the last step */
-  readonly fired: Uint16Array;
+  readonly fired: Uint32Array;
   firedCount = 0;
 
   pathway: Float64Array;
@@ -70,8 +82,7 @@ export class Engine {
   private stimuli: Stimulus[] = [];
   private stimActive = false;
   private readonly L: number;
-  private readonly cap: number;
-  private readonly bucket: Uint16Array;
+  private readonly bucket: Uint32Array[];
   private readonly bucketCount: Int32Array;
   private readonly noiseKey: Int32Array;
   private readonly bgE: Float64Array;
@@ -90,7 +101,7 @@ export class Engine {
    * @param refine Multiplies the number of integration sub-steps. Delays and
    *   noise keep their timing. Only used to measure convergence.
    */
-  constructor(circuit: Circuit, noiseSeed: number, refine = 1) {
+  constructor(circuit: T, noiseSeed: number, refine = 1) {
     const n = circuit.cells.length;
     this.circuit = circuit;
     this.n = n;
@@ -101,13 +112,12 @@ export class Engine {
     this.gE = new Float64Array(n);
     this.gI = new Float64Array(n);
     this.stim = new Float64Array(n);
-    this.fired = new Uint16Array(n);
+    this.fired = new Uint32Array(n);
     this.pathway = new Float64Array(NP * NP).fill(1);
     this.connectionScale = new Float64Array(circuit.connections.length).fill(1);
     this.effective = Float64Array.from(circuit.synapses.g);
     this.L = circuit.maxDelay + 1;
-    this.cap = circuit.synapses.count;
-    this.bucket = new Uint16Array(this.L * this.cap);
+    this.bucket = Array.from({ length: this.L }, () => new Uint32Array(16));
     this.bucketCount = new Int32Array(this.L);
     this.noiseKey = new Int32Array(n);
     this.bgE = new Float64Array(n);
@@ -156,7 +166,7 @@ export class Engine {
     return this.stepIndex * DT;
   }
 
-  /** Order-sensitive digest of every spike so far. Equal digests mean equal spike trains. */
+  /** Order-sensitive digest of every spike so far. A regression indicator, subject to collisions. */
   get fingerprint(): string {
     return (this.hash >>> 0).toString(16).padStart(8, '0');
   }
@@ -213,10 +223,10 @@ export class Engine {
 
     // 1. Synaptic events whose conduction delay ends now.
     const slot = this.slot(s);
-    const base = slot * this.cap;
+    const arrivals = this.bucket[slot];
     const m = this.bucketCount[slot];
     for (let q = 0; q < m; q++) {
-      const k = this.bucket[base + q];
+      const k = arrivals[q];
       const post = syn.post[k];
       if (syn.sign[k] > 0) gE[post] += this.effective[k];
       else gI[post] += this.effective[k];
@@ -254,7 +264,13 @@ export class Engine {
         this.hash = Math.imul(this.hash ^ i, FNV_PRIME);
         for (let k = outStart[i]; k < outStart[i + 1]; k++) {
           const at = this.slot(s + syn.delay[k]);
-          this.bucket[at * this.cap + this.bucketCount[at]++] = k;
+          const pos = this.bucketCount[at]++;
+          if (pos === this.bucket[at].length) {
+            const larger = new Uint32Array(2 * pos);
+            larger.set(this.bucket[at]);
+            this.bucket[at] = larger;
+          }
+          this.bucket[at][pos] = k;
         }
       }
       gE[i] *= this.decayE;
@@ -334,7 +350,7 @@ export class Engine {
       const at = this.stepIndex + j;
       const slot = this.slot(at);
       const m = this.bucketCount[slot];
-      if (m > 0) queue.push({ step: at, items: this.bucket.slice(slot * this.cap, slot * this.cap + m) });
+      if (m > 0) queue.push({ step: at, items: this.bucket[slot].slice(0, m) });
     }
     return {
       step: this.stepIndex,
@@ -364,7 +380,8 @@ export class Engine {
     this.bucketCount.fill(0);
     for (const q of s.queue) {
       const slot = this.slot(q.step);
-      this.bucket.set(q.items, slot * this.cap);
+      if (this.bucket[slot].length < q.items.length) this.bucket[slot] = q.items.slice();
+      else this.bucket[slot].set(q.items);
       this.bucketCount[slot] = q.items.length;
     }
     this.pathway.set(s.pathway);
