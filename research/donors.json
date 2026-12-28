@@ -1,0 +1,32 @@
+[
+  {
+    "specimen": 313862134,
+    "donor": 313401544,
+    "file": 491199260,
+    "sha256": "991e47ba4fb84e474f97baa3c1fe14be5111f8698a846f58f4f3cbd00cb7bbcb"
+  },
+  {
+    "specimen": 313862274,
+    "donor": 313401532,
+    "file": 496894895,
+    "sha256": "ae2169e8f388103bc1f0534500e7466a0983b2a6166c12c4486b7af684571101"
+  },
+  {
+    "specimen": 322197160,
+    "donor": 320827603,
+    "file": 491199398,
+    "sha256": null
+  },
+  {
+    "specimen": 322500634,
+    "donor": 320827627,
+    "file": 491199387,
+    "sha256": "020e19016a1f9d9da9eeaeeb814ad774b4b52201ea58c3d4b481d56bf9dd1bce"
+  },
+  {
+    "specimen": 323452196,
+    "donor": 320827615,
+    "file": 491199333,
+    "sha256": "f448e6d83b33ee49cb41af103b53131d6d0c48de354a48a02b31d9832dff8c75"
+  }
+]

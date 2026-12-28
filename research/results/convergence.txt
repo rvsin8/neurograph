@@ -1,0 +1,19 @@
+
+> neurograph@0.2.0-rc.1 validate
+> node scripts/validate.ts --convergence
+
+engine: V8 (Node)
+circuit 7: paths fbf34b90  spikes after 1 s 51f7a24a (324)  voltages adb4c9f7
+circuit 1: paths ce71dc30  spikes after 1 s 93da6573 (335)  voltages 525dba67
+circuit 42: paths ea384e52  spikes after 1 s 2e29fa96 (262)  voltages fe8828b5
+
+single cells, constant current for 500 ms, engine integrator against 50x refinement
+RS   150 pA: 12 spikes (reference 12), last matched spike off by 0.0 ms
+IB   500 pA: 7 spikes (reference 7), last matched spike off by 0.0 ms
+LTS  250 pA: 23 spikes (reference 23), last matched spike off by 0.0 ms
+FS   200 pA: 41 spikes (reference 41), last matched spike off by 0.1 ms
+
+network, 1 s, mean spikes per second over 6 noise seeds
+sub-steps x1: 260.3
+sub-steps x2: 260.3
+sub-steps x5: 260.3

@@ -2,6 +2,14 @@
 
 A model of a small piece of cortex that you can watch, disturb and measure in the browser. 94 neurons with full branches, 1,614 synapses, and a spiking simulation that drives every light on screen.
 
+**Research candidate 0.2.0-rc.1** · [Reproduce the results](RESEARCH_STATE.md) · [Technical report](research/NeuroGraph.pdf) · [Numerical gates](SIMULATOR_COMPARISON.md) · [What failed](EXPERIMENT_LOG.md)
+
+Choose **View → Optical section** to move a 40 µm plane through the synthetic arbors. Search for a population and open **Population activity and wiring** to inspect recorded bins beside the anatomical connections. The **Model** panel includes a separate archive of held-out donor results and decoder ablations.
+
+[![Paused at 128 ms with the structural section open](docs/screenshots/section.jpg)](docs/screenshots/population-map.jpg)
+
+The 94-cell network passed its specified Brian2 rate checks. The fitted gain failed to establish an advantage across new donors. Direct connections alone performed as well as the full circuit within the resolution of the readout experiment. These are model checks with [documented limitations](LIMITATIONS.md).
+
 ![The whole circuit, 28 ms after a brief input to layer 4](docs/screenshots/overview.jpg)
 
 **Nothing glows unless the simulation says so.** Tissue at rest is grey and lit like an electron micrograph. Light is data:

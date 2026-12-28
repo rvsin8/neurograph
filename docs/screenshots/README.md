@@ -33,3 +33,7 @@ From the production build at high quality, with the default circuit and noise. N
 | Scene | Inspector | Experiment |
 |---|---|---|
 | ![The slice above the timeline](mobile-scene.jpg) | ![A cell's plots in a sheet](mobile-inspector.jpg) | ![An experiment's result in a sheet](mobile-experiment.jpg) |
+
+## Research candidate
+
+Run `node research/gallery.ts` after the production build. The population-map and section images use seed 7, noise 1, the evoked protocol paused at 128.0 ms and spike digest 8d28f69e. The former highlights L5 pyramidal cells and displays structural pairs and recorded test spikes. The section spans z = −20 to +20 µm. These are actual Chromium captures, unretouched. Rendering quality can vary by device.

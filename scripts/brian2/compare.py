@@ -41,6 +41,7 @@ def pairs(name):
 
 def simulate():
     """All runs side by side in one Brian2 network. Returns cell index and time (ms, zero = end of settling)."""
+    b2.prefs.devices.cpp_standalone.extra_make_args_unix = ["-j2"]
     b2.set_device("cpp_standalone", directory=str(FOLDER / "build"), build_on_run=True)
     b2.defaultclock.dt = FINE * ms
 

@@ -168,6 +168,8 @@ function Running({ id }: { id: ExperimentId }) {
       {(batches || (progress.finding && !progress.manual)) && <Repeats id={id} offered={id !== 'silencing' || !isPublished(values.cells)} />}
       <Disclosure title="Method and limits">
         <dl className="prose">
+          <dt>Prediction at default settings</dt>
+          <dd>{e.hypothesis} Compare paired runs. A 95% interval spanning zero leaves the direction unresolved.</dd>
           <dt>Initial conditions</dt>
           <dd>{e.initial}</dd>
           <dt>Protocol</dt>

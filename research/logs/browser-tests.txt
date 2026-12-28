@@ -1,0 +1,43 @@
+> neurograph@0.2.0-rc.1 test:e2e
+> playwright test --trace off
+
+[WebServer] (node:7219) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 25 tests using 2 workers
+
+(node:7231) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7237) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [desktop] › tests/e2e/desktop.spec.ts:10:1 › loads without errors, draws the circuit, and leaves the view to it (11.1s)
+  ✓   3 [desktop] › tests/e2e/desktop.spec.ts:58:1 › switches experiments, and their controls change the model (40.2s)
+  ✓   1 [desktop] › tests/e2e/desktop.spec.ts:28:1 › runs the evoked response and reports what was measured (1.3m)
+  ✓   4 [desktop] › tests/e2e/desktop.spec.ts:77:1 › silences one type of cell and sets the effect beside a recording (1.2m)
+  ✓   5 [desktop] › tests/e2e/desktop.spec.ts:105:1 › sweeps a parameter and saves the numbers (57.6s)
+  ✓   6 [desktop] › tests/e2e/desktop.spec.ts:128:1 › says how the model compares with recordings (11.3s)
+  ✓   7 [desktop] › tests/e2e/desktop.spec.ts:146:1 › keeps the run button in reach and brings the outcome into view (24.2s)
+  ✓   8 [desktop] › tests/e2e/desktop.spec.ts:172:1 › orbits, zooms and returns to the overview (57.9s)
+  ✓  10 [desktop] › tests/e2e/desktop.spec.ts:229:1 › finds cells and populations by name (1.0m)
+  ✓   9 [desktop] › tests/e2e/desktop.spec.ts:190:1 › inspects a cell clicked in the scene, then acts on it (1.9m)
+  ✓  11 [desktop] › tests/e2e/desktop.spec.ts:252:1 › pauses, steps and scrubs through recorded states only (57.4s)
+  ✓  12 [desktop] › tests/e2e/desktop.spec.ts:274:1 › view switches change what is drawn, and the key explains it (39.9s)
+  ✓  13 [desktop] › tests/e2e/desktop.spec.ts:289:1 › a link restores the whole set-up (7.9s)
+  ✓  14 [desktop] › tests/e2e/desktop.spec.ts:295:1 › saves the run and the morphology as files that can be read back (32.1s)
+  ✓  15 [desktop] › tests/e2e/desktop.spec.ts:322:1 › fits every window size, with the scene never squeezed out (28.6s)
+  ✓  17 [desktop] › tests/e2e/resilience.spec.ts:3:1 › without WebGL 2 the simulation, plots and experiments still work (4.4s)
+  ✓  16 [desktop] › tests/e2e/desktop.spec.ts:336:1 › exports a clipped structural section without altering circuit state (8.9s)
+  ✓  18 [desktop] › tests/e2e/resilience.spec.ts:17:1 › without half-float rendering it says so instead of showing a black scene (2.6s)
+  ✓  19 [desktop] › tests/e2e/resilience.spec.ts:29:1 › a lost graphics context keeps the recording and can be recovered (11.4s)
+  ✓  20 [desktop] › tests/e2e/resilience.spec.ts:46:1 › lowers the resolution when frames run long, unless a quality was asked for (30.7s)
+(node:8443) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  21 [desktop] › tests/e2e/resilience.spec.ts:66:3 › with motion allowed › the first experiment plays by itself and stops at its end (29.6s)
+  ✓  22 [mobile] › tests/e2e/mobile.spec.ts:3:1 › fits a phone, with every control in reach (7.2s)
+(node:8552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  23 [mobile] › tests/e2e/mobile.spec.ts:30:1 › keeps a selected cell visible above the inspector sheet (10.0s)
+  ✓  25 [mobile] › tests/e2e/mobile.spec.ts:57:1 › works on a phone held sideways (8.2s)
+  ✓  24 [mobile] › tests/e2e/mobile.spec.ts:17:1 › chooses and runs an experiment from the sheet (19.2s)
+
+  25 passed (6.9m)

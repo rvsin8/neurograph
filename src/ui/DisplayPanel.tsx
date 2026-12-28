@@ -4,6 +4,7 @@ import { useLab } from '../state/store.ts';
 import { frameSlice, type Preset } from './camera.ts';
 import { Button, Toggle } from './controls.tsx';
 import { TimelineMode } from './Dock.tsx';
+import { Section } from './Section.tsx';
 
 const VIEWS: { preset: Preset; label: string }[] = [
   { preset: 'slice', label: 'Whole slice' },
@@ -43,6 +44,7 @@ export function DisplayPanel({ compact }: { compact: boolean }) {
         ))}
       </div>
       <p className="note">Drag to orbit, scroll or pinch to zoom, right-drag or two fingers to move. Double-click a cell to go to it.</p>
+      <Section />
     </>
   );
 }
