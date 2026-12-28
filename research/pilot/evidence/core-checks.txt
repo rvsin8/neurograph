@@ -1,0 +1,57 @@
+test_command_only_roundtrip_and_repeatability (test_pilot.Design.test_command_only_roundtrip_and_repeatability) ... ok
+test_shared_budget_and_seeded_latin_bins (test_pilot.Design.test_shared_budget_and_seeded_latin_bins) ... ok
+test_shortlist_uses_training_only (test_pilot.Design.test_shortlist_uses_training_only) ... ok
+test_component_effects_share_successful_commands (test_pilot.Inference.test_component_effects_share_successful_commands) ... ok
+test_control_shift_within_donor_and_no_fixed_point (test_pilot.Inference.test_control_shift_within_donor_and_no_fixed_point) ... ok
+test_exact_tail_ties_and_reproducible_percentiles (test_pilot.Inference.test_exact_tail_ties_and_reproducible_percentiles) ... ok
+test_joint_decision_and_stop_gates (test_pilot.Inference.test_joint_decision_and_stop_gates) ... ok
+test_more_commands_do_not_make_a_donor_more_subjects (test_pilot.Inference.test_more_commands_do_not_make_a_donor_more_subjects) ... ok
+test_noise_availability_gate_precedes_prediction (test_pilot.Inference.test_noise_availability_gate_precedes_prediction) ... ok
+test_one_to_one_matching_and_failure (test_pilot.Inference.test_one_to_one_matching_and_failure) ... ok
+test_frozen_split_disjoint_and_rc1_blocked (test_pilot.Separation.test_frozen_split_disjoint_and_rc1_blocked) ... ok
+test_prelock_cache_guard (test_pilot.Separation.test_prelock_cache_guard) ... ok
+test_reject_file_sweep_and_response_reuse (test_pilot.Separation.test_reject_file_sweep_and_response_reuse) ... ok
+test_reject_mutated_response_and_labels (test_pilot.Separation.test_reject_mutated_response_and_labels) ... ok
+test_reject_reordered_roles_or_overlap (test_pilot.Separation.test_reject_reordered_roles_or_overlap) ... ok
+test_no_response_dependent_substitution_or_bad_time (test_pilot.SyntheticIngestion.test_no_response_dependent_substitution_or_bad_time) ... ok
+test_noise_skips_prepulse_and_requires_clean_baseline (test_pilot.SyntheticIngestion.test_noise_skips_prepulse_and_requires_clean_baseline) ... ok
+test_spikes_in_window_only_and_dead_time (test_pilot.SyntheticIngestion.test_spikes_in_window_only_and_dead_time) ... ok
+test_units_boxcars_baseline_and_bin_edges (test_pilot.SyntheticIngestion.test_units_boxcars_baseline_and_bin_edges) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.475s
+
+OK
+NG-Allen-1 16 donors, 76 traces. Recomputed all controls, scores, donor means, intervals, exact tails and decision.
+No donor or source overlap. All 456 per-command model and control records agree.
+primary: 16 donors. Means, paired differences, percentile intervals, standardized effects and enumerated sign probabilities agree.
+secondary: 13 donors. Means, paired differences, percentile intervals, standardized effects and enumerated sign probabilities agree.
+Primary joint superiority: False
+304 locked model and 13 reversed-drive predictions match every archived voltage bin and event. No fitting or NWB access.
+
+> neurograph@0.2.0-rc.1 typecheck
+> tsc --noEmit
+
+
+> neurograph@0.2.0-rc.1 lint
+> eslint .
+
+
+> neurograph@0.2.0-rc.1 test
+> vitest run --maxWorkers=2
+
+
+ RUN  v5.1.2 /workspace/neurograph
+
+
+ Test Files  18 passed (18)
+      Tests  171 passed (171)
+   Start at  02:31:47
+   Duration  44.58s (tests 83%, import 16%, transform 1%)
+
+
+> neurograph@0.2.0-rc.1 report
+> node scripts/report.ts --check
+
+docs/VALIDATION.md is up to date
+docs/validation/silencing.svg is up to date

@@ -11,6 +11,9 @@ export function useKeyboard(onFind: () => void): void {
   useEffect(() => {
     const down = (e: KeyboardEvent): void => {
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      // A modal can temporarily lose its focused child during an async donor
+      // switch. Its native Escape action must not also dismiss the lab panel.
+      if (document.querySelector('dialog[open]')) return;
       const el = e.target as HTMLElement;
       const typing = el instanceof HTMLInputElement && el.type !== 'range' && el.type !== 'checkbox';
       const operable = el.closest?.('button, input, summary, a, [role="slider"], [role="dialog"]') ?? null;

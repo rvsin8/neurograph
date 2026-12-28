@@ -7,6 +7,7 @@ import { useLab } from '../state/store.ts';
 import { Disclosure } from './controls.tsx';
 import { num, thousands } from './format.ts';
 import { Validation } from './Validation.tsx';
+import { Inspector } from './heldout/Inspector.tsx';
 import { Research } from './Research.tsx';
 
 export function ModelPanel() {
@@ -22,6 +23,7 @@ export function ModelPanel() {
         )}
         . All of them are simulated.
       </p>
+      <Inspector />
       <h3>Neurons</h3>
       <p>Izhikevich’s 2007 model, with four cell types. The equations below describe regular spiking and intrinsically bursting cells. Fast-spiking cells have a cubic recovery target above −55 mV. Low-threshold cells have recovery-dependent cutoffs and resets.</p>
       <div className="equation" role="math" aria-label="C times dv dt equals k times v minus v r, times v minus v t, minus u, plus I. du dt equals a times b times v minus v r, minus u. When v reaches v peak, v becomes c and u increases by d.">

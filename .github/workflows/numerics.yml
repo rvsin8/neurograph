@@ -20,3 +20,5 @@ jobs:
       - run: bash research/reproduce.sh timing
       - run: bash research/reproduce.sh verify
       - run: node research/smoke.ts
+      - name: Check donor isolation, all predictions and paired inference offline
+        run: bash research/pilot/reproduce.sh check

@@ -1,0 +1,18 @@
+NG-Allen-1 | Derived electrophysiology for noncommercial research
+
+Source: Allen Institute for Brain Science, Allen Cell Types Database.
+https://celltypes.brain-map.org/
+https://alleninstitute.org/terms-of-use/
+https://alleninstitute.org/citation-policy/
+Accessed 28 December 2026. Please preserve attribution and consult the
+original terms before redistribution. The code license does not relicense
+these data. The Allen Institute did not review or endorse this analysis.
+
+Each donor file is gzip-compressed JSON. Voltage entries are differences
+from baseline averaged in 1 ms bins. Recorded events are detected crossings
+in ms. The command is recorded in pA, averaged at 0.1 ms for the simulator
+(drive) and 1 ms for display (current). Prediction fields are computed by
+NeuroGraph. See research/pilot/PROTOCOL.md and results/test.json in
+https://github.com/rvsin8/neurograph/tree/review/allen-donor-pilot
+for selection, acquisition identifiers and SHA-256 digests. No original
+NWB files are distributed.
