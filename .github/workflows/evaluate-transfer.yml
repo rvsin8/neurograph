@@ -1,0 +1,42 @@
+name: NG-Allen-3 · One sealed Noise 2 transfer evaluation
+on:
+  push:
+    branches: [review/allen-stimulus-transfer]
+    paths: ['.github/workflows/evaluate-transfer.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: 5a4ed820cc25af4630801da0aa46b64453b25c6e
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.22.3'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12.14'
+      - run: python -m pip install numpy==2.5.5 h5py==3.16.0
+      - name: Verify the preregistration and test controls
+        run: |
+          sha256sum --quiet -c research/transfer/LOCK.sha256
+          python -m unittest discover -s research/transfer -v
+      - name: Acquire the ten fixed slots and score each window
+        run: python research/transfer/study.py --acquire "$RUNNER_TEMP/noise"
+      - name: Verify matched signals independently from native files
+        run: python research/transfer/native.py research/transfer/signals.json.gz "$RUNNER_TEMP/noise" > research/transfer/native.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: frozen-noise
+          retention-days: 3
+          path: |
+            research/transfer/signals.json.gz
+            research/transfer/result.json
+            research/transfer/cost.json
+            research/transfer/native.json
