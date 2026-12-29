@@ -325,6 +325,9 @@ test('fits every window size, with the scene never squeezed out', async ({ page 
   for (const [width, height] of [[1920, 1080], [1280, 720], [1024, 768], [900, 700]]) {
     await page.setViewportSize({ width, height });
     await expect(page.locator('.side')).toBeVisible();
+    // Below 1180 px React unmounts the left panel after the media-query change.
+    // The right panel can already fit before this has happened.
+    if (width < 1180) await expect(page.locator('.setup .scroller')).toHaveCount(0);
     // Polled, because media queries settle a frame after the window has changed.
     const wide = (): Promise<string[]> => page.evaluate(() => [...document.querySelectorAll('.dock *, .menu *, .side, .setup')].filter((e) => e.getBoundingClientRect().right > innerWidth + 0.5).map((e) => e.className || e.tagName));
     await expect.poll(wide, { message: `${width} px` }).toEqual([]);
