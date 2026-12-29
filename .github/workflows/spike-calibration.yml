@@ -1,26 +1,22 @@
-name: Recover frozen development signals
+name: Spike calibration
 on:
   push:
     branches: [review/spike-calibration]
-    paths: ['.github/workflows/spike-calibration.yml']
+    paths: ['research/calibration/**', '.github/workflows/spike-calibration.yml']
 permissions:
   contents: read
 jobs:
-  extract:
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          python-version: '3.12.14'
-      - run: python -m pip install numpy==2.5.5 h5py==3.16.0
-      - name: Recover 45 development sweeps from the Allen Cell Types Database
-        run: |
-          set -euo pipefail
-          python -u research/fidelity/development_cache.py "$RUNNER_TEMP/nwb" "$RUNNER_TEMP/development.json.gz"
-          echo "Allen Institute for Brain Science, noncommercial research. See research/fidelity/NOTICE.md"
-          sha256sum "$RUNNER_TEMP/development.json.gz"
-          base64 -w 2048 "$RUNNER_TEMP/development.json.gz" | sed 's/^/DEVELOPMENT_GZIP /'
+          node-version: '24.22.3'
+      - run: node --test research/calibration/test.mjs
+      - run: node research/calibration/audit.mjs > "$RUNNER_TEMP/diagnosis.json"
+      - run: node research/calibration/run.mjs > "$RUNNER_TEMP/results.json"
+      - run: fold -w 2000 "$RUNNER_TEMP/results.json" | sed 's/^/SCORES /'
