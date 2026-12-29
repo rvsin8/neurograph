@@ -26,7 +26,8 @@ export function ModelPanel() {
       </p>
       <EvidenceConsole />
       <Inspector />
-      <p><a href="./fidelity.html" target="_blank" rel="noreferrer">New donor study · inspect 76 sweeps and the count limit</a></p>
+      <p><a href="./transfer.html" target="_blank" rel="noreferrer">Stimulus transfer · inspect the fresh donor study</a></p>
+      <p><a href="./fidelity.html" target="_blank" rel="noreferrer">Earlier donor study · inspect 76 sweeps and the count limit</a></p>
       <h3>Neurons</h3>
       <p>Izhikevich’s 2007 model, with four cell types. The equations below describe regular spiking and intrinsically bursting cells. Fast-spiking cells have a cubic recovery target above −55 mV. Low-threshold cells have recovery-dependent cutoffs and resets.</p>
       <div className="equation" role="math" aria-label="C times dv dt equals k times v minus v r, times v minus v t, minus u, plus I. du dt equals a times b times v minus v r, minus u. When v reaches v peak, v becomes c and u increases by d.">

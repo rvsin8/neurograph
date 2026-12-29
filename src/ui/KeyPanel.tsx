@@ -21,7 +21,7 @@ function VoltageScale() {
     const v = from + ((to - from) * i) / 21;
     // Lit tissue plus emission, tone mapped the way the scene is.
     const g = glow(v) * 1.25;
-    const c = [0.13 + g, 0.122 + 0.43 * g, 0.112 + 0.095 * g].map((x) => srgb(tone(x)));
+    const c = [0.088 + g, 0.118 + 0.31 * g, 0.146 + 0.044 * g].map((x) => srgb(tone(x)));
     return `rgb(${c.join(' ')}) ${at(v).toFixed(1)}%`;
   });
   return (
@@ -52,6 +52,8 @@ export function KeyPanel() {
   return (
     <div className="key">
       <p>Everything that glows is a number from the simulation. Tissue at rest is lit from outside and carries no data.</p>
+      <h3>Reading the spikes</h3>
+      <p>The arrows skip between recorded spike times. E and I count excitatory and inhibitory spikes across the whole circuit in the last 5 ms, including the current step. Several cells can fire at once.</p>
       <h3>Colour</h3>
       <ul className="legend legend-stack">
         <li>
@@ -76,21 +78,21 @@ export function KeyPanel() {
         </li>
         <li>
           <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-            <path d="M1 12C5 12 5 4 9 5s3 6 6 2" fill="none" stroke="#d18a34" strokeWidth="1.4" />
+            <path d="M1 12C5 12 5 4 9 5s3 6 6 2" fill="none" stroke="#ffad57" strokeWidth="1.4" />
           </svg>
           Axons that link it to its partners, at rest
         </li>
       </ul>
       <h3>Cell bodies: membrane potential</h3>
       <VoltageScale />
-      <p>A spike is over in about a millisecond. Its flash is held for roughly two so that it can be seen.</p>
+      <p>A spike is over in about a millisecond. The halo at its source fades over 5 ms of simulated time. It stops when you pause.</p>
       <h3>Dendrites: the same potential</h3>
       <p>Each cell is one electrical compartment, so a dendrite glows with its cell body. Nothing travels along it in this model.</p>
       <h3>Axons: spikes in transit</h3>
       <svg className="key-figure" viewBox="0 0 280 34" aria-hidden="true">
         <defs>
           <linearGradient id="pulse">
-            <stop offset="0" stopColor="#d18a34" stopOpacity="0" />
+            <stop offset="0" stopColor="#ffad57" stopOpacity="0" />
             <stop offset=".94" stopColor="#ffd9a0" />
             <stop offset="1" stopColor="#ffd9a0" stopOpacity="0" />
           </linearGradient>
@@ -100,7 +102,7 @@ export function KeyPanel() {
         {[176, 219, 262].map((x) => (
           <circle key={x} cx={x} cy="17" r="3" fill="#a39c90" />
         ))}
-        <circle cx="48" cy="17" r="4.6" fill="#d18a34" />
+        <circle cx="48" cy="17" r="4.6" fill="#ffad57" />
       </svg>
       <p>A moving light is one spike, travelling at {CONDUCTION_VELOCITY / 1000} m/s along the axon as drawn.</p>
       <h3>Contacts: synaptic conductance</h3>

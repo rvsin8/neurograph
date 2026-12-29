@@ -3,6 +3,7 @@
 import { useLab } from '../state/store.ts';
 import { IconButton, Icon, Segments } from './controls.tsx';
 import { ExperimentTabs } from './Experiment.tsx';
+import { SpikeTransport } from './Instrument.tsx';
 import { Live } from './live.tsx';
 import { SpeedSlider } from './SimulationPanel.tsx';
 import { Timeline } from './Timeline.tsx';
@@ -53,6 +54,7 @@ export function Dock({ compact }: { compact: boolean }) {
     <section className="dock" aria-label="Timeline and experiment controls">
       <div className="dock-bar">
         <Transport />
+        {compact && <SpikeTransport />}
         {!compact && <ExperimentTabs />}
         {!compact && (
           <div className="dock-options">
@@ -81,6 +83,7 @@ export function Dock({ compact }: { compact: boolean }) {
             Control circuit
           </li>
         )}
+        {!compact && <li className="spike-slot"><SpikeTransport /></li>}
       </ul>
     </section>
   );

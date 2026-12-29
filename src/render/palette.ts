@@ -4,19 +4,19 @@
  * Tissue is neutral, and white means current injected from outside.
  */
 export const INK = {
-  excitatory: '#d18a34',
-  inhibitory: '#4796c8',
+  excitatory: '#ffad57',
+  inhibitory: '#63bfff',
   /** Anything done to the tissue from outside */
-  stimulus: '#ece8df',
+  stimulus: '#ecf5fb',
   /** The untouched control circuit */
-  control: '#8d9896',
+  control: '#99abb8',
 } as const;
 
 /** Linear-light emission colours used by the shaders. */
 export const LIGHT = {
-  excitatory: [1.0, 0.43, 0.095] as const,
-  inhibitory: [0.1, 0.46, 1.0] as const,
+  excitatory: [1.0, 0.31, 0.044] as const,
+  inhibitory: [0.035, 0.42, 1.0] as const,
 };
 
-/** Linear reflectance of unstained tissue: warm bone. */
-export const TISSUE = [0.66, 0.625, 0.575] as const;
+/** Linear reflectance of unstained tissue: cool porcelain. */
+export const TISSUE = [0.44, 0.59, 0.73] as const;

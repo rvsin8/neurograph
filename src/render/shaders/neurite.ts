@@ -123,7 +123,7 @@ void main() {
   float rest = aShape.x * uStructure;
   float base = max(rest, aShape.x * pulse) * (1. + 1.5 * pulse);
   float px = base * uPixels / max(depth, 1.);
-  float minPx = max(mix(0.5, 1.15, pulse), 0.8 * uEmphasis);
+  float minPx = max(mix(0.5, 1.55, pulse), 0.8 * uEmphasis);
   float r = base > 0. ? base * max(1., minPx / max(px, 1e-4)) : 0.;
   r *= smoothstep(0., 0.08, look.x);
   if (aShape.x <= 0.) r = 0.;
@@ -181,7 +181,7 @@ void main() {
   bool opaque = a > 0.97;
   if (opaque != (uSolid > 0.5)) discard;
   float facing = clamp(dot(N, V), 0., 1.);
-  vec3 emit = vColor * (3.6 * glow + 0.5 * vPulse) * (0.45 + 0.55 * facing) * (1. - 0.6 * h);
+  vec3 emit = vColor * (4.7 * glow + 0.72 * vPulse) * (0.45 + 0.55 * facing) * (1. - 0.6 * h);
   // Premultiplied: structure blends, spikes add light.
   outColor = vec4(mix(lit, backdrop(-V), h) * a + emit, a);
 }

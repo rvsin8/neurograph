@@ -1,6 +1,7 @@
 'use client';
 
 import { useLab, type Panel } from '../state/store.ts';
+import { CircuitMark, ToolIcon } from './Instrument.tsx';
 import { Icon } from './controls.tsx';
 import { thousands } from './format.ts';
 import { Live } from './live.tsx';
@@ -21,18 +22,19 @@ function status(): string {
 export function Identity() {
   const circuit = useLab((s) => s.assets?.circuit);
   const live = useLab((s) => s.live);
+  const playing = useLab((s) => s.playing);
   return (
     <header className="identity">
-      <h1>NeuroGraph</h1>
+      <h1><CircuitMark />NeuroGraph</h1>
       <p className="circuit-line">
         <span>Model cortical microcircuit</span>
         {circuit && `, ${circuit.cells.length} cells, ${thousands(circuit.synapses.count)} synapses`}
       </p>
-      <p className="status">
+      <p className="status" data-playing={playing || undefined}>
         <Live read={status} every={80} />
         {!live && (
-          <button type="button" className="link" onClick={() => useLab.getState().goLive()}>
-            Go to newest state
+          <button type="button" className="link" aria-label="Go to newest state" onClick={() => useLab.getState().goLive()}>
+            <span>Go to newest state</span><span className="short-link">Latest</span>
           </button>
         )}
       </p>
@@ -54,11 +56,11 @@ export function Menu({ onFind }: { onFind: () => void }) {
     <nav className="menu" aria-label="Panels">
       <button type="button" className="find-button" onClick={onFind} title="Find a cell or population (/)">
         <Icon name="search" />
-        Find a cell
+        Find a cell <kbd aria-hidden="true">/</kbd>
       </button>
       {MENU.map((m) => (
         <button key={m.panel} type="button" aria-expanded={panel === m.panel} aria-controls="side-panel" onClick={() => setPanel(panel === m.panel ? 'none' : m.panel)}>
-          {m.label}
+          <ToolIcon name={m.panel} />{m.label}
         </button>
       ))}
     </nav>

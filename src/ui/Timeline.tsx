@@ -210,8 +210,8 @@ function draw({ g, w, h }: Surface, { a, span }: { a: number; span: number }, cu
 
   if (timeline === 'spikes') {
     const { rec } = session;
-    const tick = Math.max(3.2, rowH);
-    const wide = 2.2;
+    const tick = Math.max(4, rowH);
+    const wide = 2.5;
     for (let k = rec.logIndex(Math.floor(a)); k < rec.spikeStep.length && rec.spikeStep[k] <= b; k++) {
       const c = circuit.cells[rec.spikeCell[k]];
       const x = X(rec.spikeStep[k]);
@@ -228,32 +228,46 @@ function draw({ g, w, h }: Surface, { a, span }: { a: number; span: number }, cu
   const headX = X(session.head);
 
   // Axis.
-  g.font = `12px ${FONT}`;
+  g.font = `500 13px ${FONT}`;
   g.textBaseline = 'alphabetic';
   g.fillStyle = TEXT.faint;
   g.fillRect(0, bottom, w, 1);
   g.fillStyle = 'rgba(236,232,223,0.5)';
   if (headX > 0) g.fillRect(Math.max(0, X(session.tail)), bottom, Math.min(w, headX) - Math.max(0, X(session.tail)), 1);
   const every = span * DT > 320 ? 100 : 50;
-  const crowded = ((every / DT) * w) / span < 58;
-  for (let t = Math.ceil((a * DT) / every) * every; t <= b * DT + 1e-6; t += every) {
+  // Reserve the last tick and its unit first. Measure the actual digits so
+  // long free runs and narrow screens cannot fuse adjacent time labels.
+  const lastTick = Math.floor((b * DT + 1e-6) / every) * every;
+  let available = w;
+  g.textAlign = 'left';
+  for (let t = lastTick; t >= a * DT - 1e-6; t -= every) {
     const x = X(t / DT);
     g.fillStyle = 'rgba(236,232,223,0.35)';
     g.fillRect(Math.min(w - 1, Math.round(x)), bottom, 1, 4);
     g.fillStyle = TEXT.secondary;
-    g.textAlign = x < 14 ? 'left' : x > w - 24 ? 'right' : 'center';
-    // The unit stands at the last tick. It needs the room of the label before it on a narrow screen.
-    const after = Math.floor((b * DT + 1e-6 - t) / every);
-    if (after === 1 && crowded) continue;
-    g.fillText(after === 0 ? `${t} ms` : `${t}`, Math.min(w, Math.max(0, x)), h - 3);
+    const label = t === lastTick ? `${t} ms` : String(t);
+    const width = g.measureText(label).width;
+    const anchor = x < 14 ? x : x > w - 24 ? x - width : x - width / 2;
+    const left = Math.max(0, Math.min(w - width, anchor));
+    if (left + width > available + 0.01) continue;
+    g.fillText(label, left, h - 3);
+    available = left - 8;
   }
 
   if (cursor !== null) {
     g.fillStyle = 'rgba(236,232,223,0.3)';
     g.fillRect(Math.round(cursor), top, 1, bottom - top);
   }
-  // Playhead.
-  g.fillStyle = INK.stimulus;
+  // Match the backward-looking counter. Only shade recorded time.
+  const startX = X(Math.max(session.tail, playback.view - Math.round(5 / DT)));
+  g.fillStyle = 'rgba(117,230,238,0.09)';
+  g.fillRect(startX, top, viewX - startX, bottom - top);
+  g.fillStyle = '#75e6ee';
+  g.beginPath();
+  g.moveTo(viewX - 5, 0);
+  g.lineTo(viewX + 5, 0);
+  g.lineTo(viewX, 6);
+  g.fill();
   g.fillRect(Math.min(w - 1.5, Math.max(0, viewX - 0.75)), 0, 1.5, bottom);
 }
 
@@ -297,7 +311,7 @@ function drawRates(g: CanvasRenderingContext2D, w: number, X: (s: number) => num
     line(s.inh, INK.inhibitory, 1.6);
     line(s.exc, INK.excitatory, 1.8);
   });
-  g.font = `12px ${FONT}`;
+  g.font = `500 13px ${FONT}`;
   g.fillStyle = TEXT.secondary;
   g.textAlign = 'right';
   g.textBaseline = 'top';

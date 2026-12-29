@@ -1,8 +1,4 @@
-/*
- * One surface, no cards. Text sits directly on the scene and stays legible
- * through edge scrims. Colour is reserved for data: amber is excitatory, blue
- * is inhibitory, ivory is anything done from outside, grey is the control.
- */
+/* Base layout, controls and responsive panels. Studio colours and type are in studio.css. */
 :root {
   --bg: #0b1114;
   --ink: #ece8df;
@@ -1373,72 +1369,6 @@ kbd {
 .notice[data-shown] {
   opacity: 1;
   transform: translate(-50%, 0);
-}
-
-/* Finder ----------------------------------------------------------------- */
-
-.finder-layer {
-  position: absolute;
-  inset: 0;
-  background: rgb(9 14 17 / 0.55);
-  z-index: 5;
-}
-.finder {
-  position: absolute;
-  top: 16vh;
-  left: 50%;
-  width: min(460px, calc(100vw - 32px));
-  transform: translateX(-50%);
-  background: #0f171a;
-  border: 1px solid var(--hair-strong);
-  border-radius: 2px;
-}
-.finder-field {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 0 16px;
-  border-bottom: 1px solid var(--hair);
-  color: var(--ink-2);
-}
-.finder-field input {
-  flex: 1;
-  min-width: 0;
-  height: 54px;
-  background: none;
-  border: 0;
-  font-size: 18px;
-  color: var(--ink);
-}
-.finder-field input:focus-visible {
-  outline: none;
-}
-.finder:focus-within {
-  border-color: var(--ink-2);
-}
-.finder-field input::placeholder {
-  color: #7f8987;
-}
-.finder [role='option'] {
-  display: grid;
-  grid-template-columns: 9px 1fr auto;
-  align-items: center;
-  gap: 12px;
-  padding: 7px 16px;
-  cursor: pointer;
-}
-.finder [aria-selected='true'] {
-  background: rgb(236 232 223 / 0.1);
-}
-.finder .detail {
-  font-size: 14px;
-  color: var(--ink-2);
-}
-.finder-foot {
-  padding: 9px 16px;
-  border-top: 1px solid var(--hair);
-  font-size: 13px;
-  color: var(--ink-2);
 }
 
 /* Start-up --------------------------------------------------------------- */
