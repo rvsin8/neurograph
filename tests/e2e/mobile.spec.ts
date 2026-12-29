@@ -97,6 +97,16 @@ test('five-digit time and spike controls fit the smallest phone after a long fre
   await expect(page.getByRole('button', { name: 'Next spike' })).toBeInViewport({ ratio: 1 });
   const bar = page.locator('.dock-bar');
   expect(await bar.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
-  await page.getByRole('button', { name: 'Previous spike' }).tap();
-  await expect(page.getByRole('button', { name: 'Next spike' })).toBeEnabled();
+  const back = page.getByRole('button', { name: 'Previous spike' });
+  const next = page.getByRole('button', { name: 'Next spike' });
+  const last = await read(page, ({ store }) => store.getState().session!.rec.spikeStep.at(-1));
+  await back.tap();
+  // The simulation head can be later than the final event. The first tap
+  // reaches that event, so only the second tap leaves a later spike to visit.
+  expect(await read(page, ({ store }) => store.getState().playback!.view)).toBe(last);
+  await expect(next).toBeDisabled();
+  await back.tap();
+  await expect(next).toBeEnabled();
+  await next.tap();
+  expect(await read(page, ({ store }) => store.getState().playback!.view)).toBe(last);
 });
