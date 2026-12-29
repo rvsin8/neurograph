@@ -2,6 +2,14 @@
 
 A model of a small piece of cortex that you can watch, disturb and measure in the browser. 94 neurons with full branches, 1,614 synapses, and a spiking simulation that drives every light on screen.
 
+**NG-Allen-2 · One current, many responses** · [Paper](research/fidelity/NeuroGraph-Joint-Fidelity.pdf) · [Offline dashboard](public/fidelity.html) · [Reproduce](research/fidelity/README.md) · [Claims](CLAIMS_LEDGER.md)
+
+**The spike-aware fit failed on 16 fresh mouse donors.** Its active timing F1 was 0.118 versus 0.130 after shifting spike times. Voltage RMSE was 15.45 mV. A post hoc check found a limit of the input itself. Identical 150 pA commands elicited 0 to 60 recorded spikes. Across all 60 steps, no deterministic model starting from a common state with only this current could achieve mean absolute count error below 125/12 spikes under the specified donor weighting (about 10.42). The registered target was five.
+
+[![Each bar shows a different donor under the same current](research/fidelity/counts.svg)](research/fidelity/signals.json.gz)
+
+In **Model → New donor study**, select any of the 76 sweeps and seven frozen models. The one active Noise 2 donor is insufficient for a timing conclusion. The live circuit remains separate. Run `bash research/fidelity/reproduce.sh check` with [the pinned dependencies](research/fidelity/README.md) to verify the negative result.
+
 **NG-Allen-1 · Independent donor study** · [Manuscript](research/pilot/NeuroGraph-Donor-Study.pdf) · [Reproduce](research/pilot/README.md) · [Protocol](research/pilot/PROTOCOL.md) · [All estimates](research/pilot/results/report.json) · [Review record](research/pilot/REVIEW.md)
 
 **The constrained fit failed its prespecified test.** Across 16 held-out

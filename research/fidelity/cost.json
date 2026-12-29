@@ -1,0 +1,12 @@
+{
+  "commands_per_arm": 3960,
+  "node": "v24.22.3",
+  "numpy": "2.5.5",
+  "python": "3.12.14",
+  "system": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "wall_seconds": {
+    "constrained": 7.044506727999988,
+    "lif": 2.6132331700000577,
+    "wide": 7.663663765000024
+  }
+}

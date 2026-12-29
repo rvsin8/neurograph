@@ -1,0 +1,71 @@
+{
+  "predictions": 532,
+  "passed": false,
+  "groups": [
+    {
+      "pA": -90,
+      "n": 2,
+      "low": 0,
+      "high": 0,
+      "contribution": "0"
+    },
+    {
+      "pA": -70,
+      "n": 14,
+      "low": 0,
+      "high": 0,
+      "contribution": "0"
+    },
+    {
+      "pA": 50,
+      "n": 3,
+      "low": 2,
+      "high": 6,
+      "contribution": "7/96"
+    },
+    {
+      "pA": 70,
+      "n": 12,
+      "low": 0,
+      "high": 15,
+      "contribution": "101/192"
+    },
+    {
+      "pA": 80,
+      "n": 1,
+      "low": 0,
+      "high": 0,
+      "contribution": "0"
+    },
+    {
+      "pA": 150,
+      "n": 16,
+      "low": 0,
+      "high": 60,
+      "contribution": "895/192"
+    },
+    {
+      "pA": 190,
+      "n": 2,
+      "low": 27,
+      "high": 63,
+      "contribution": "9/16"
+    },
+    {
+      "pA": 210,
+      "n": 1,
+      "low": 6,
+      "high": 6,
+      "contribution": "0"
+    },
+    {
+      "pA": 230,
+      "n": 9,
+      "low": 0,
+      "high": 106,
+      "contribution": "147/32"
+    }
+  ],
+  "bound": "125/12",
+  "count_mae_floor": 10.416666666666666
+}

@@ -1,4 +1,22 @@
-# NeuroGraph research state · NG-Allen-1
+# NeuroGraph research state · 28 December 2026
+
+**NG-Allen-2 closed with a negative result.** [Report](research/fidelity/NeuroGraph-Joint-Fidelity.pdf) · [Replay and audit history](research/fidelity/README.md) · [Claims](CLAIMS_LEDGER.md) · [Failures](FAILED_HYPOTHESES.md) · [Next action](NEXT_ACTION.md).
+
+The verified main base was 549cec0ad268f0890cfb7eca4ee7b78115a615ae. The separate archived M1 study listed local tip 044bad7174a65ce58d4655006c0ccb6d2b012820. It was examined as an independent synthetic study. No circuit edits or additional grid runs. The versioned protocol at 0bd4ca7 preceded fitting. The evaluation ran from 8ae2f1a and its frozen evidence is at c563738566ab2168ae2902012dfe60230910174d.
+
+| Obligation | Acceptance test | Outcome |
+|---|---|---|
+| Recover prior evidence | Match simulator thresholds, archived donor metrics and 56 physiological judgments | Recovered. Keep the biological misses. |
+| Measure new joint fidelity | Equal budgets, locked sign and absolute criteria, no test optimization | 16 donors, 60 steps and 16 Noise 2 traces. All ten numerical gates missed. |
+| Falsify explanations | Reconstruct signals from native files, then scores independently, check phase control | All 44 source files verified after one specimen ID reader correction. All 532 new predictions rescored. Post hoc count floor 125/12. |
+| Preserve scope | Keep S1, donor and M1 evidence separate, retain failures | No reference solver or prior result changes. M1 raw archive remains private. |
+
+**Readiness for research use, 8/10.** One point each for a pinned solver, numerical comparisons, archived physiological recount, verified native data, prospective separation, equal budgets, independent score replay and an inspectable reproducibility package. No point for adequately sampled active stimulus transfer or independent human replication. This checklist measures evidence coverage. Biological superiority failed, publication and physical GPU validation remain separate gates.
+
+---
+
+## Historical checkpoint · NG-Allen-1
+
 
 28 December 2026 · review/allen-donor-pilot · 0.2.0-rc.1 preserved at local
 tag 2fbead1. The [GitHub review branch](https://github.com/rvsin8/neurograph/tree/review/allen-donor-pilot)

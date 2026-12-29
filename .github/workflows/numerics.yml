@@ -29,3 +29,7 @@ jobs:
         run: |
           bash research/pilot/reproduce.sh render
           git diff --exit-code -- research/pilot/NeuroGraph-Donor-Study.pdf research/pilot/figures research/pilot/results
+      - name: Reconstruct NG-Allen-2 predictions and donor statistics independently
+        run: bash research/fidelity/reproduce.sh check
+      - name: Rebuild source-linked dashboard and figures offline
+        run: bash research/fidelity/reproduce.sh render

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 262" role="img" aria-label="Recorded counts by donor for the same 150 pA step, sorted by count. Joint LTS always emits 10.">
+<title>Recorded counts by donor for the same 150 pA step, sorted by count. Joint LTS always emits 10.</title><desc>Source https://github.com/rvsin8/neurograph/blob/c563738566ab2168ae2902012dfe60230910174d/research/fidelity/signals.json.gz and https://github.com/rvsin8/neurograph/blob/c563738566ab2168ae2902012dfe60230910174d/research/fidelity/result.json</desc>
+<rect width="100%" height="100%" fill="#f5f7f6"/><g font-family="Arial,sans-serif" font-size="16" fill="#19333f">
+<path d="M54 209.0H742" stroke="#c2ced0"/><text x="42" y="214.0" text-anchor="end">0</text>
+<path d="M54 156.0H742" stroke="#c2ced0"/><text x="42" y="161.0" text-anchor="end">20</text>
+<path d="M54 103.0H742" stroke="#c2ced0"/><text x="42" y="108.0" text-anchor="end">40</text>
+<path d="M54 50.0H742" stroke="#c2ced0"/><text x="42" y="55.0" text-anchor="end">60</text>
+<g><title>Mouse 469953452 · sweep 472517038/35 · 0 events</title><rect x="61" y="209.0" width="26" height="0.0" fill="#17675f"/><text x="74" y="201.0" text-anchor="middle">0</text></g>
+<g><title>Mouse 484776067 · sweep 485455219/37 · 0 events</title><rect x="104" y="209.0" width="26" height="0.0" fill="#17675f"/><text x="117" y="201.0" text-anchor="middle">0</text></g>
+<g><title>Mouse 486037889 · sweep 486352114/31 · 0 events</title><rect x="147" y="209.0" width="26" height="0.0" fill="#17675f"/><text x="160" y="201.0" text-anchor="middle">0</text></g>
+<g><title>Mouse 325632963 · sweep 329224678/36 · 2 events</title><rect x="190" y="203.7" width="26" height="5.3" fill="#17675f"/><text x="203" y="195.7" text-anchor="middle">2</text></g>
+<g><title>Mouse 469953478 · sweep 473011949/51 · 4 events</title><rect x="233" y="198.4" width="26" height="10.6" fill="#17675f"/><text x="246" y="180.4" text-anchor="middle">4</text></g>
+<g><title>Mouse 503875450 · sweep 504605677/42 · 5 events</title><rect x="276" y="195.75" width="26" height="13.25" fill="#17675f"/><text x="289" y="177.75" text-anchor="middle">5</text></g>
+<g><title>Mouse 322489513 · sweep 324256803/36 · 12 events</title><rect x="319" y="177.2" width="26" height="31.799999999999997" fill="#17675f"/><text x="332" y="169.2" text-anchor="middle">12</text></g>
+<g><title>Mouse 500966306 · sweep 501798889/33 · 13 events</title><rect x="362" y="174.55" width="26" height="34.449999999999996" fill="#17675f"/><text x="375" y="166.55" text-anchor="middle">13</text></g>
+<g><title>Mouse 574668398 · sweep 575637715/41 · 18 events</title><rect x="405" y="161.3" width="26" height="47.699999999999996" fill="#17675f"/><text x="418" y="153.3" text-anchor="middle">18</text></g>
+<g><title>Mouse 479695223 · sweep 479897420/34 · 26 events</title><rect x="448" y="140.10000000000002" width="26" height="68.89999999999999" fill="#17675f"/><text x="461" y="132.10000000000002" text-anchor="middle">26</text></g>
+<g><title>Mouse 502077360 · sweep 502382506/37 · 30 events</title><rect x="491" y="129.5" width="26" height="79.5" fill="#17675f"/><text x="504" y="121.5" text-anchor="middle">30</text></g>
+<g><title>Mouse 479918054 · sweep 480183339/33 · 34 events</title><rect x="534" y="118.9" width="26" height="90.1" fill="#17675f"/><text x="547" y="110.9" text-anchor="middle">34</text></g>
+<g><title>Mouse 418778049 · sweep 466271455/32 · 43 events</title><rect x="577" y="95.05" width="26" height="113.95" fill="#17675f"/><text x="590" y="87.05" text-anchor="middle">43</text></g>
+<g><title>Mouse 325632976 · sweep 329322109/38 · 46 events</title><rect x="620" y="87.10000000000001" width="26" height="121.89999999999999" fill="#17675f"/><text x="633" y="79.10000000000001" text-anchor="middle">46</text></g>
+<g><title>Mouse 484776075 · sweep 485058595/37 · 46 events</title><rect x="663" y="87.10000000000001" width="26" height="121.89999999999999" fill="#17675f"/><text x="676" y="79.10000000000001" text-anchor="middle">46</text></g>
+<g><title>Mouse 469953426 · sweep 473540161/30 · 60 events</title><rect x="706" y="50.0" width="26" height="159.0" fill="#17675f"/><text x="719" y="42.0" text-anchor="middle">60</text></g>
+<path d="M54 182.5H742" stroke="#c04b25" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="15" y="23" font-weight="bold">Recorded spikes in one second</text><text x="742" y="23" text-anchor="end" fill="#a53914">Dashed line · model predicts 10</text><text x="395" y="242" text-anchor="middle">16 mice, ordered by recorded count</text>
+</g></svg>
