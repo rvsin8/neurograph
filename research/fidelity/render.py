@@ -38,7 +38,7 @@ def counts():
         x, h = 61+i*43,r["actual"]*2.65
         svg.append(f'<g><title>Mouse {r["donor"]} · sweep {r["key"]} · {r["actual"]} events</title>'
                    f'<rect x="{x}" y="{209-h}" width="26" height="{h}" fill="#17675f"/>'
-                   f'<text x="{x+13}" y="{201-h}" text-anchor="middle">{r["actual"]}</text></g>')
+                   f'<text x="{x+13}" y="{201-h-(10 if 4 <= h/2.65 <= 6 else 0)}" text-anchor="middle">{r["actual"]}</text></g>')
     common, = {r["arms"]["constrained"]["count"] for r in rows}
     svg.append(f'<path d="M54 {209-common*2.65}H742" stroke="#c04b25" stroke-width="3" stroke-dasharray="7 4"/>')
     svg.append('<text x="15" y="23" font-weight="bold">Recorded spikes in one second</text>'

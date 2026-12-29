@@ -23,7 +23,7 @@ label{display:block;font-weight:bold}#stats{font-variant-numeric:tabular-nums}#s
 @page{size:letter;margin:0}
 @media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;font:10.6pt/1.32 Arial,sans-serif}
 article{margin:0;padding:.52in .62in .38in;break-before:page}article:first-child{break-before:auto}
-h1{font-size:35pt}h2{font-size:24pt}h3{font-size:13pt}h3,p{orphans:2;widows:2}p{margin:.36em 0 .62em}
+article#results{padding-top:.43in}#results figure{margin:.4em 0}#results h3{margin-top:.7em}h1{font-size:35pt}h2{font-size:24pt}h3{font-size:13pt}h3,p{orphans:2;widows:2}p{margin:.36em 0 .62em}
 header{font-size:10pt}figure{margin:.8em 0}figcaption{font-size:9.5pt}th,td{padding:4px 6px}
 nav,#inspect{display:none}.scroll{overflow:visible}.refs{font-size:9.5pt}.finding{padding:9px 13px}a{color:#155f58}}
 </style></head>
@@ -41,6 +41,8 @@ nav,#inspect{display:none}.scroll{overflow:visible}.refs{font-size:9.5pt}.findin
 <p>In NG-Allen-1, a leaky integrate-and-fire model (LIF) led the combined score while emitting just 54 spikes against 919 recorded. Its loss valued ten missed spikes like 1 mV of voltage error and omitted timing. We kept the simulator, development donors and search budget fixed, increased the count penalty tenfold and added a timing penalty. We tested the resulting fits on a fresh set of donors.</p>
 <p>Compared with the earlier restricted fit on these same new cells, the new low-threshold spiking model (LTS) increased voltage error by 1.02 mV and changed active F1 by −0.023. The 95% interval for this timing difference includes zero. None of the ten numerical criteria passed.</p>
 <p><b>A limit of the information supplied to the model emerged after scoring.</b> Repeated currents with different recorded counts force a minimum error of 10.42 spikes per command on this sample. The preregistered limit was five. Page 3 derives this bound without fitting any test responses.</p>
+<h3>Generalization to fluctuating drive remains unresolved</h3>
+<p>All 16 Noise 2 windows passed QC. Only one contained spikes, six in total. The restricted model emitted 32 and had RMSE 8.52 mV [6.14, 11.38] and count MAE 1.63. Timing requires eight active donors. We withhold a noise timing interpretation and retain the original windows.</p>
 <section id="inspect"><h3>Inspect a recorded response</h3>
 <label for="sweep">Mouse · stimulus · specimen/sweep</label><select id="sweep"></select>
 <label for="model">Frozen model</label><select id="model"></select>
@@ -51,14 +53,12 @@ nav,#inspect{display:none}.scroll{overflow:visible}.refs{font-size:9.5pt}.findin
 <article id="results">
 <header><span>NeuroGraph · Held-out evidence</span><span>2/4</span></header>
 <h2>Better voltage can coexist with missed spikes</h2>
-<p>Sixty one-second steps passed QC. Thirty evoked spikes in 14 donors. Each mouse contributes one mean per endpoint. Timing averages only commands with recorded spikes. Totals and silent misses are unweighted. An earlier fit used the first objective. A joint fit used the new objective. Wide LTS relaxes the physiological box.</p>
+<p>Sixty one-second steps passed QC. Thirty evoked spikes in 14 donors. Each mouse contributes one mean per endpoint. Timing averages only commands with recorded spikes. Totals and silent misses are unweighted. An earlier fit used the first objective. Joint fits used the new objective. Wide LTS relaxes the physiological box.</p>
 <div class="scroll"><table aria-label="Primary results"><thead><tr><th>Population model</th><th>mV error</th><th>Count error</th><th>F1</th><th>F1 − shift</th><th>Spikes</th><th>Silent misses</th></tr></thead><tbody>@@TABLE@@</tbody></table></div>
 <figure><div class="scroll">@@TIMING@@</div><figcaption><b>Figure 2.</b> Active F1 at ±5 ms and the mean of 19 circular shifts. Lines are 95% donor bootstrap intervals for unshifted F1. The absolute 0.50 criterion lies beyond the displayed scale. <a href="@@SOURCE@@result.json">Donor results</a> · <a href="@@SOURCE@@signals.json.gz">Raw scoring inputs</a></figcaption></figure>
 <h3>Timing, count and voltage</h3>
 <p>Restricted active F1 was 0.118 [0.075, 0.163]. Changing tolerance to ±1 or ±10 ms yielded 0.027 and 0.203. The paired difference from shifted predictions was −0.012 [−0.032, 0.007]. The data do not resolve a timing advantage. Count MAE was 11.92 [8.61, 15.65] and voltage RMSE was 15.45 [13.88, 17.04] mV. A silent prediction on an active recording earns zero F1.</p>
-<p>Against joint LIF the restricted model gained 0.030 F1 [0.004, 0.056] but lost 6.53 mV [4.88, 7.92] on voltage. Its F1 gains exceeded 0.05 on 5/14 donors against LIF, 5/14 against wide LTS and 2/14 against earlier restricted LTS. The exact one-sided tails were 0.910, 0.910 and 0.999. All missed the required 11 wins. Direction alone cannot satisfy the registered margin.</p>
-<h3>Generalization to fluctuating drive remains unresolved</h3>
-<p>All 16 Noise 2 windows passed QC. Only one contained spikes, six in total. The restricted model emitted 32 and had RMSE 8.52 mV [6.14, 11.38] and count MAE 1.63. The minimum of eight active donors was missed. We withhold a noise timing interpretation and retain the original windows.</p>
+<p>Against joint LIF the restricted model gained 0.030 F1 [0.004, 0.056] but lost 6.53 mV [4.88, 7.92] on voltage. Its F1 gains exceeded 0.05 on 5/14 donors against LIF, 5/14 against wide LTS and 2/14 against earlier restricted LTS. The exact one-sided tails were 0.910, 0.910 and 0.999. Eleven wins were required.</p>
 </article>
 <article id="bound">
 <header><span>NeuroGraph · Failure analysis</span><span>3/4</span></header>
@@ -82,7 +82,7 @@ nav,#inspect{display:none}.scroll{overflow:visible}.refs{font-size:9.5pt}.findin
 <h2>What was measured and what was verified</h2>
 <h3>Sampling and measurement</h3>
 <p>We used mouse Sst-IRES-Cre positive cells from the Allen Cell Types Database. From the hashed roster, ranks 1–8 supplied training, 9–12 validation, and 29–44 testing. Ranks 13–28 and six earlier donors were excluded. We used the smallest specimen ID per mouse. One step per eligible band and the first Noise 2 sweep were chosen before voltage QC. No test donor or selected sweep was excluded. Experimenter-selected stimuli may carry information about excitability.</p>
-<p>IVSCC 1.0 recordings were in SI units at 50 or 200 kHz. We converted to mV and pA, aligned command onset without lag search, and subtracted the preceding 100 ms voltage median. Unmasked 1 ms means include action potentials. Native samples are left-aligned, model states right-aligned within 0.1 ms. Recorded events cross −20 mV upward with 2 ms dead time. Models report grid-edge resets. These definitions differ. F1 uses one-to-one matches. Shifting predictions by multiples of 50 ms through 950 ms preserves counts but does not provide a formal null distribution.</p>
+<p>IVSCC 1.0 recordings were in SI units at 50 or 200 kHz. We converted to mV and pA, aligned command onset without lag search, and subtracted the preceding 100 ms voltage median. Unmasked 1 ms means include action potentials. Native samples are left-aligned, model states right-aligned within 0.1 ms. Recorded events cross −20 mV upward with 2 ms dead time. Models report grid-edge resets. These definitions differ. F1 is twice the number of one-to-one matches within ±5 ms divided by the combined spike count. Shifting predictions by multiples of 50 ms through 950 ms preserves counts but does not provide a formal null distribution.</p>
 <h3>Selection and decision</h3>
 <p>Each five-parameter fit used 96 initial proposals and 32 adaptive proposals, then eight validation candidates. Identical budgets allow different adaptive centers. The joint objective was RMSE + absolute count error + 10(1 − F1). Both-silent F1 equals one during fitting. Four LIF training commands incurred the failure penalty. No selected model failed. We measured 3,960 traces per arm in 7.04 s for restricted LTS, 2.61 s for LIF and 7.66 s for wide LTS including transport and scoring. These are single CPU timings.</p>
 <p>Success required the sign tests at 0.05 and mean F1 gains above 0.05 against all three comparators, active F1 ≥0.50, excess ≥0.10, count MAE ≤5, RMSE ≤12 mV and ≤1 mV worse than each comparator, with complete predictions. Intervals resample whole donors 10,000 times with seed 7331, conditional on one optimizer seed. No equivalence claim follows from failure.</p>

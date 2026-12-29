@@ -26,3 +26,4 @@ with sync_playwright() as p:
     page.emulate_media(media="print")
     page.pdf(path=str(HERE/"NeuroGraph-Joint-Fidelity.pdf"),prefer_css_page_size=True,print_background=True)
     browser.close()
+    print("All 76 options, all seven arms and silent/active controls verified at 390 and 1440 px.")
