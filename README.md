@@ -10,6 +10,10 @@ A model of a small piece of cortex that you can watch, disturb and measure in th
 
 **A stronger stimulus made timing measurable. The model still failed.** Eight of ten fresh mice had repeat Noise 2 sweeps. All eight fired on both presentations. Timing F1 was 0.741 between repeats and 0.144 for the restricted model, versus 0.138 after shifting its spikes. The model emitted 192 spikes against 480 recorded. One of ten criteria passed. Run `bash research/transfer/check.sh` offline. [Research readiness](RESEARCH_STATE.md) is 9/10. Independent human replication is outstanding.
 
+[![Donor spike atlas: all eight paired Noise 2 responses and their model predictions. Recordings agree much more closely with repeats, F1 .741 versus model .144.](research/transfer/spike-atlas.svg)](research/transfer/spike-atlas.svg)
+
+The atlas shows every donor, not a selected good trace. Each model raster is drawn once because paired drives produced identical predictions; the totals count both windows. [Figure source](research/transfer/spike-atlas.mjs) · `node research/transfer/spike-atlas.mjs --check` reconstructs it from the frozen result and event payload.
+
 **NG-Allen-2 · One current, many responses** · [Paper](research/fidelity/NeuroGraph-Joint-Fidelity.pdf) · [Offline dashboard](public/fidelity.html) · [Reproduce](research/fidelity/README.md) · [Claims](CLAIMS_LEDGER.md)
 
 **The spike-aware fit failed on 16 fresh mouse donors.** Its active timing F1 was 0.118 versus 0.130 after shifting spike times. Voltage RMSE was 15.45 mV. A post hoc check found a limit of the input itself. Identical 150 pA commands elicited 0 to 60 recorded spikes. Across all 60 steps, no deterministic model starting from a common state with only this current could achieve mean absolute count error below 125/12 spikes under the specified donor weighting (about 10.42). The registered target was five.
