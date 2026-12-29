@@ -1,0 +1,44 @@
+{
+  "donors": 8,
+  "native_windows": 16,
+  "predictions": 64,
+  "criteria_passed": 1,
+  "joint": false,
+  "post_hoc": {
+    "unique_commands": 7,
+    "counts_by_identical_input": [
+      [
+        16,
+        16
+      ],
+      [
+        99,
+        94
+      ],
+      [
+        15,
+        15
+      ],
+      [
+        53,
+        54,
+        17,
+        19
+      ],
+      [
+        10,
+        9
+      ],
+      [
+        26,
+        29
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "min_sum_absolute_error": 80.0,
+    "count_mae_floor": 5.0
+  }
+}

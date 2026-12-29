@@ -2,6 +2,9 @@
 
 | Claim | Status and boundary | Evidence |
 |---|---|---|
+| A different stimulus provided enough active repeats to evaluate timing | Supported at the registered minimum. Eight mice with two active windows each. Two missing Noise 2 protocols. No substitutions. | [Protocol](research/transfer/PROTOCOL.md) · [Manifest](research/transfer/signals.json.gz) |
+| Joint restricted LTS predicted those repeated responses adequately | Failed 9/10 criteria. F1 0.144, shifted 0.138, repeat 0.741. F1 minus shift interval includes zero. No population superiority. | [All scores](research/transfer/result.json) · [Reconstruction](research/transfer/check.json) |
+| A researcher independently replicated the original two studies | Pending. Automated checks and a prepared form cannot establish independence. | [Kit](research/replication/README.md) · [Blank report](research/replication/REPORT.md) |
 | The production circuit meets its specified Brian2 checks | Supported for ten paired seeds and the stated tolerances. Maximum mean rate gap 0.105 Hz, cell correlation 0.999662. Individual spikes may diverge. | [Network rerun](https://github.com/rvsin8/neurograph/actions/runs/52411455852) · [numbers](research/results/network.json) |
 | NEST and NEURON validate the full circuit | Unsupported. Passive exact leak and backward Euler agree to 4.97×10⁻¹⁴ and 2.84×10⁻¹⁴ mV respectively. NEST also matched 32 events in a separate delta-jump triplet. | [Rerun](https://github.com/rvsin8/neurograph/actions/runs/52411455757) · [timing](research/results/timing.json) · [passive](research/results/passive.json) |
 | The synthetic S1 model reproduces physiology broadly | Unsupported. 18/56 agreed, six additional effects had the right sign only. One of nine designated blind checks agreed. These are heterogeneous checks, not independent observations. | [Original comparisons](docs/validation/recordings.json) · [independent tally](research/fidelity/archive.json) |

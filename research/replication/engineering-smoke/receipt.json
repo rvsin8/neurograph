@@ -1,0 +1,85 @@
+{
+  "environment": {
+    "h5py": "3.16.0",
+    "hdf5": "2.0.0",
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "node": "v24.24.0",
+    "numpy": "2.5.5",
+    "python": "3.12.16",
+    "system": "Linux"
+  },
+  "finished_utc": "2026-12-29T00:37:53+00:00",
+  "fitting": "not performed",
+  "frozen_commit": "5287ee0fa3f7949df34c42ebfff9d1b2e30dd51a",
+  "human_review": "unassessed",
+  "log_sha256": "ce4a4f7a306840dd7e95da8704a643556bf45c9ace5cab444c932412e8974027",
+  "native": "not requested",
+  "replayed": {
+    "NG-Allen-1": {
+      "commands": 63,
+      "gates": {
+        "complete": true,
+        "controls": true,
+        "lif": false,
+        "nominal": true,
+        "wide": false
+      },
+      "n": 16,
+      "superiority": false
+    },
+    "NG-Allen-2": {
+      "active": 14,
+      "commands": 60,
+      "gates": {
+        "active": false,
+        "count": false,
+        "excess": false,
+        "lif_timing": false,
+        "lif_voltage": false,
+        "old_constrained_timing": false,
+        "old_constrained_voltage": false,
+        "voltage": false,
+        "wide_timing": false,
+        "wide_voltage": false
+      },
+      "n": 16,
+      "passed": false
+    },
+    "noise_2_active_donors": 1,
+    "retrospective_count_mae_floor": "125/12"
+  },
+  "runner_sha256": "cbaad1de8ace1f525247ad0140c78290dbb3e1b1717f85926ba27c3faf417c01",
+  "runtime": "alternate",
+  "source": {
+    "config": "archive",
+    "files": 411,
+    "manifest_sha256": "a8da7ae649bf5492273eb76fcbf2c9ea0b4df679c3b6a8bde4f45c63470eb8c7"
+  },
+  "stages": [
+    {
+      "command": [
+        "bash",
+        "research/pilot/reproduce.sh",
+        "check"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-12-29T00:37:28+00:00",
+      "started_utc": "2026-12-29T00:37:22+00:00",
+      "verified": true
+    },
+    {
+      "command": [
+        "bash",
+        "research/fidelity/reproduce.sh",
+        "check"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-12-29T00:37:53+00:00",
+      "started_utc": "2026-12-29T00:37:28+00:00",
+      "verified": true
+    }
+  ],
+  "started_utc": "2026-12-29T00:37:22+00:00",
+  "status": "MATCH"
+}

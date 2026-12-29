@@ -1,5 +1,7 @@
 # Closed hypotheses
 
+- **NG-Allen-3.** Timing was measurable on a stronger fluctuating stimulus. The model missed four active windows entirely. Count MAE was 18.75 versus 1.50 between repeats. The post hoc deterministic count floor equaled the target of five. Only the voltage allowance against the earlier restricted fit passed. The new cohort cannot isolate the effect of amplitude. [Evidence and limits](research/transfer/README.md).
+
 - **Original circuit.** Only 18/56 physiology comparisons agreed. The original 0.197 mV numerical mismatch was traced to nominal versus jittered parameters. Keep that failure and the separate correction in [the numerical record](SIMULATOR_COMPARISON.md). The direct-projection and fitted-gain limitations remain in [the experiment log](EXPERIMENT_LOG.md).
 - **NG-Allen-1.** The restricted fit failed against fitted LIF and wide LTS. The voltage-weighted winner missed most recorded spikes. Keep the original donors closed and Noise 1 silent windows intact. [Record](research/pilot/README.md).
 - **NG-Allen-2.** The joint fit lost 0.023 active F1 on average versus earlier restricted LTS, with donor interval [−0.049, 0.004]. It increased RMSE by 1.02 mV. The proposed >0.05 timing improvement did not hold against any primary comparator. At 150 pA, three mice were silent and another emitted 60 spikes. All received a predicted ten. The largest step error includes specimen 329322109 sweep 42, with 106 observed versus 18 predicted. All signals remain in [the evaluation archive](research/fidelity/signals.json.gz).

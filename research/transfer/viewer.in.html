@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same current, two recordings · NeuroGraph</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#17343d;background:#edf1ef;font:17px/1.5 Arial,sans-serif}
+main{max-width:910px;margin:24px auto;background:white;padding:clamp(18px,5vw,46px)}
+header,nav,.row,.controls{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+header{border-bottom:2px solid #176659;padding-bottom:10px;font-weight:bold;color:#176659}
+h1,h2{font-family:Georgia,serif;line-height:1.1;letter-spacing:-.02em}h1{font-size:clamp(34px,6vw,54px);margin:.55em 0 .2em}h2{font-size:28px;margin:1em 0 .4em}
+a{color:#07685e;text-underline-offset:3px}small,nav{font-size:.9em}p{margin:.65em 0 1em}
+.finding{border-left:4px solid #b54728;background:#fff4ed;padding:12px 16px}
+section{padding:15px;background:#edf5f2}label{flex:1;min-width:min(100%,225px)}
+select{display:block;font:inherit;padding:10px;background:white;color:#17343d;border:1px solid #819e99;width:100%;border-radius:6px}
+.controls{margin-bottom:16px}.row{font-size:.94em;font-variant-numeric:tabular-nums}svg{width:100%;display:block;margin:6px 0 9px;background:white}
+.axis{display:flex;justify-content:space-between;font-size:.8em;color:#35565c}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92em;font-variant-numeric:tabular-nums}
+td,th{text-align:right;white-space:nowrap;border-bottom:1px solid #cbd9d4;padding:8px}td:first-child,th:first-child{text-align:left}
+th{background:#ebf3ef}nav{justify-content:flex-start}#metrics{font-weight:bold}
+@media(max-width:600px){main{margin:0}.controls{display:block}label{display:block;margin:8px 0}header{font-size:14px}}
+</style></head><body><main>
+<header><span>NeuroGraph · NG-Allen-3</span><span>28 December 2026</span></header>
+<h1>Same current, two recordings</h1>
+<p>How often did a neuron fire at the same moment twice? On eight new mice, the two recorded responses agreed much more closely with each other than with the model.</p>
+<p class="finding"><strong>The joint prediction test failed.</strong> The restricted model produced @@PRED@@ spikes against @@REAL@@ recorded. Timing F1 was @@SCORE@@ for the model and @@REPEAT@@ between repeats. Only @@GATES@@ of 10 criteria passed.</p>
+<section><div class="controls"><label>Mouse donor<select id="mouse">@@OPTIONS@@</select></label>
+<label>Frozen model<select id="arm">@@ARMS@@</select></label></div>
+<div id="info"></div><div id="events"></div>
+<div class="axis"><span>0 ms</span><span>250</span><span>500</span><span>750</span><span>1,000 ms</span></div>
+<div aria-live="polite"><p id="metrics"></p></div>
+<small>Each tick marks a spike. Both recordings used the identical processed command. The deterministic model produced the same prediction twice. F1 uses one-to-one matches within ±5 ms and averages the two model comparisons.</small>
+</section>
+<p><b>Inspect ranks 50 and 51.</b> Their processed currents were identical across all four sweeps. One mouse fired 53 and 54 times. The other fired 17 and 19 times. The restricted model predicted 13 each time.</p>
+<nav><a href="@@SOURCE@@signals.json.gz">Recorded signals and source hashes</a><a href="@@SOURCE@@result.json">Predicted events and scores</a></nav>
+<h2>Four frozen models</h2>
+<div class="scroll"><table><thead><tr><th>Model</th><th>Spikes</th><th>F1</th><th>Shifted F1</th><th>Count MAE</th><th>RMSE (mV)</th></tr></thead><tbody>@@TABLE@@</tbody></table></div>
+<p>For the restricted model the mean F1 difference from circular shifts was @@DELTA@@ (95% donor bootstrap interval). No clear timing advantage emerged. The repeat comparison describes consistency under identical input. It is not an accuracy ceiling.</p>
+<p>Ten unused mice were prespecified. Two had no Noise 2 sweeps. All eight others fired on both presentations. We scored the first second of the third, strongest epoch. Each mouse counted once. No model was adjusted on these data.</p>
+<nav><a href="@@SOURCE@@PROTOCOL.md">Protocol</a><a href="@@SOURCE@@roster.json">Roster</a><a href="@@SOURCE@@native.json">Native checks</a><a href="@@SOURCE@@result.json">Donor intervals</a></nav>
+<p><small>Mouse electrophysiology from the <a href="https://celltypes.brain-map.org/">Allen Cell Types Database</a>, Allen Institute for Brain Science. <a href="https://alleninstitute.org/legal/terms-of-use">Terms of use</a>. No human, disease or GPU inference.</small></p>
+</main><script>
+const pairs=@@PAIRS@@;
+const el=id=>document.getElementById(id);
+function draw(){
+ const r=pairs[+el('mouse').value],arm=el('arm').value,m=r.metrics[arm];
+ el('info').textContent='Specimen '+r.specimen+' · '+r.current+' pA mean over the third epoch';
+ el('events').innerHTML=[...r.events,r.model[arm]].map((ts,i)=>{
+   const label=i===2?'Prediction':'Recording '+(i+1)+' · Sweep '+r.sweeps[i];
+   const grid=[250,500,750].map(t=>'M'+t+' 0v44').join('');
+   const marks=ts.map(t=>'M'+t+' 4v36').join('');
+   return '<div class="row"><span>'+label+'</span><strong>'+ts.length+' spikes</strong></div>'+
+      '<svg role="img" aria-label="'+label+', '+ts.length+' spikes" viewBox="0 0 1000 44" preserveAspectRatio="none" height="38"><path stroke="#b7cdca" d="'+grid+'"/>'+
+      '<path stroke="'+(i===2?'#b54420':'#166558')+'" stroke-width="1.7" vector-effect="non-scaling-stroke" d="'+marks+'"/></svg>';
+ }).join('');
+ el('metrics').textContent='Repeat F1 '+r.repeat.toFixed(3)+' · Model F1 '+m.active.toFixed(3)+' · Voltage RMSE '+m.rmse.toFixed(2)+' mV';
+}
+el('mouse').onchange=el('arm').onchange=draw;draw();
+</script></body></html>
