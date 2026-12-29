@@ -1,0 +1,26 @@
+name: Recover frozen development signals
+on:
+  push:
+    branches: [review/spike-calibration]
+    paths: [research/calibration/INPUTS.md]
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.14'
+      - run: python -m pip install --only-binary=:all: numpy==2.5.5 h5py==3.16.0
+      - name: Recover 45 development sweeps from the Allen Cell Types Database
+        run: |
+          set -euo pipefail
+          python -u research/fidelity/development_cache.py "$RUNNER_TEMP/nwb" "$RUNNER_TEMP/development.json.gz"
+          echo "Allen Institute for Brain Science, noncommercial research. See research/fidelity/NOTICE.md"
+          sha256sum "$RUNNER_TEMP/development.json.gz"
+          base64 -w 2048 "$RUNNER_TEMP/development.json.gz" | sed 's/^/DEVELOPMENT_GZIP /'
