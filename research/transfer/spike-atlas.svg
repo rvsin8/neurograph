@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1238" viewBox="0 0 1240 1238" role="img" aria-labelledby="title desc"><title id="title">NeuroGraph donor spike atlas</title><desc id="desc">Eight donor pairs with recorded spike timing from the same processed current and the restricted model prediction. Recording-to-repeat mean F1 0.741; model-to-recording mean F1 0.144. 480 measured spikes and 192 predicted across 16 windows. All eight donor pairs displayed; the preregistered joint test failed.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0" y="0" width="1240" height="1238" fill="#101a21" />
+<rect x="42" y="33" width="6" height="23" fill="#dce9e9" />
+<text x="63" y="53" font-size="17" fill="#f1f2e9" font-weight="700" letter-spacing="1">NEUROGRAPH  /  NG-ALLEN-3</text>
+<text x="1198" y="53" font-size="16" fill="#b2c1c7" text-anchor="end">8 DONORS  •  16 ACTIVE WINDOWS</text>
+<path d="M42 72L1198 72" stroke="#f1f2e9" fill="none" />
+<text x="42" y="130" font-size="44" fill="#f1f2e9" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700">Repeatable firing. Unreliable prediction.</text>
+<text x="42" y="164" font-size="18" fill="#b2c1c7" >The identical processed Noise 2 stimulus produced much closer agreement between recordings than with the model.</text>
+<text x="42" y="220" font-size="43" fill="#dce9e9" font-family="DejaVu Sans Mono,monospace" font-weight="700">0.741</text>
+<text x="196" y="207" font-size="16" fill="#dce9e9" font-weight="700">RECORDING vs REPEAT</text>
+<text x="196" y="230" font-size="17" fill="#b2c1c7" >95% CI [0.592, 0.884]</text>
+<path d="M534 188L534 234" stroke="#41525c" fill="none" />
+<text x="562" y="220" font-size="43" fill="#f1ac64" font-family="DejaVu Sans Mono,monospace" font-weight="700">0.144</text>
+<text x="723" y="207" font-size="16" fill="#f1ac64" font-weight="700">MODEL vs RECORDING</text>
+<text x="723" y="230" font-size="17" fill="#b2c1c7" >95% CI [0.056, 0.255]</text>
+<text x="1198" y="212" font-size="15" fill="#b2c1c7" font-weight="700" text-anchor="end">JOINT TEST</text>
+<text x="1198" y="235" font-size="22" fill="#f1ac64" font-weight="700" text-anchor="end">FAILED</text>
+<path d="M42 253L1198 253" stroke="#f1f2e9" fill="none" />
+<text x="42" y="281" font-size="15" fill="#b2c1c7" font-weight="700" letter-spacing=".5">DONOR / COMMAND</text>
+<text x="268" y="280" font-size="15" fill="#b2c1c7" font-weight="700" letter-spacing=".5">FIRST SECOND OF THIRD EPOCH  /  SPIKE EVENTS</text>
+<text x="942" y="280" font-size="15" fill="#b2c1c7" font-weight="700" text-anchor="end">COUNT</text>
+<text x="1055" y="280" font-size="14" fill="#dce9e9" font-weight="700" text-anchor="end">REPEAT F1</text>
+<text x="1198" y="280" font-size="14" fill="#f1ac64" font-weight="700" text-anchor="end">MODEL F1</text>
+<text x="52" y="327" font-size="23" fill="#f1f2e9" font-weight="700">#45</text>
+<text x="52" y="350" font-size="15" fill="#b2c1c7" >105 pA mean</text>
+<text x="250" y="322" font-size="15" fill="#dce9e9" text-anchor="end" >Sweep 43</text>
+<path d="M268 307L268 325" stroke="#41525c" fill="none" />
+<path d="M422 307L422 325" stroke="#41525c" fill="none" />
+<path d="M576 307L576 325" stroke="#41525c" fill="none" />
+<path d="M730 307L730 325" stroke="#41525c" fill="none" />
+<path d="M884 307L884 325" stroke="#41525c" fill="none" />
+<path d="M268 323L884 323" stroke="#41525c" fill="none" />
+<path d="M304.208 309v14M330.068 309v14M380.814 309v14M412.649 309v14M436.193 309v14M448.032 309v14M472.623 309v14M491.509 309v14M544.769 309v14M565.417 309v14M585.659 309v14M607.170 309v14M653.012 309v14M748.468 309v14M795.284 309v14M848.937 309v14" stroke="#dce9e9" stroke-width="1.35" fill="none"/>
+<text x="942" y="321" font-size="16" fill="#dce9e9" font-variant-numeric="tabular-nums" text-anchor="end">16</text>
+<text x="250" y="345" font-size="15" fill="#8cc4df" text-anchor="end" >Sweep 45</text>
+<path d="M268 330L268 348" stroke="#41525c" fill="none" />
+<path d="M422 330L422 348" stroke="#41525c" fill="none" />
+<path d="M576 330L576 348" stroke="#41525c" fill="none" />
+<path d="M730 330L730 348" stroke="#41525c" fill="none" />
+<path d="M884 330L884 348" stroke="#41525c" fill="none" />
+<path d="M268 346L884 346" stroke="#41525c" fill="none" />
+<path d="M300.870 332v14M329.612 332v14M386.358 332v14M415.520 332v14M438.275 332v14M450.053 332v14M480.471 332v14M502.782 332v14M545.249 332v14M564.813 332v14M585.659 332v14M607.157 332v14M654.503 332v14M750.550 332v14M797.107 332v14M848.334 332v14" stroke="#8cc4df" stroke-width="1.35" fill="none"/>
+<text x="942" y="344" font-size="16" fill="#8cc4df" font-variant-numeric="tabular-nums" text-anchor="end">16</text>
+<text x="250" y="368" font-size="15" fill="#f1ac64" text-anchor="end" font-weight="700">LTS model</text>
+<path d="M268 353L268 371" stroke="#41525c" fill="none" />
+<path d="M422 353L422 371" stroke="#41525c" fill="none" />
+<path d="M576 353L576 371" stroke="#41525c" fill="none" />
+<path d="M730 353L730 371" stroke="#41525c" fill="none" />
+<path d="M884 353L884 371" stroke="#41525c" fill="none" />
+<path d="M268 369L884 369" stroke="#41525c" fill="none" />
+<path d="M345.000 355v14M445.408 355v14M522.778 355v14M594.172 355v14M681.767 355v14M784.947 355v14M881.967 355v14" stroke="#f1ac64" stroke-width="2" fill="none"/>
+<text x="942" y="367" font-size="16" fill="#f1ac64" font-variant-numeric="tabular-nums" text-anchor="end">7</text>
+<text x="1055" y="345" font-size="20" fill="#dce9e9" font-weight="700" text-anchor="end">0.750</text>
+<text x="1198" y="345" font-size="20" fill="#f1ac64" font-weight="700" text-anchor="end">0.043</text>
+<path d="M42 386L1198 386" stroke="#41525c" fill="none" />
+<text x="52" y="418" font-size="23" fill="#f1f2e9" font-weight="700">#48</text>
+<text x="52" y="441" font-size="15" fill="#b2c1c7" >465 pA mean</text>
+<text x="250" y="413" font-size="15" fill="#dce9e9" text-anchor="end" >Sweep 61</text>
+<path d="M268 398L268 416" stroke="#41525c" fill="none" />
+<path d="M422 398L422 416" stroke="#41525c" fill="none" />
+<path d="M576 398L576 416" stroke="#41525c" fill="none" />
+<path d="M730 398L730 416" stroke="#41525c" fill="none" />
+<path d="M884 398L884 416" stroke="#41525c" fill="none" />
+<path d="M268 414L884 414" stroke="#41525c" fill="none" />
+<path d="M270.248 400v14M280.055 400v14M287.632 400v14M299.049 400v14M305.671 400v14M311.788 400v14M315.912 400v14M321.250 400v14M331.038 400v14M336.277 400v14M370.515 400v14M386.275 400v14M393.599 400v14M398.946 400v14M405.054 400v14M409.735 400v14M413.706 400v14M423.808 400v14M427.800 400v14M432.078 400v14M436.097 400v14M440.194 400v14M443.375 400v14M446.415 400v14M449.809 400v14M453.909 400v14M461.535 400v14M465.868 400v14M470.698 400v14M478.484 400v14M481.823 400v14M485.670 400v14M489.150 400v14M494.463 400v14M498.513 400v14M503.050 400v14M507.858 400v14M511.816 400v14M522.965 400v14M543.192 400v14M547.313 400v14M551.234 400v14M556.026 400v14M559.895 400v14M563.471 400v14M567.376 400v14M570.690 400v14M573.955 400v14M577.725 400v14M582.982 400v14M586.574 400v14M592.481 400v14M595.940 400v14M600.572 400v14M603.976 400v14M607.447 400v14M610.715 400v14M633.202 400v14M637.973 400v14M642.192 400v14M648.700 400v14M652.698 400v14M656.490 400v14M661.584 400v14M665.200 400v14M670.510 400v14M675.826 400v14M681.585 400v14M691.214 400v14M695.834 400v14M702.837 400v14M710.365 400v14M718.989 400v14M725.272 400v14M730.092 400v14M741.455 400v14M746.075 400v14M750.122 400v14M755.324 400v14M768.700 400v14M772.498 400v14M777.170 400v14M781.750 400v14M787.152 400v14M793.925 400v14M797.547 400v14M801.130 400v14M805.617 400v14M812.544 400v14M821.858 400v14M832.047 400v14M844.545 400v14M851.297 400v14M857.441 400v14M863.931 400v14M869.795 400v14M873.984 400v14M879.978 400v14M883.627 400v14" stroke="#dce9e9" stroke-width="1.35" fill="none"/>
+<text x="942" y="412" font-size="16" fill="#dce9e9" font-variant-numeric="tabular-nums" text-anchor="end">99</text>
+<text x="250" y="436" font-size="15" fill="#8cc4df" text-anchor="end" >Sweep 63</text>
+<path d="M268 421L268 439" stroke="#41525c" fill="none" />
+<path d="M422 421L422 439" stroke="#41525c" fill="none" />
+<path d="M576 421L576 439" stroke="#41525c" fill="none" />
+<path d="M730 421L730 439" stroke="#41525c" fill="none" />
+<path d="M884 421L884 439" stroke="#41525c" fill="none" />
+<path d="M268 437L884 437" stroke="#41525c" fill="none" />
+<path d="M270.085 423v14M274.259 423v14M280.255 423v14M288.377 423v14M294.719 423v14M299.234 423v14M305.862 423v14M311.908 423v14M316.020 423v14M370.296 423v14M386.977 423v14M393.612 423v14M398.786 423v14M404.795 423v14M409.055 423v14M413.034 423v14M424.590 423v14M428.665 423v14M432.490 423v14M436.658 423v14M440.594 423v14M443.677 423v14M446.779 423v14M450.250 423v14M454.149 423v14M461.483 423v14M465.440 423v14M469.922 423v14M475.007 423v14M479.390 423v14M482.768 423v14M486.554 423v14M490.160 423v14M495.051 423v14M498.911 423v14M503.367 423v14M508.215 423v14M512.115 423v14M522.676 423v14M528.137 423v14M534.137 423v14M541.439 423v14M545.024 423v14M549.373 423v14M553.143 423v14M557.388 423v14M561.225 423v14M564.656 423v14M568.549 423v14M571.620 423v14M575.073 423v14M580.158 423v14M584.202 423v14M587.692 423v14M592.977 423v14M596.371 423v14M600.689 423v14M604.065 423v14M607.459 423v14M610.736 423v14M632.804 423v14M637.387 423v14M641.589 423v14M648.790 423v14M652.741 423v14M656.557 423v14M661.227 423v14M664.750 423v14M669.253 423v14M675.342 423v14M681.050 423v14M691.395 423v14M695.566 423v14M702.979 423v14M710.273 423v14M718.921 423v14M725.848 423v14M730.604 423v14M741.347 423v14M745.945 423v14M749.721 423v14M755.087 423v14M768.623 423v14M772.624 423v14M777.281 423v14M781.596 423v14M787.035 423v14M793.818 423v14M797.424 423v14M800.997 423v14M805.522 423v14M812.335 423v14M821.778 423v14M882.066 423v14" stroke="#8cc4df" stroke-width="1.35" fill="none"/>
+<text x="942" y="435" font-size="16" fill="#8cc4df" font-variant-numeric="tabular-nums" text-anchor="end">94</text>
+<text x="250" y="459" font-size="15" fill="#f1ac64" text-anchor="end" font-weight="700">LTS model</text>
+<path d="M268 444L268 462" stroke="#41525c" fill="none" />
+<path d="M422 444L422 462" stroke="#41525c" fill="none" />
+<path d="M576 444L576 462" stroke="#41525c" fill="none" />
+<path d="M730 444L730 462" stroke="#41525c" fill="none" />
+<path d="M884 444L884 462" stroke="#41525c" fill="none" />
+<path d="M268 460L884 460" stroke="#41525c" fill="none" />
+<path d="M283.585 446v14M302.619 446v14M318.697 446v14M336.930 446v14M357.074 446v14M378.018 446v14M397.052 446v14M412.144 446v14M426.743 446v14M439.433 446v14M449.227 446v14M460.931 446v14M473.559 446v14M486.495 446v14M498.076 446v14M510.581 446v14M524.872 446v14M541.381 446v14M553.701 446v14M565.651 446v14M575.877 446v14M587.704 446v14M599.778 446v14M610.126 446v14M624.110 446v14M641.727 446v14M655.772 446v14M667.846 446v14M681.952 446v14M699.754 446v14M718.111 446v14M733.942 446v14M750.944 446v14M767.330 446v14M780.635 446v14M796.343 446v14M807.924 446v14M822.954 446v14M839.032 446v14M853.200 446v14M868.723 446v14M882.645 446v14" stroke="#f1ac64" stroke-width="2" fill="none"/>
+<text x="942" y="458" font-size="16" fill="#f1ac64" font-variant-numeric="tabular-nums" text-anchor="end">42</text>
+<text x="1055" y="436" font-size="20" fill="#dce9e9" font-weight="700" text-anchor="end">0.912</text>
+<text x="1198" y="436" font-size="20" fill="#f1ac64" font-weight="700" text-anchor="end">0.476</text>
+<path d="M42 477L1198 477" stroke="#41525c" fill="none" />
+<text x="52" y="509" font-size="23" fill="#f1f2e9" font-weight="700">#49</text>
+<text x="52" y="532" font-size="15" fill="#b2c1c7" >60 pA mean</text>
+<text x="250" y="504" font-size="15" fill="#dce9e9" text-anchor="end" >Sweep 42</text>
+<path d="M268 489L268 507" stroke="#41525c" fill="none" />
+<path d="M422 489L422 507" stroke="#41525c" fill="none" />
+<path d="M576 489L576 507" stroke="#41525c" fill="none" />
+<path d="M730 489L730 507" stroke="#41525c" fill="none" />
+<path d="M884 489L884 507" stroke="#41525c" fill="none" />
+<path d="M268 505L884 505" stroke="#41525c" fill="none" />
+<path d="M313.415 491v14M370.854 491v14M408.882 491v14M432.361 491v14M446.123 491v14M481.971 491v14M544.174 491v14M564.105 491v14M586.721 491v14M606.095 491v14M649.535 491v14M745.822 491v14M780.284 491v14M823.515 491v14M883.230 491v14" stroke="#dce9e9" stroke-width="1.35" fill="none"/>
+<text x="942" y="503" font-size="16" fill="#dce9e9" font-variant-numeric="tabular-nums" text-anchor="end">15</text>
+<text x="250" y="527" font-size="15" fill="#8cc4df" text-anchor="end" >Sweep 44</text>
+<path d="M268 512L268 530" stroke="#41525c" fill="none" />
+<path d="M422 512L422 530" stroke="#41525c" fill="none" />
+<path d="M576 512L576 530" stroke="#41525c" fill="none" />
+<path d="M730 512L730 530" stroke="#41525c" fill="none" />
+<path d="M884 512L884 530" stroke="#41525c" fill="none" />
+<path d="M268 528L884 528" stroke="#41525c" fill="none" />
+<path d="M329.600 514v14M398.241 514v14M426.811 514v14M443.831 514v14M481.478 514v14M512.167 514v14M545.055 514v14M566.329 514v14M597.526 514v14M650.832 514v14M743.882 514v14M774.192 514v14M802.790 514v14M845.072 514v14M881.782 514v14" stroke="#8cc4df" stroke-width="1.35" fill="none"/>
+<text x="942" y="526" font-size="16" fill="#8cc4df" font-variant-numeric="tabular-nums" text-anchor="end">15</text>
+<text x="250" y="550" font-size="15" fill="#f1ac64" text-anchor="end" font-weight="700">LTS model</text>
+<path d="M268 535L268 553" stroke="#41525c" fill="none" />
+<path d="M422 535L422 553" stroke="#41525c" fill="none" />
+<path d="M576 535L576 553" stroke="#41525c" fill="none" />
+<path d="M730 535L730 553" stroke="#41525c" fill="none" />
+<path d="M884 535L884 553" stroke="#41525c" fill="none" />
+<path d="M268 551L884 551" stroke="#41525c" fill="none" />
+<text x="276" y="549" font-size="13" fill="#b2c1c7" >no spikes</text>
+<text x="942" y="549" font-size="16" fill="#f1ac64" font-variant-numeric="tabular-nums" text-anchor="end">0</text>
+<text x="1055" y="527" font-size="20" fill="#dce9e9" font-weight="700" text-anchor="end">0.467</text>
+<text x="1198" y="527" font-size="20" fill="#f1ac64" font-weight="700" text-anchor="end">0.000</text>
+<path d="M42 568L1198 568" stroke="#41525c" fill="none" />
+<rect x="42" y="569" width="1156" height="89" fill="#20313a" />
+<rect x="42" y="570" width="4" height="89" fill="#dce9e9" />
+<text x="52" y="600" font-size="23" fill="#f1f2e9" font-weight="700">#50</text>
+<text x="52" y="623" font-size="15" fill="#b2c1c7" >180 pA mean</text>
+<text x="52" y="643" font-size="13" fill="#dce9e9" font-weight="700">same drive</text>
+<text x="250" y="595" font-size="15" fill="#dce9e9" text-anchor="end" >Sweep 45</text>
+<path d="M268 580L268 598" stroke="#41525c" fill="none" />
+<path d="M422 580L422 598" stroke="#41525c" fill="none" />
+<path d="M576 580L576 598" stroke="#41525c" fill="none" />
+<path d="M730 580L730 598" stroke="#41525c" fill="none" />
+<path d="M884 580L884 598" stroke="#41525c" fill="none" />
+<path d="M268 596L884 596" stroke="#41525c" fill="none" />
+<path d="M289.443 582v14M302.009 582v14M312.940 582v14M330.749 582v14M351.289 582v14M370.256 582v14M387.202 582v14M400.363 582v14M410.385 582v14M423.802 582v14M431.539 582v14M439.371 582v14M444.555 582v14M450.259 582v14M460.608 582v14M468.422 582v14M479.300 582v14M486.055 582v14M494.167 582v14M501.858 582v14M510.886 582v14M524.450 582v14M541.855 582v14M550.082 582v14M558.564 582v14M564.622 582v14M570.807 582v14M576.850 582v14M585.191 582v14M593.898 582v14M601.077 582v14M606.846 582v14M633.356 582v14M642.396 582v14M651.577 582v14M659.440 582v14M666.441 582v14M677.791 582v14M694.090 582v14M719.830 582v14M731.583 582v14M745.418 582v14M756.583 582v14M770.496 582v14M779.705 582v14M795.074 582v14M801.687 582v14M813.576 582v14M824.562 582v14M842.503 582v14M854.598 582v14M871.464 582v14M881.437 582v14" stroke="#dce9e9" stroke-width="1.35" fill="none"/>
+<text x="942" y="594" font-size="16" fill="#dce9e9" font-variant-numeric="tabular-nums" text-anchor="end">53</text>
+<text x="250" y="618" font-size="15" fill="#8cc4df" text-anchor="end" >Sweep 47</text>
+<path d="M268 603L268 621" stroke="#41525c" fill="none" />
+<path d="M422 603L422 621" stroke="#41525c" fill="none" />
+<path d="M576 603L576 621" stroke="#41525c" fill="none" />
+<path d="M730 603L730 621" stroke="#41525c" fill="none" />
+<path d="M884 603L884 621" stroke="#41525c" fill="none" />
+<path d="M268 619L884 619" stroke="#41525c" fill="none" />
+<path d="M287.543 605v14M300.657 605v14M312.537 605v14M330.536 605v14M351.653 605v14M370.364 605v14M386.081 605v14M399.645 605v14M410.391 605v14M422.869 605v14M431.021 605v14M439.300 605v14M444.666 605v14M450.182 605v14M461.723 605v14M470.510 605v14M479.691 605v14M486.320 605v14M496.410 605v14M504.966 605v14M512.691 605v14M524.983 605v14M542.222 605v14M549.860 605v14M557.526 605v14M563.779 605v14M570.182 605v14M575.704 605v14M584.014 605v14M593.066 605v14M600.575 605v14M606.507 605v14M632.509 605v14M640.883 605v14M650.755 605v14M658.821 605v14M665.206 605v14M676.359 605v14M693.443 605v14M719.907 605v14M730.477 605v14M745.415 605v14M755.789 605v14M770.484 605v14M779.129 605v14M794.806 605v14M801.123 605v14M813.520 605v14M825.862 605v14M842.620 605v14M854.216 605v14M866.318 605v14M875.903 605v14M883.661 605v14" stroke="#8cc4df" stroke-width="1.35" fill="none"/>
+<text x="942" y="617" font-size="16" fill="#8cc4df" font-variant-numeric="tabular-nums" text-anchor="end">54</text>
+<text x="250" y="641" font-size="15" fill="#f1ac64" text-anchor="end" font-weight="700">LTS model</text>
+<path d="M268 626L268 644" stroke="#41525c" fill="none" />
+<path d="M422 626L422 644" stroke="#41525c" fill="none" />
+<path d="M576 626L576 644" stroke="#41525c" fill="none" />
+<path d="M730 626L730 644" stroke="#41525c" fill="none" />
+<path d="M884 626L884 644" stroke="#41525c" fill="none" />
+<path d="M268 642L884 642" stroke="#41525c" fill="none" />
+<path d="M305.761 628v14M365.266 628v14M422.370 628v14M457.851 628v14M498.384 628v14M546.432 628v14M581.667 628v14M616.902 628v14M665.566 628v14M717.926 628v14M769.917 628v14M814.454 628v14M864.842 628v14" stroke="#f1ac64" stroke-width="2" fill="none"/>
+<text x="942" y="640" font-size="16" fill="#f1ac64" font-variant-numeric="tabular-nums" text-anchor="end">13</text>
+<text x="1055" y="618" font-size="20" fill="#dce9e9" font-weight="700" text-anchor="end">0.953</text>
+<text x="1198" y="618" font-size="20" fill="#f1ac64" font-weight="700" text-anchor="end">0.210</text>
+<path d="M42 659L1198 659" stroke="#41525c" fill="none" />
+<rect x="42" y="660" width="1156" height="89" fill="#20313a" />
+<rect x="42" y="661" width="4" height="89" fill="#dce9e9" />
+<text x="52" y="691" font-size="23" fill="#f1f2e9" font-weight="700">#51</text>
+<text x="52" y="714" font-size="15" fill="#b2c1c7" >180 pA mean</text>
+<text x="52" y="734" font-size="13" fill="#dce9e9" font-weight="700">same drive</text>
+<text x="250" y="686" font-size="15" fill="#dce9e9" text-anchor="end" >Sweep 46</text>
+<path d="M268 671L268 689" stroke="#41525c" fill="none" />
+<path d="M422 671L422 689" stroke="#41525c" fill="none" />
+<path d="M576 671L576 689" stroke="#41525c" fill="none" />
+<path d="M730 671L730 689" stroke="#41525c" fill="none" />
+<path d="M884 671L884 689" stroke="#41525c" fill="none" />
+<path d="M268 687L884 687" stroke="#41525c" fill="none" />
+<path d="M293.385 673v14M312.130 673v14M404.700 673v14M425.856 673v14M441.804 673v14M447.897 673v14M481.672 673v14M549.232 673v14M563.695 673v14M571.824 673v14M595.644 673v14M608.017 673v14M653.006 673v14M747.969 673v14M779.419 673v14M798.632 673v14M882.833 673v14" stroke="#dce9e9" stroke-width="1.35" fill="none"/>
+<text x="942" y="685" font-size="16" fill="#dce9e9" font-variant-numeric="tabular-nums" text-anchor="end">17</text>
+<text x="250" y="709" font-size="15" fill="#8cc4df" text-anchor="end" >Sweep 50</text>
+<path d="M268 694L268 712" stroke="#41525c" fill="none" />
+<path d="M422 694L422 712" stroke="#41525c" fill="none" />
+<path d="M576 694L576 712" stroke="#41525c" fill="none" />
+<path d="M730 694L730 712" stroke="#41525c" fill="none" />
+<path d="M884 694L884 712" stroke="#41525c" fill="none" />
+<path d="M268 710L884 710" stroke="#41525c" fill="none" />
+<path d="M292.572 696v14M307.122 696v14M326.341 696v14M400.640 696v14M415.242 696v14M433.048 696v14M442.642 696v14M450.305 696v14M481.342 696v14M546.096 696v14M562.232 696v14M571.035 696v14M588.739 696v14M603.763 696v14M654.161 696v14M748.277 696v14M775.575 696v14M797.997 696v14M882.115 696v14" stroke="#8cc4df" stroke-width="1.35" fill="none"/>
+<text x="942" y="708" font-size="16" fill="#8cc4df" font-variant-numeric="tabular-nums" text-anchor="end">19</text>
+<text x="250" y="732" font-size="15" fill="#f1ac64" text-anchor="end" font-weight="700">LTS model</text>
+<path d="M268 717L268 735" stroke="#41525c" fill="none" />
+<path d="M422 717L422 735" stroke="#41525c" fill="none" />
+<path d="M576 717L576 735" stroke="#41525c" fill="none" />
+<path d="M730 717L730 735" stroke="#41525c" fill="none" />
+<path d="M884 717L884 735" stroke="#41525c" fill="none" />
+<path d="M268 733L884 733" stroke="#41525c" fill="none" />
+<path d="M305.761 719v14M365.266 719v14M422.370 719v14M457.851 719v14M498.384 719v14M546.432 719v14M581.667 719v14M616.902 719v14M665.566 719v14M717.926 719v14M769.917 719v14M814.454 719v14M864.842 719v14" stroke="#f1ac64" stroke-width="2" fill="none"/>
+<text x="942" y="731" font-size="16" fill="#f1ac64" font-variant-numeric="tabular-nums" text-anchor="end">13</text>
+<text x="1055" y="709" font-size="20" fill="#dce9e9" font-weight="700" text-anchor="end">0.556</text>
+<text x="1198" y="709" font-size="20" fill="#f1ac64" font-weight="700" text-anchor="end">0.096</text>
+<path d="M42 750L1198 750" stroke="#41525c" fill="none" />
+<text x="52" y="782" font-size="23" fill="#f1f2e9" font-weight="700">#52</text>
+<text x="52" y="805" font-size="15" fill="#b2c1c7" >60 pA mean</text>
+<text x="250" y="777" font-size="15" fill="#dce9e9" text-anchor="end" >Sweep 45</text>
+<path d="M268 762L268 780" stroke="#41525c" fill="none" />
+<path d="M422 762L422 780" stroke="#41525c" fill="none" />
+<path d="M576 762L576 780" stroke="#41525c" fill="none" />
+<path d="M730 762L730 780" stroke="#41525c" fill="none" />
+<path d="M884 762L884 780" stroke="#41525c" fill="none" />
+<path d="M268 778L884 778" stroke="#41525c" fill="none" />
+<path d="M281.672 764v14M329.335 764v14M400.911 764v14M441.349 764v14M483.760 764v14M548.576 764v14M575.661 764v14M609.698 764v14M667.171 764v14M802.894 764v14" stroke="#dce9e9" stroke-width="1.35" fill="none"/>
+<text x="942" y="776" font-size="16" fill="#dce9e9" font-variant-numeric="tabular-nums" text-anchor="end">10</text>
+<text x="250" y="800" font-size="15" fill="#8cc4df" text-anchor="end" >Sweep 47</text>
+<path d="M268 785L268 803" stroke="#41525c" fill="none" />
+<path d="M422 785L422 803" stroke="#41525c" fill="none" />
+<path d="M576 785L576 803" stroke="#41525c" fill="none" />
+<path d="M730 785L730 803" stroke="#41525c" fill="none" />
+<path d="M884 785L884 803" stroke="#41525c" fill="none" />
+<path d="M268 801L884 801" stroke="#41525c" fill="none" />
+<path d="M283.070 787v14M320.683 787v14M398.453 787v14M441.450 787v14M483.726 787v14M554.696 787v14M597.646 787v14M657.679 787v14M783.943 787v14" stroke="#8cc4df" stroke-width="1.35" fill="none"/>
+<text x="942" y="799" font-size="16" fill="#8cc4df" font-variant-numeric="tabular-nums" text-anchor="end">9</text>
+<text x="250" y="823" font-size="15" fill="#f1ac64" text-anchor="end" font-weight="700">LTS model</text>
+<path d="M268 808L268 826" stroke="#41525c" fill="none" />
+<path d="M422 808L422 826" stroke="#41525c" fill="none" />
+<path d="M576 808L576 826" stroke="#41525c" fill="none" />
+<path d="M730 808L730 826" stroke="#41525c" fill="none" />
+<path d="M884 808L884 826" stroke="#41525c" fill="none" />
+<path d="M268 824L884 824" stroke="#41525c" fill="none" />
+<text x="276" y="822" font-size="13" fill="#b2c1c7" >no spikes</text>
+<text x="942" y="822" font-size="16" fill="#f1ac64" font-variant-numeric="tabular-nums" text-anchor="end">0</text>
+<text x="1055" y="800" font-size="20" fill="#dce9e9" font-weight="700" text-anchor="end">0.421</text>
+<text x="1198" y="800" font-size="20" fill="#f1ac64" font-weight="700" text-anchor="end">0.000</text>
+<path d="M42 841L1198 841" stroke="#41525c" fill="none" />
+<text x="52" y="873" font-size="23" fill="#f1f2e9" font-weight="700">#53</text>
+<text x="52" y="896" font-size="15" fill="#b2c1c7" >195 pA mean</text>
+<text x="250" y="868" font-size="15" fill="#dce9e9" text-anchor="end" >Sweep 60</text>
+<path d="M268 853L268 871" stroke="#41525c" fill="none" />
+<path d="M422 853L422 871" stroke="#41525c" fill="none" />
+<path d="M576 853L576 871" stroke="#41525c" fill="none" />
+<path d="M730 853L730 871" stroke="#41525c" fill="none" />
+<path d="M884 853L884 871" stroke="#41525c" fill="none" />
+<path d="M268 869L884 869" stroke="#41525c" fill="none" />
+<path d="M287.712 855v14M298.936 855v14M311.933 855v14M333.838 855v14M372.769 855v14M399.861 855v14M412.809 855v14M426.509 855v14M440.714 855v14M445.149 855v14M480.692 855v14M488.935 855v14M543.956 855v14M562.288 855v14M570.665 855v14M586.521 855v14M597.794 855v14M607.342 855v14M641.579 855v14M729.729 855v14M747.618 855v14M772.824 855v14M796.639 855v14M845.155 855v14M873.565 855v14M883.840 855v14" stroke="#dce9e9" stroke-width="1.35" fill="none"/>
+<text x="942" y="867" font-size="16" fill="#dce9e9" font-variant-numeric="tabular-nums" text-anchor="end">26</text>
+<text x="250" y="891" font-size="15" fill="#8cc4df" text-anchor="end" >Sweep 64</text>
+<path d="M268 876L268 894" stroke="#41525c" fill="none" />
+<path d="M422 876L422 894" stroke="#41525c" fill="none" />
+<path d="M576 876L576 894" stroke="#41525c" fill="none" />
+<path d="M730 876L730 894" stroke="#41525c" fill="none" />
+<path d="M884 876L884 894" stroke="#41525c" fill="none" />
+<path d="M268 892L884 892" stroke="#41525c" fill="none" />
+<path d="M286.000 878v14M298.554 878v14M307.523 878v14M315.937 878v14M371.611 878v14M400.107 878v14M412.378 878v14M426.349 878v14M435.269 878v14M442.402 878v14M447.231 878v14M480.766 878v14M488.910 878v14M544.350 878v14M563.163 878v14M570.431 878v14M587.125 878v14M597.326 878v14M606.578 878v14M642.614 878v14M656.191 878v14M666.244 878v14M729.495 878v14M747.297 878v14M771.888 878v14M796.454 878v14M844.884 878v14M873.060 878v14M883.150 878v14" stroke="#8cc4df" stroke-width="1.35" fill="none"/>
+<text x="942" y="890" font-size="16" fill="#8cc4df" font-variant-numeric="tabular-nums" text-anchor="end">29</text>
+<text x="250" y="914" font-size="15" fill="#f1ac64" text-anchor="end" font-weight="700">LTS model</text>
+<path d="M268 899L268 917" stroke="#41525c" fill="none" />
+<path d="M422 899L422 917" stroke="#41525c" fill="none" />
+<path d="M576 899L576 917" stroke="#41525c" fill="none" />
+<path d="M730 899L730 917" stroke="#41525c" fill="none" />
+<path d="M884 899L884 917" stroke="#41525c" fill="none" />
+<path d="M268 915L884 915" stroke="#41525c" fill="none" />
+<path d="M302.681 901v14M353.624 901v14M410.604 901v14M448.550 901v14M484.278 901v14M519.266 901v14M563.064 901v14M591.770 901v14M623.309 901v14M666.552 901v14M713.306 901v14M761.724 901v14M804.536 901v14M849.750 901v14" stroke="#f1ac64" stroke-width="2" fill="none"/>
+<text x="942" y="913" font-size="16" fill="#f1ac64" font-variant-numeric="tabular-nums" text-anchor="end">14</text>
+<text x="1055" y="891" font-size="20" fill="#dce9e9" font-weight="700" text-anchor="end">0.873</text>
+<text x="1198" y="891" font-size="20" fill="#f1ac64" font-weight="700" text-anchor="end">0.143</text>
+<path d="M42 932L1198 932" stroke="#41525c" fill="none" />
+<text x="52" y="964" font-size="23" fill="#f1f2e9" font-weight="700">#54</text>
+<text x="52" y="987" font-size="15" fill="#b2c1c7" >105 pA mean</text>
+<text x="250" y="959" font-size="15" fill="#dce9e9" text-anchor="end" >Sweep 49</text>
+<path d="M268 944L268 962" stroke="#41525c" fill="none" />
+<path d="M422 944L422 962" stroke="#41525c" fill="none" />
+<path d="M576 944L576 962" stroke="#41525c" fill="none" />
+<path d="M730 944L730 962" stroke="#41525c" fill="none" />
+<path d="M884 944L884 962" stroke="#41525c" fill="none" />
+<path d="M268 960L884 960" stroke="#41525c" fill="none" />
+<path d="M298.258 946v14M314.428 946v14M412.994 946v14M443.628 946v14" stroke="#dce9e9" stroke-width="1.35" fill="none"/>
+<text x="942" y="958" font-size="16" fill="#dce9e9" font-variant-numeric="tabular-nums" text-anchor="end">4</text>
+<text x="250" y="982" font-size="15" fill="#8cc4df" text-anchor="end" >Sweep 51</text>
+<path d="M268 967L268 985" stroke="#41525c" fill="none" />
+<path d="M422 967L422 985" stroke="#41525c" fill="none" />
+<path d="M576 967L576 985" stroke="#41525c" fill="none" />
+<path d="M730 967L730 985" stroke="#41525c" fill="none" />
+<path d="M884 967L884 985" stroke="#41525c" fill="none" />
+<path d="M268 983L884 983" stroke="#41525c" fill="none" />
+<path d="M298.027 969v14M314.308 969v14M414.223 969v14M442.491 969v14" stroke="#8cc4df" stroke-width="1.35" fill="none"/>
+<text x="942" y="981" font-size="16" fill="#8cc4df" font-variant-numeric="tabular-nums" text-anchor="end">4</text>
+<text x="250" y="1005" font-size="15" fill="#f1ac64" text-anchor="end" font-weight="700">LTS model</text>
+<path d="M268 990L268 1008" stroke="#41525c" fill="none" />
+<path d="M422 990L422 1008" stroke="#41525c" fill="none" />
+<path d="M576 990L576 1008" stroke="#41525c" fill="none" />
+<path d="M730 990L730 1008" stroke="#41525c" fill="none" />
+<path d="M884 990L884 1008" stroke="#41525c" fill="none" />
+<path d="M268 1006L884 1006" stroke="#41525c" fill="none" />
+<path d="M345.000 992v14M445.408 992v14M522.778 992v14M594.172 992v14M681.767 992v14M784.947 992v14M881.967 992v14" stroke="#f1ac64" stroke-width="2" fill="none"/>
+<text x="942" y="1004" font-size="16" fill="#f1ac64" font-variant-numeric="tabular-nums" text-anchor="end">7</text>
+<text x="1055" y="982" font-size="20" fill="#dce9e9" font-weight="700" text-anchor="end">1.000</text>
+<text x="1198" y="982" font-size="20" fill="#f1ac64" font-weight="700" text-anchor="end">0.182</text>
+<path d="M42 1023L1198 1023" stroke="#41525c" fill="none" />
+<text x="268" y="1044" font-size="14" fill="#b2c1c7" text-anchor="start">0</text>
+<text x="422" y="1044" font-size="14" fill="#b2c1c7" text-anchor="middle">250</text>
+<text x="576" y="1044" font-size="14" fill="#b2c1c7" text-anchor="middle">500</text>
+<text x="730" y="1044" font-size="14" fill="#b2c1c7" text-anchor="middle">750</text>
+<text x="884" y="1044" font-size="14" fill="#b2c1c7" text-anchor="end">1,000 ms</text>
+<path d="M42 1060L1198 1060" stroke="#f1f2e9" fill="none" />
+<text x="42" y="1102" font-size="26" fill="#f1f2e9" font-weight="700">480 recorded  /  192 predicted spikes</text>
+<text x="42" y="1132" font-size="16" fill="#b2c1c7" >The model row is drawn once per donor; totals count both identical-prediction windows.</text>
+<text x="42" y="1158" font-size="16" fill="#b2c1c7" >Ranks 50 and 51 received identical processed input but fired 53/54 and 17/19 times. Model: 13 each.</text>
+<text x="42" y="1183" font-size="15" fill="#b2c1c7" >Timing F1 ±5 ms, equal donor means. Allen Cell Types mouse data; no new fit, disease, or human claim.</text>
+<text x="1198" y="1206" font-size="13" fill="#b2c1c7" text-anchor="end">FROZEN TRANSFER EVIDENCE  /  spike-atlas.mjs</text>
+</g></svg>
