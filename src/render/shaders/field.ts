@@ -1,4 +1,4 @@
-import { ATMOSPHERE, HEAD } from './common.ts';
+import { ATMOSPHERE, CELL_DATA, HEAD } from './common.ts';
 
 /**
  * Firing-rate field: a 3D Gaussian kernel density of recent spikes.
@@ -75,7 +75,10 @@ void main() {
 `;
 
 /** Thin screen-facing markers: injected current, selection, hover. */
-export const markerVertex = /* glsl */ `${HEAD}
+export const markerVertex = /* glsl */ `${HEAD}${CELL_DATA}
+in float aCell;
+flat out vec3 vFlare;
+flat out float vSpread;
 in vec3 position;
 in vec4 aSeat;               // soma centre, radius
 in vec4 aMark;               // stimulus 0..1, selected, hovered, _
@@ -93,6 +96,15 @@ void main() {
   float r = max(aSeat.w * 1.7 * ppu, 9. * uDpr);
   float any_ = max(aMark.x, max(aMark.y, aMark.z));
   float half_ = any_ > 0. ? r + 9. * uDpr : 0.;
+  // A compact screen-space halo uses the same recorded age and visibility
+  // as the soma. No animation clock, no extra pass and no change to picking.
+  ivec2 coord = ivec2(int(aCell + 0.5), 0);
+  float age = texelFetch(uAges, coord, 0).x;
+  float energy = uActivity * texelFetch(uDisplay, coord, 0).x
+               * exp(-age / 1.65) * (1. - smoothstep(3., 5., age));
+  vSpread = clamp(1.25 * r, 12. * uDpr, 38. * uDpr);
+  vFlare = signColor(texelFetch(uParams, coord, 0).w) * energy;
+  if (energy > 0.) half_ = max(half_, 3. * vSpread);
   vP = position.xy * half_;
   vR = r;
   vMark = aMark;
@@ -104,6 +116,8 @@ void main() {
 export const markerFragment = /* glsl */ `${HEAD}
 in vec2 vP;
 flat in vec4 vMark;
+flat in vec3 vFlare;
+flat in float vSpread;
 flat in float vR;
 uniform float uDpr;
 out vec4 outColor;
@@ -121,7 +135,9 @@ void main() {
   float hov = ring(d - vR, w) * 0.5 * vMark.z;
   float stim = ring(d - vR, w) * 0.72 * vMark.x;
   float a = max(max(sel, hov), stim);
-  if (a < 0.004) discard;
-  outColor = vec4(vec3(0.86, 0.85, 0.82) * a, a);
+  float t = d * d / (vSpread * vSpread);
+  vec3 flare = vFlare * (2.4 * exp(-14. * t) + 0.41 * exp(-1.9 * t) + 0.08 * exp(-0.6 * t));
+  if (a < 0.004 && max(flare.r, flare.b) < 0.0005) discard;
+  outColor = vec4(vec3(0.88, 0.95, 1.) * a + flare * (1. - a), a);
 }
 `;

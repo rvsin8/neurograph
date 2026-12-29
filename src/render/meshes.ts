@@ -125,6 +125,7 @@ export function fieldGeometry(c: Circuit): InstancedBufferGeometry {
 
 export function markerGeometry(c: Circuit): InstancedBufferGeometry {
   const g = quads(c.cells.length);
+  g.setAttribute('aCell', new InstancedBufferAttribute(new Float32Array(c.cells.map((q) => q.id)), 1));
   g.setAttribute('aSeat', new InstancedBufferAttribute(new Float32Array(c.cells.flatMap((q) => [q.soma.x, q.soma.y, q.soma.z, q.radius])), 4));
   g.setAttribute('aMark', new InstancedBufferAttribute(new Float32Array(c.cells.length * 4), 4));
   return g;

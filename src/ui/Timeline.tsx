@@ -210,8 +210,8 @@ function draw({ g, w, h }: Surface, { a, span }: { a: number; span: number }, cu
 
   if (timeline === 'spikes') {
     const { rec } = session;
-    const tick = Math.max(3.2, rowH);
-    const wide = 2.2;
+    const tick = Math.max(4, rowH);
+    const wide = 2.5;
     for (let k = rec.logIndex(Math.floor(a)); k < rec.spikeStep.length && rec.spikeStep[k] <= b; k++) {
       const c = circuit.cells[rec.spikeCell[k]];
       const x = X(rec.spikeStep[k]);
@@ -228,7 +228,7 @@ function draw({ g, w, h }: Surface, { a, span }: { a: number; span: number }, cu
   const headX = X(session.head);
 
   // Axis.
-  g.font = `12px ${FONT}`;
+  g.font = `500 13px ${FONT}`;
   g.textBaseline = 'alphabetic';
   g.fillStyle = TEXT.faint;
   g.fillRect(0, bottom, w, 1);
@@ -252,8 +252,16 @@ function draw({ g, w, h }: Surface, { a, span }: { a: number; span: number }, cu
     g.fillStyle = 'rgba(236,232,223,0.3)';
     g.fillRect(Math.round(cursor), top, 1, bottom - top);
   }
-  // Playhead.
-  g.fillStyle = INK.stimulus;
+  // Match the backward-looking counter. Only shade recorded time.
+  const startX = X(Math.max(session.tail, playback.view - Math.round(5 / DT)));
+  g.fillStyle = 'rgba(117,230,238,0.09)';
+  g.fillRect(startX, top, viewX - startX, bottom - top);
+  g.fillStyle = '#75e6ee';
+  g.beginPath();
+  g.moveTo(viewX - 5, 0);
+  g.lineTo(viewX + 5, 0);
+  g.lineTo(viewX, 6);
+  g.fill();
   g.fillRect(Math.min(w - 1.5, Math.max(0, viewX - 0.75)), 0, 1.5, bottom);
 }
 
@@ -297,7 +305,7 @@ function drawRates(g: CanvasRenderingContext2D, w: number, X: (s: number) => num
     line(s.inh, INK.inhibitory, 1.6);
     line(s.exc, INK.excitatory, 1.8);
   });
-  g.font = `12px ${FONT}`;
+  g.font = `500 13px ${FONT}`;
   g.fillStyle = TEXT.secondary;
   g.textAlign = 'right';
   g.textBaseline = 'top';

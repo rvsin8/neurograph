@@ -7,8 +7,8 @@ export interface Surface {
   h: number;
 }
 
-export const FONT = '"Libre Franklin", system-ui, sans-serif';
-export const TEXT = { primary: '#ece8df', secondary: '#a9b1af', faint: 'rgba(236,232,223,0.17)', hair: 'rgba(236,232,223,0.11)' } as const;
+export let FONT = 'system-ui, sans-serif';
+export const TEXT = { primary: '#ecf5fb', secondary: '#b6c9da', faint: 'rgba(179,213,235,0.17)', hair: 'rgba(179,213,235,0.11)' } as const;
 
 /**
  * A canvas that redraws only when `key()` changes, at device resolution.
@@ -45,6 +45,7 @@ export function usePainter(key: () => unknown[], draw: (s: Surface) => void): { 
   }, []);
   const ref = useCallback((node: HTMLCanvasElement | null) => {
     el.current = node;
+    if (node) FONT = getComputedStyle(node).fontFamily;
     last.current = [];
   }, []);
   return { ref, paint };

@@ -8,6 +8,7 @@ import { ms } from '../sim/metrics.ts';
 import { useLab } from '../state/store.ts';
 import { Button, Disclosure, Icon, Slider } from './controls.tsx';
 import { num, signed } from './format.ts';
+import { PulseShape, ToolIcon } from './Instrument.tsx';
 import { useSampled } from './live.tsx';
 import { NARROW } from './media.ts';
 import { Repeats } from './Repeats.tsx';
@@ -86,6 +87,9 @@ function usePinned() {
     // A held footer stands one pixel past the edge (see the style sheet), so it is never wholly in view.
     const watch = new IntersectionObserver(([e]) => setPinned(e.intersectionRatio < 1 && e.boundingClientRect.bottom > e.rootBounds!.bottom), {
       root: el.closest('.scroller'),
+      // A single jump to the result can carry the footer from the bottom
+      // straight past the top. Ignore top clipping so this still crosses 1.
+      rootMargin: '100% 0px 0px',
       threshold: [0, 1],
     });
     watch.observe(el);
@@ -136,6 +140,7 @@ function Running({ id }: { id: ExperimentId }) {
   return (
     <>
       <h2 className="question">{e.question}</h2>
+      {id === 'evoked' && <PulseShape onset={e.onset} duration={values.duration} amplitude={values.amplitude} span={e.duration} />}
       {id === 'connectivity' && circuit && <PathwayMatrix circuit={circuit} pre={values.pre} post={values.post} scale={values.scale} />}
       {id === 'silencing' && <CellPicker value={values.cells} />}
       <div className="controls">
@@ -155,6 +160,7 @@ function Running({ id }: { id: ExperimentId }) {
       </div>
       <div ref={footer} className="run-row" data-pinned={pinned || undefined}>
         <Button kind="primary" onClick={run}>
+          <Icon name={progress.started ? 'restart' : 'play'} />
           {progress.started ? 'Run again' : 'Run experiment'}
         </Button>
       </div>
@@ -299,15 +305,19 @@ function PathwayMatrix({ circuit, pre, post, scale }: { circuit: Circuit; pre: n
 
 /** Folds the experiment panel away. `open` is false while a side panel has taken its room. */
 export function SetupToggle({ open }: { open: boolean }) {
+  const id = useLab((s) => s.experiment);
   const toggle = (): void => {
     const { setSetup, setPanel } = useLab.getState();
     if (!open && matchMedia(NARROW).matches) setPanel('none');
     setSetup(!open);
   };
   return (
-    <button type="button" className="link setup-toggle" aria-expanded={open} onClick={toggle}>
-      <Icon name="back" />
-      {open ? 'Hide' : 'Show experiment'}
-    </button>
+    <div className="setup-title">
+      {open && <strong><ToolIcon name="experiment" />{id ? EXPERIMENTS[id].title : 'Free run'}</strong>}
+      <button type="button" className="link setup-toggle" aria-expanded={open} onClick={toggle}>
+        <Icon name="back" />
+        {open ? 'Hide' : 'Show experiment'}
+      </button>
+    </div>
   );
 }

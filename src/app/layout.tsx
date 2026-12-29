@@ -2,9 +2,12 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 import './globals.css';
+import './studio.css';
 import './evidence-console.css';
+import './finder.css';
 
-const text = localFont({ src: './fonts/libre-franklin-latin-wght-normal.woff2', variable: '--font-text', weight: '100 900', display: 'swap' });
+const text = localFont({ src: './fonts/manrope.woff2', variable: '--font-text', weight: '200 800', display: 'swap' });
+const display = localFont({ src: './fonts/space-grotesk.woff2', variable: '--font-display', weight: '300 700', display: 'swap' });
 const serif = localFont({
   src: [
     { path: './fonts/stix-two-text-latin-wght-normal.woff2', style: 'normal', weight: '400 700' },
@@ -23,12 +26,12 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#0b1114',
+  themeColor: '#071119',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${text.variable} ${serif.variable}`}>
+    <html lang="en" className={`${text.variable} ${serif.variable} ${display.variable}`}>
       <body>{children}</body>
     </html>
   );

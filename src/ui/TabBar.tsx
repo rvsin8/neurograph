@@ -1,5 +1,6 @@
 'use client';
 
+import { ToolIcon } from './Instrument.tsx';
 import { useLab, type Panel } from '../state/store.ts';
 
 const TABS: { id: Exclude<Panel, 'none' | 'inspect'>; label: string }[] = [
@@ -24,7 +25,7 @@ export function TabBar({ sheet }: { sheet: 'none' | 'setup' | 'side' }) {
           setSetup(!experiment);
         }}
       >
-        Experiment
+        <ToolIcon name="experiment" />Experiment
       </button>
       {TABS.map((t) => (
         <button
@@ -36,7 +37,7 @@ export function TabBar({ sheet }: { sheet: 'none' | 'setup' | 'side' }) {
             setPanel(panel === t.id ? 'none' : t.id);
           }}
         >
-          {t.label}
+          <ToolIcon name={t.id} />{t.label}
         </button>
       ))}
     </nav>

@@ -16,6 +16,7 @@ import { DisplayPanel } from './DisplayPanel.tsx';
 import { Dock } from './Dock.tsx';
 import { ExperimentPanel, SetupToggle } from './Experiment.tsx';
 import { Finder } from './Finder.tsx';
+import { CircuitMark } from './Instrument.tsx';
 import { Identity, Menu } from './Header.tsx';
 import { Inspector } from './Inspector.tsx';
 import { KeyPanel } from './KeyPanel.tsx';
@@ -268,6 +269,7 @@ function Curtain({ hidden }: { hidden: boolean }) {
         </div>
       ) : (
         <div role="status">
+          <CircuitMark />
           <p>{status === 'ready' ? 'Lighting the scene' : STAGES[stage]}</p>
           <span className="curtain-bar" style={{ transform: `scaleX(${status === 'ready' ? 1 : (stage + 1) / (STAGES.length + 1)})` }} />
         </div>

@@ -123,15 +123,15 @@ function ruler(g: CanvasRenderingContext2D, w: number, h: number): void {
   g.rect(insets.left, ceiling, w - insets.left - insets.right, h - ceiling - insets.bottom);
   g.clip();
   g.lineWidth = 1;
-  g.strokeStyle = 'rgba(236,232,223,0.32)';
+  g.strokeStyle = 'rgba(174,217,238,0.48)';
   line(top, bottom);
-  g.font = `14px ${FONT}`;
+  g.font = `550 14px ${FONT}`;
   g.textBaseline = 'middle';
   g.textAlign = 'right';
   for (const l of LAYERS) {
     const a = at(l.top);
     const b = at(l.bottom);
-    g.fillStyle = 'rgba(236,232,223,0.7)';
+    g.fillStyle = 'rgba(189,227,244,0.8)';
     for (const q of l.bottom === SLICE.depth ? [a, b] : [a]) g.fillRect(Math.round(q.x + shift) - 5, Math.round(q.y), 11, 1);
     if (Math.abs(b.y - a.y) < 17) continue;
     write(g, `Layer ${l.name.slice(1)}`, (a.x + b.x) / 2 + shift - 12, (a.y + b.y) / 2, TEXT.primary);

@@ -1,0 +1,134 @@
+/* The native dialog keeps the lab inert. Use the visible viewport above a touch keyboard. */
+dialog.cell-finder {
+  --cf-room: var(--finder-height, 100dvh);
+  --cf-inset: clamp(8px, 9dvh, 94px);
+  position: fixed;
+  inset: calc(var(--finder-top, 0px) + var(--cf-inset)) 0 auto;
+  width: min(570px, calc(100vw - 28px));
+  max-width: none;
+  max-height: none;
+  margin: 0 auto;
+  padding: 0;
+  border: 1px solid #385160;
+  border-radius: 16px;
+  background: #0a161f;
+  color: #ecf5fb;
+  box-shadow: 0 24px 82px #0009;
+  font: 450 15px/1.4 var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.cell-finder::backdrop,
+dialog.ev-console::backdrop,
+dialog[aria-labelledby="heldout-title"]::backdrop {
+  background: rgb(1 7 12 / .74);
+  backdrop-filter: blur(8px);
+}
+.cf-body {
+  max-height: min(650px, calc(var(--cf-room) - var(--cf-inset) - 16px));
+  display: flex;
+  flex-direction: column;
+  padding-top: 12px;
+  overflow: hidden;
+}
+.cell-finder header, .cell-finder footer, .cf-search {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-inline: 22px;
+}
+.cell-finder header { padding-right: 12px; }
+.cell-finder h2 { font-size: 21px; font-weight: 600; letter-spacing: -.035em; }
+.cell-finder .icon-button { width: 44px; height: 44px; border-radius: 8px; }
+.cell-finder .icon-button:hover { background: #182a37; }
+.cf-search {
+  margin: 8px 18px 12px;
+  padding-inline: 12px 4px;
+  min-height: 50px;
+  color: #75e6ee;
+  background: #050e16;
+  border: 1px solid #3e5566;
+  border-radius: 8px;
+}
+.cf-search:focus-within { border-color: #75e6ee; box-shadow: 0 0 0 3px #75e6ee17; }
+.cf-search input { flex: 1; width: 0; min-width: 0; color: #ecf5fb; background: none; border: 0; font-size: 17px; height: 44px; }
+.cf-search input::placeholder { color: #91a7b6; }
+.cf-search input:focus-visible { outline: none; }
+.cf-search button { padding: 0 9px; min-height: 44px; font-size: 14px; }
+.cell-finder ul {
+  flex: 0 1 auto;
+  min-height: 0;
+  padding: 0 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #486072 transparent;
+  scrollbar-width: thin;
+}
+.cell-finder li {
+  display: grid;
+  grid-template-columns: 22px minmax(0,1fr) auto;
+  gap: 10px;
+  align-items: center;
+  min-height: 50px;
+  padding: 7px 13px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.cell-finder li[aria-selected="true"] {
+  background: #183441;
+  box-shadow: inset 3px 0 #75e6ee;
+  color: white;
+}
+.cf-sign {
+  display: inline-grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 17px;
+  line-height: 1;
+  color: var(--warm);
+}
+.cf-sign[data-sign="-1"] { color: var(--cool); }
+.cf-empty { padding: 16px 22px 24px; }
+.cf-detail, .cell-finder footer { font-size: 14px; color: #aec2ce; }
+.cell-finder footer { padding-block: 12px; margin-top: 10px; border-top: 1px solid #304451; }
+.cf-hints { display: inline-flex; align-items: center; gap: 6px; }
+.cf-hints kbd { padding: 1px 5px; border-radius: 4px; border: 1px solid #3c5564; color: #e2eef4; }
+.cf-hints kbd:nth-child(n+3) { margin-left: 7px; }
+.cf-touch { display: none; }
+
+@media (max-width: 520px), (pointer: coarse) {
+  dialog.cell-finder { --cf-inset: max(10px, env(safe-area-inset-top)); }
+  .cf-hints { display: none; }
+  .cf-touch { display: inline; }
+  .cell-finder header, .cell-finder footer { padding-inline: 14px; }
+  .cell-finder header { padding-right: 6px; }
+  .cf-search { margin: 6px 10px 10px; }
+  .cf-search input { font-size: 16px; }
+  .cell-finder li { padding-inline: 8px; gap: 8px; }
+  .cell-finder h2 { font-size: 18px; }
+}
+@media (max-width: 360px) {
+  .cell-finder li { grid-template-columns: 22px minmax(0,1fr); row-gap: 0; }
+  .cf-detail { grid-column: 2; }
+  .cf-touch { display: none; }
+}
+@media (max-height: 480px) {
+  dialog.cell-finder { --cf-inset: 6px; }
+  .cf-body { padding-top: 0; }
+  .cell-finder footer { display: none; }
+}
+@media (forced-colors: active) {
+  .cell-finder [aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.cell-finder[open], dialog.ev-console[open], dialog[aria-labelledby="heldout-title"][open] {
+    animation: reveal-dialog 170ms ease-out;
+  }
+  @keyframes reveal-dialog {
+    from { opacity: .4; transform: translateY(6px); }
+  }
+}

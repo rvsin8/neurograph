@@ -2,6 +2,8 @@
 
 A model of a small piece of cortex that you can watch, disturb and measure in the browser. 94 neurons with full branches, 1,614 synapses, and a spiking simulation that drives every light on screen.
 
+**Explore a burst.** Run the evoked response, then drag the timeline to 120 ms. The arrow buttons beside the spike counts jump between recorded event times. E and I count all excitatory and inhibitory spikes in the preceding 5 ms, including the current step. Open **Model → Stimulus transfer** for the paired donor recordings. [Interface guide and checks](docs/interface.md)
+
 **NG-Allen-3 · The same noise twice** · [Report and intervals](research/transfer/README.md) · [Paired spike viewer](public/transfer.html) · [Protocol](research/transfer/PROTOCOL.md) · [Independent replication kit for studies 1 and 2](research/replication/README.md)
 
 **A stronger stimulus made timing measurable. The model still failed.** Eight of ten fresh mice had repeat Noise 2 sweeps. All eight fired on both presentations. Timing F1 was 0.741 between repeats and 0.144 for the restricted model, versus 0.138 after shifting its spikes. The model emitted 192 spikes against 480 recorded. One of ten criteria passed. Run `bash research/transfer/check.sh` offline. [Research readiness](RESEARCH_STATE.md) is 9/10. Independent human replication is outstanding.
@@ -12,7 +14,7 @@ A model of a small piece of cortex that you can watch, disturb and measure in th
 
 [![Each bar shows a different donor under the same current](research/fidelity/counts.svg)](research/fidelity/signals.json.gz)
 
-In **Model → New donor study**, select any of the 76 sweeps and seven frozen models. The one active Noise 2 donor is insufficient for a timing conclusion. The live circuit remains separate. Run `bash research/fidelity/reproduce.sh check` with [the pinned dependencies](research/fidelity/README.md) to verify the negative result.
+In **Model → Earlier donor study**, select any of the 76 sweeps and seven frozen models. The one active Noise 2 donor is insufficient for a timing conclusion. The live circuit remains separate. Run `bash research/fidelity/reproduce.sh check` with [the pinned dependencies](research/fidelity/README.md) to verify the negative result.
 
 **NG-Allen-1 · Independent donor study** · [Manuscript](research/pilot/NeuroGraph-Donor-Study.pdf) · [Reproduce](research/pilot/README.md) · [Protocol](research/pilot/PROTOCOL.md) · [All estimates](research/pilot/results/report.json) · [Review record](research/pilot/REVIEW.md)
 
@@ -34,7 +36,7 @@ Choose **View → Optical section** to move a 40 µm plane through the synthetic
 
 The 94-cell network passed its specified Brian2 rate checks. The fitted gain failed to establish an advantage across new donors. Direct connections alone performed as well as the full circuit within the resolution of the readout experiment. These are model checks with [documented limitations](LIMITATIONS.md).
 
-![The whole circuit, 28 ms after a brief input to layer 4](docs/screenshots/overview.jpg)
+[![Circuit replay 28 ms after input began in layer 4](docs/interface/desktop.jpg)](docs/interface/evoked.csv)
 
 **Nothing glows unless the simulation says so.** Tissue at rest is grey and lit like an electron micrograph. Light is data:
 
@@ -121,4 +123,4 @@ The browser tests need Chromium once: `npx playwright install chromium`. GitHub 
 - [LIMITATIONS.md](docs/LIMITATIONS.md): what the model cannot tell you and what has not been tested
 - [Screenshots](docs/screenshots)
 
-Built with Next.js, TypeScript, React Three Fiber, Three.js, Drei and Zustand. Set in Libre Franklin and STIX Two Text, both under the [SIL Open Font License](src/app/fonts).
+Built with Next.js, TypeScript, React Three Fiber, Three.js, Drei and Zustand. Set in Manrope, Space Grotesk and STIX Two Text under the [SIL Open Font License](src/app/fonts).

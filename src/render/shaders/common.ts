@@ -29,7 +29,7 @@ float cellGlow(int cell) {
   float above = clamp((v - p.y) / (p.z - p.y), 0., 1.);
   float age = texelFetch(uAges, ivec2(cell, 0), 0).x;
   float after = exp(-age / 1.8);
-  return uActivity * (0.075 * below * below + 1.5 * above + 1.9 * after);
+  return uActivity * (0.075 * below * below + 1.5 * above + 2.4 * after);
 }
 `;
 
@@ -64,7 +64,7 @@ uniform vec4 uHaze;          // start distance, density, glow, _
 
 vec3 backdrop(vec3 d) {
   float h = d.y;
-  vec3 c = mix(vec3(0.0052, 0.0082, 0.0098), vec3(0.0205, 0.0305, 0.0345), smoothstep(-0.34, 0.42, h));
+  vec3 c = mix(vec3(0.0022, 0.0054, 0.012), vec3(0.010, 0.029, 0.053), smoothstep(-0.34, 0.42, h));
   return c;
 }
 
@@ -87,11 +87,11 @@ vec3 tissue(vec3 N, vec3 V, vec3 albedo, float ambient, float key) {
   float facing = clamp(dot(N, V), 0., 1.);
   float edge = pow(1. - facing, 2.2);
   vec3 fill = mix(vec3(0.032, 0.040, 0.048), vec3(0.108, 0.128, 0.142), N.y * 0.5 + 0.5);
-  vec3 c = albedo * vec3(1.08, 1.0, 0.88) * lit * lit * (0.12 + 0.88 * key) * 1.02;
+  vec3 c = albedo * vec3(1.01, 1.06, 1.14) * lit * lit * (0.12 + 0.88 * key) * 1.02;
   c += albedo * fill * ambient * 1.1;
-  c += albedo * vec3(0.93, 1.0, 1.04) * edge * (0.08 + 0.7 * ambient) * 0.6;
+  c += albedo * vec3(0.77, 1.14, 1.28) * edge * (0.08 + 0.7 * ambient) * 0.6;
   vec3 H = normalize(uKeyDir + V);
-  c += vec3(1.0, 0.96, 0.9) * pow(max(dot(N, H), 0.), 30.) * key * 0.05;
+  c += vec3(0.88, 0.98, 1.05) * pow(max(dot(N, H), 0.), 30.) * key * 0.05;
   return c;
 }
 
