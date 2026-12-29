@@ -17,7 +17,7 @@ from inputs import download
 def newer(row, path):
     require(sha(path) == row["sha256"] and path.stat().st_size == row["bytes"], "changed NWB")
     with h5py.File(path) as f:
-        require(f["general/aibs_specimen_id"][()] == row["specimen"], "specimen")
+        require(int(f["general/aibs_specimen_id"][()]) == row["specimen"], "specimen")
         require(f["general/subject/species"].asstr()[()] == "Mus musculus", "species")
         require(f["general/aibs_cre_line"].asstr()[()] == "Sst-IRES-Cre", "line")
         meta = f["general/generated_by"].asstr()[:]
