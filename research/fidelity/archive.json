@@ -1,0 +1,74 @@
+{
+  "physiology": {
+    "total": {
+      "agrees": 18,
+      "differs": 32,
+      "right direction": 6
+    },
+    "blind": {
+      "right direction": 6,
+      "agrees": 1,
+      "differs": 2
+    }
+  },
+  "controls": {
+    "rc1_mae": {
+      "fitted": 11.184358288770053,
+      "nominal": 8.951927948212777,
+      "hinge": 12.212233914397707
+    },
+    "max_rate_difference": 0.10500000000000043,
+    "correlation": 0.9996618123592754,
+    "nest_events": 32,
+    "spike_error_ms": 0.017500000000001847
+  },
+  "allen": {
+    "primary": {
+      "commands": 63,
+      "recorded": 919,
+      "arms": {
+        "constrained": {
+          "spikes": 467,
+          "loss": 15.521216487423608
+        },
+        "lif": {
+          "spikes": 54,
+          "loss": 11.06893672134741,
+          "wins_for_restricted": 0
+        },
+        "nominal": {
+          "spikes": 771,
+          "loss": 18.330390453252637,
+          "wins_for_restricted": 16
+        },
+        "wide": {
+          "spikes": 122,
+          "loss": 12.61976811615716,
+          "wins_for_restricted": 0
+        }
+      }
+    },
+    "secondary": {
+      "commands": 13,
+      "recorded": 0,
+      "arms": {
+        "constrained": {
+          "spikes": 23,
+          "loss": 9.305314072316303
+        },
+        "lif": {
+          "spikes": 0,
+          "loss": 5.793276761408084
+        },
+        "nominal": {
+          "spikes": 15,
+          "loss": 10.239419831147698
+        },
+        "wide": {
+          "spikes": 0,
+          "loss": 7.052837085590582
+        }
+      }
+    }
+  }
+}

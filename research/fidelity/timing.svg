@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 274" role="img" aria-label="Active F1 and paired shift control. Horizontal lines show 95 percent donor intervals for F1.">
+<title>Active F1 and paired shift control. Horizontal lines show 95 percent donor intervals for F1.</title><desc>Source https://github.com/rvsin8/neurograph/blob/c563738566ab2168ae2902012dfe60230910174d/research/fidelity/signals.json.gz and https://github.com/rvsin8/neurograph/blob/c563738566ab2168ae2902012dfe60230910174d/research/fidelity/result.json</desc>
+<rect width="100%" height="100%" fill="#f5f7f6"/><g font-family="Arial,sans-serif" font-size="16" fill="#19333f">
+<text x="20" y="23" font-weight="bold">Timing F1</text><text x="165" y="23" fill="#17675f">● Recorded alignment with 95% interval</text><text x="735" y="23" text-anchor="end" fill="#a53914">× Shifted</text>
+<path d="M165 36V242" stroke="#d8e0df"/><text x="165" y="262" text-anchor="middle">0.00</text>
+<path d="M256 36V242" stroke="#d8e0df"/><text x="256" y="262" text-anchor="middle">0.05</text>
+<path d="M347 36V242" stroke="#d8e0df"/><text x="347" y="262" text-anchor="middle">0.10</text>
+<path d="M438 36V242" stroke="#d8e0df"/><text x="438" y="262" text-anchor="middle">0.15</text>
+<path d="M529 36V242" stroke="#d8e0df"/><text x="529" y="262" text-anchor="middle">0.20</text>
+<path d="M620 36V242" stroke="#d8e0df"/><text x="620" y="262" text-anchor="middle">0.25</text>
+<path d="M711 36V242" stroke="#d8e0df"/><text x="711" y="262" text-anchor="middle">0.30</text>
+<text x="20" y="58">Joint LTS</text><path d="M301.8128542702056 53H460.9782531710438" stroke="#17675f" stroke-width="3"/><circle cx="379.30912259879125" cy="53" r="5.5" fill="#17675f"/><path d="M396.98223122060307 48l10 10m0 -10l-10 10" stroke="#ba4118" stroke-width="2.7"/>
+<text x="20" y="87">Earlier LTS</text><path d="M346.9659167280849 82H501.72341341122655" stroke="#17675f" stroke-width="3"/><circle cx="420.64218903954094" cy="82" r="5.5" fill="#17675f"/><path d="M423.71007998450676 77l10 10m0 -10l-10 10" stroke="#ba4118" stroke-width="2.7"/>
+<text x="20" y="116">Joint LIF</text><path d="M244.1780218241059 111H412.4835044810224" stroke="#17675f" stroke-width="3"/><circle cx="323.9120552923903" cy="111" r="5.5" fill="#17675f"/><path d="M315.7970289173833 106l10 10m0 -10l-10 10" stroke="#ba4118" stroke-width="2.7"/>
+<text x="20" y="145">Joint wide</text><path d="M235.9797424672071 140H376.3009068298054" stroke="#17675f" stroke-width="3"/><circle cx="301.8893722196678" cy="140" r="5.5" fill="#17675f"/><path d="M313.70283743018604 135l10 10m0 -10l-10 10" stroke="#ba4118" stroke-width="2.7"/>
+<text x="20" y="174">Earlier LIF</text><path d="M181.39002267573696 169H256.4554311272531" stroke="#17675f" stroke-width="3"/><circle cx="214.3895902993966" cy="169" r="5.5" fill="#17675f"/><path d="M209.82800574883538 164l10 10m0 -10l-10 10" stroke="#ba4118" stroke-width="2.7"/>
+<text x="20" y="203">Earlier wide</text><path d="M188.89705882352942 198H275.0196243242955" stroke="#17675f" stroke-width="3"/><circle cx="227.62950834383346" cy="198" r="5.5" fill="#17675f"/><path d="M250.0190040622188 193l10 10m0 -10l-10 10" stroke="#ba4118" stroke-width="2.7"/>
+<text x="20" y="232">Nominal LTS</text><path d="M423.2024573734554 227H683.9826665864763" stroke="#17675f" stroke-width="3"/><circle cx="545.5763676604286" cy="227" r="5.5" fill="#17675f"/><path d="M521.3156823133947 222l10 10m0 -10l-10 10" stroke="#ba4118" stroke-width="2.7"/>
+</g></svg>

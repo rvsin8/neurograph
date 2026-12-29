@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One current, many responses · NeuroGraph</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#18343e;background:#edf1ef;font:17px/1.51 Arial,sans-serif}
+main{max-width:940px;margin:auto}article{background:white;padding:44px 54px;margin:24px auto}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.025em;line-height:1.08;margin:.45em 0}
+h1{font-size:clamp(36px,6vw,61px)}h2{font-size:clamp(29px,4.3vw,40px)}
+h3{font-size:1.15em;margin:1.1em 0 .15em}p{margin:.42em 0 .85em}
+header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid #155f58;padding-bottom:9px;color:#155f58;font-weight:bold}
+a{color:#075f5c;text-underline-offset:3px}a:hover{color:#ae411a}
+figure{margin:1em 0}svg{width:100%;display:block}figcaption,small,.refs{font-size:.89em;color:#45606b}figcaption{padding-top:8px}
+.lead{font-size:1.15em}.finding{border-left:4px solid #bd4924;background:#fff4ee;padding:12px 16px}
+table{width:100%;border-collapse:collapse;font-size:.93em;font-variant-numeric:tabular-nums}
+th,td{padding:6px 7px;text-align:right;white-space:nowrap;border-bottom:1px solid #cedad7}
+th:first-child{text-align:left}thead{background:#ecf3f0}tbody tr:first-child{color:#005e55;font-weight:bold}
+.scroll{overflow:auto}nav{display:flex;gap:19px;flex-wrap:wrap;padding-top:12px}
+#inspect{margin:1.3em 0;padding:20px;background:#eef5f3}#inspect h3{margin-top:0}
+select{font:inherit;max-width:100%;padding:7px 9px;background:white;color:#18343e;border:1px solid #638780;margin:5px 0 10px}
+label{display:block;font-weight:bold}#stats{font-variant-numeric:tabular-nums}#spikes{background:white;margin:6px 0 12px}
+.formula{display:block;font-family:Georgia,serif;font-size:1.1em;text-align:center;padding:.55em;background:#edf4f2}
+@media screen and (max-width:650px){article{padding:22px 16px;margin:10px 0}header{font-size:15px}body{font-size:16px}#inspect{padding:11px}#spikes{min-width:550px}figure svg{min-width:570px}.scroll{padding-bottom:4px}th,td{padding:5px 7px}}
+@page{size:letter;margin:0}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;font:10.6pt/1.32 Arial,sans-serif}
+article{margin:0;padding:.52in .62in .38in;break-before:page}article:first-child{break-before:auto}
+h1{font-size:35pt}h2{font-size:24pt}h3{font-size:13pt}h3,p{orphans:2;widows:2}p{margin:.36em 0 .62em}
+header{font-size:10pt}figure{margin:.8em 0}figcaption{font-size:9.5pt}th,td{padding:4px 6px}
+nav,#inspect{display:none}.scroll{overflow:visible}.refs{font-size:9.5pt}.finding{padding:9px 13px}a{color:#155f58}}
+</style></head>
+<body><main>
+<article>
+<header><span>NeuroGraph · NG-Allen-2</span><span>28 December 2026 · Research report 1/4</span></header>
+<nav><a href="#inspect">Inspect 76 sweeps</a><a href="#results">Compare models</a><a href="#bound">Check the bound</a><a href="#methods">Methods and data</a></nav>
+<h1>One current, many responses</h1>
+<p class="lead">Can a population model predict voltage and the timing of spikes in a new mouse neuron from injected current alone?</p>
+<p>Ravneet Singh · NeuroGraph · Computational study with public mouse recordings · Unreviewed</p>
+<p class="finding"><b>The joint test failed.</b> On 16 new donors, the restricted model emitted 370 spikes against 837 recorded. Its timing score was 0.118, compared with 0.130 after shifting the predictions in time. Giving spike errors more weight during fitting did not recover reliable timing.</p>
+<figure><div class="scroll">@@COUNTS@@</div>
+<figcaption><b>Figure 1.</b> All 16 processed commands were identical over 10,000 samples. Each bar is a different cell. Three recorded no spikes. One recorded 60. The fitted model predicted ten each time. <a href="@@SOURCE@@signals.json.gz">Frozen signals</a> · <a href="@@SOURCE@@result.json">Sweep records</a></figcaption></figure>
+<h3>What changed after the first study?</h3>
+<p>In NG-Allen-1, a leaky integrate-and-fire model (LIF) led the combined score while emitting just 54 spikes against 919 recorded. Its loss valued ten missed spikes like 1 mV of voltage error and omitted timing. We kept the simulator, development donors and search budget fixed, increased the count penalty tenfold and added a timing penalty. We tested the resulting fits on a fresh set of donors.</p>
+<p>Compared with the earlier restricted fit on these same new cells, the new low-threshold spiking model (LTS) increased voltage error by 1.02 mV and changed active F1 by −0.023. The 95% interval for this timing difference includes zero. None of the ten numerical criteria passed.</p>
+<p><b>A limit of the information supplied to the model emerged after scoring.</b> Repeated currents with different recorded counts force a minimum error of 10.42 spikes per command on this sample. The preregistered limit was five. Page 3 derives this bound without fitting any test responses.</p>
+<section id="inspect"><h3>Inspect a recorded response</h3>
+<label for="sweep">Mouse · stimulus · specimen/sweep</label><select id="sweep"></select>
+<label for="model">Frozen model</label><select id="model"></select>
+<div class="scroll"><svg id="spikes" role="img" aria-label="Recorded and simulated spike times in milliseconds" viewBox="0 0 740 148"></svg></div>
+<div id="stats" aria-live="polite"></div><small>Ticks mark individual spikes. Timing F1 is undefined for silent recordings. Per-sweep values do not carry donor weights. <a href="@@SOURCE@@signals.json.gz">Signal archive</a></small>
+</section>
+</article>
+<article id="results">
+<header><span>NeuroGraph · Held-out evidence</span><span>2/4</span></header>
+<h2>Better voltage can coexist with missed spikes</h2>
+<p>Sixty one-second steps passed QC. Thirty evoked spikes in 14 donors. Each mouse contributes one mean per endpoint. Timing averages only commands with recorded spikes. Totals and silent misses are unweighted. An earlier fit used the first objective. A joint fit used the new objective. Wide LTS relaxes the physiological box.</p>
+<div class="scroll"><table aria-label="Primary results"><thead><tr><th>Population model</th><th>mV error</th><th>Count error</th><th>F1</th><th>F1 − shift</th><th>Spikes</th><th>Silent misses</th></tr></thead><tbody>@@TABLE@@</tbody></table></div>
+<figure><div class="scroll">@@TIMING@@</div><figcaption><b>Figure 2.</b> Active F1 at ±5 ms and the mean of 19 circular shifts. Lines are 95% donor bootstrap intervals for unshifted F1. The absolute 0.50 criterion lies beyond the displayed scale. <a href="@@SOURCE@@result.json">Donor results</a> · <a href="@@SOURCE@@signals.json.gz">Raw scoring inputs</a></figcaption></figure>
+<h3>Timing, count and voltage</h3>
+<p>Restricted active F1 was 0.118 [0.075, 0.163]. Changing tolerance to ±1 or ±10 ms yielded 0.027 and 0.203. The paired difference from shifted predictions was −0.012 [−0.032, 0.007]. The data do not resolve a timing advantage. Count MAE was 11.92 [8.61, 15.65] and voltage RMSE was 15.45 [13.88, 17.04] mV. A silent prediction on an active recording earns zero F1.</p>
+<p>Against joint LIF the restricted model gained 0.030 F1 [0.004, 0.056] but lost 6.53 mV [4.88, 7.92] on voltage. Its F1 gains exceeded 0.05 on 5/14 donors against LIF, 5/14 against wide LTS and 2/14 against earlier restricted LTS. The exact one-sided tails were 0.910, 0.910 and 0.999. All missed the required 11 wins. Direction alone cannot satisfy the registered margin.</p>
+<h3>Generalization to fluctuating drive remains unresolved</h3>
+<p>All 16 Noise 2 windows passed QC. Only one contained spikes, six in total. The restricted model emitted 32 and had RMSE 8.52 mV [6.14, 11.38] and count MAE 1.63. The minimum of eight active donors was missed. We withhold a noise timing interpretation and retain the original windows.</p>
+</article>
+<article id="bound">
+<header><span>NeuroGraph · Failure analysis</span><span>3/4</span></header>
+<h2>Why no current-only fit could pass the count gate</h2>
+<p class="finding"><b>Post hoc, exact on these records.</b> The 60 step commands contain only nine distinct waveforms after preprocessing. For a fixed initial state and a deterministic current-only predictor, identical inputs must share a predicted count. The recorded cells need not share one.</p>
+<h3>A lower bound without fitting</h3>
+<p>Give each sweep from donor d weight 1/(16 n<sub>d</sub>), where n<sub>d</sub> is its number of retained steps. Group sweeps by equality of all 10,000 current values. Within one group, sort the recorded counts. Consider a gap of width Δ between adjacent counts, with total weight L below the gap and R above it.</p>
+<p>If the shared prediction lies outside the gap, one side pays at least its entire width in absolute error. If it lies inside, the two sides pay complementary distances weighted by L and R. In either case the gap contributes at least Δ times the smaller weight. Gaps have disjoint interiors, so their contributions add.</p>
+<div class="formula">Count MAE ≥ ∑<sub>groups</sub> ∑<sub>gaps</sub> Δ · min(L, R) = 125/12 ≈ 10.42</div>
+<div class="scroll"><table aria-label="Contributions to the lower bound"><thead><tr><th>Rounded pA</th><th>Commands</th><th>Recorded range</th><th>Minimum contribution</th></tr></thead>
+<tbody><tr><th>+150</th><td>16</td><td>0–60</td><td>895/192</td></tr><tr><th>+230</th><td>9</td><td>0–106</td><td>147/32</td></tr>
+<tr><th>+190</th><td>2</td><td>27–63</td><td>9/16</td></tr><tr><th>+70</th><td>12</td><td>0–15</td><td>101/192</td></tr>
+<tr><th>+50</th><td>3</td><td>2–6</td><td>7/96</td></tr><tr><th>−90, −70, +80, +210</th><td>18</td><td>0–6</td><td>0</td></tr></tbody></table></div>
+<p><small>Rounded labels are for display only. The +150 and +230 groups alone force 9.26 spikes of mean absolute error. <a href="@@SOURCE@@signals.json.gz">Commands and detections</a> · <a href="@@SOURCE@@result.json">Donor and sweep IDs</a></small></p>
+<h3>What the bound leaves open</h3>
+<p>The bound is conditional on this finite sample, loss, common reset and input restriction. It neither quantifies errors in timing or voltage nor proves which unobserved biological factors caused variation. Differences may reflect donor, cell, recording state or measurement noise. With one cell per mouse, those sources cannot be separated. Finding the bound after the test limits the interpretation of the joint failure. The timing and voltage criteria also failed independently of the count requirement.</p>
+<p>A future study could preregister one calibration response per new cell, require all fitting rules to be learned elsewhere, and predict a different stimulus. It would answer a different question. No such analysis was performed on this cohort.</p>
+</article>
+<article id="methods">
+<header><span>NeuroGraph · Methods and scope</span><span>4/4</span></header>
+<h2>What was measured and what was verified</h2>
+<h3>Sampling and measurement</h3>
+<p>We used mouse Sst-IRES-Cre positive cells from the Allen Cell Types Database. From the hashed roster, ranks 1–8 supplied training, 9–12 validation, and 29–44 testing. Ranks 13–28 and six earlier donors were excluded. We used the smallest specimen ID per mouse. One step per eligible band and the first Noise 2 sweep were chosen before voltage QC. No test donor or selected sweep was excluded. Experimenter-selected stimuli may carry information about excitability.</p>
+<p>IVSCC 1.0 recordings were in SI units at 50 or 200 kHz. We converted to mV and pA, aligned command onset without lag search, and subtracted the preceding 100 ms voltage median. Unmasked 1 ms means include action potentials. Native samples are left-aligned, model states right-aligned within 0.1 ms. Recorded events cross −20 mV upward with 2 ms dead time. Models report grid-edge resets. These definitions differ. F1 uses one-to-one matches. Shifting predictions by multiples of 50 ms through 950 ms preserves counts but does not provide a formal null distribution.</p>
+<h3>Selection and decision</h3>
+<p>Each five-parameter fit used 96 initial proposals and 32 adaptive proposals, then eight validation candidates. Identical budgets allow different adaptive centers. The joint objective was RMSE + absolute count error + 10(1 − F1). Both-silent F1 equals one during fitting. Four LIF training commands incurred the failure penalty. No selected model failed. We measured 3,960 traces per arm in 7.04 s for restricted LTS, 2.61 s for LIF and 7.66 s for wide LTS including transport and scoring. These are single CPU timings.</p>
+<p>Success required the sign tests at 0.05 and mean F1 gains above 0.05 against all three comparators, active F1 ≥0.50, excess ≥0.10, count MAE ≤5, RMSE ≤12 mV and ≤1 mV worse than each comparator, with complete predictions. Intervals resample whole donors 10,000 times with seed 7331, conditional on one optimizer seed. No equivalence claim follows from failure.</p>
+<h3>Interpretation and reproducibility</h3>
+<p>Restricted LTS implies 75.1 MΩ linearized input resistance, C/G 17.7 ms and recovery scale 25.1 ms. Wide LTS exceeded four box limits. Box membership does not establish physiology. Brian2, NEST and NEURON checks cover specific numerical cases. The original synthetic circuit matched 18/56 physiological targets. The separate synthetic M1 study failed at all 49 settings. Physical GPU performance, clinical validity and independent publication review remain untested.</p>
+<p class="refs"><b>Evidence.</b> <a href="@@SOURCE@@PROTOCOL.md">Protocol</a> · <a href="@@SOURCE@@lock.json">Lock</a> · <a href="@@SOURCE@@fit.json.gz">Fitting ledger</a> · <a href="@@SOURCE@@signals.json.gz">Derived signals and NWB hashes</a> · <a href="@@SOURCE@@result.json">All outcomes</a>. Allen Institute for Brain Science, <a href="https://celltypes.brain-map.org/">Allen Cell Types Database</a>, accessed 28 Dec 2026. <a href="https://alleninstitute.org/legal/terms-of-use">Noncommercial research terms</a>. No endorsement.</p>
+<p class="refs"><b>Related work.</b> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5818568/">Teeter et al. (2018)</a> evaluated cell-specific GLIFs on held-out noise. <a href="https://arxiv.org/abs/2611.06933">Ghafourpour et al. (2026, preprint)</a> condition on cellular features. <a href="https://arxiv.org/abs/2610.06520">Schofield et al. (2026, preprint)</a> model distributions of responses. Their tasks and inputs preclude a direct performance ranking here.</p>
+</article></main>
+<script>
+const evidence=@@DATA@@;
+const sweep=document.querySelector('#sweep'), model=document.querySelector('#model');
+for (const [i,t] of evidence.cases.entries()) sweep.add(new Option(t.donor+' · '+t.stim+' · '+t.key,i));
+for (const [key,name] of Object.entries(evidence.names)) model.add(new Option(name,key));
+sweep.value=evidence.cases.findIndex(t=>t.stim==='150 pA');
+function inspect(){
+ const t=evidence.cases[sweep.value], a=model.value, e=t.events[a];
+ let s='<g font-family="Arial,sans-serif" font-size="16" fill="#18343e">';
+ for (const [list,y,name,col] of [[t.recorded,33,'Recorded','#17675f'],[e,85,'Model','#a63c16']]) {
+  s+='<text x="10" y="'+(y+5)+'">'+name+' ('+list.length+')</text><path stroke="#ccd6d4" d="M138 '+y+'H711"/>';
+  for(const x of list)s+='<path stroke="'+col+'" stroke-width="2" d="M'+(138+.573*x)+' '+(y-14)+'v28"><title>'+x+' ms</title></path>';
+ }
+ for (const ms of [0,250,500,750,1000])s+='<text x="'+(138+.573*ms)+'" y="132" text-anchor="middle">'+ms+'</text>';
+ document.querySelector('#spikes').innerHTML=s+'<text x="10" y="132">Time (ms)</text></g>';
+ document.querySelector('#stats').textContent='Voltage RMSE '+t.rmse[a].toFixed(2)+' mV · Count error '+Math.abs(t.recorded.length-e.length)+' · Active F1 '+(t.timing[a]===null?'unavailable':t.timing[a].toFixed(3));
+}
+sweep.onchange=model.onchange=inspect;inspect();
+</script></body></html>

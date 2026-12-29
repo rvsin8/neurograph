@@ -1,0 +1,40 @@
+{
+  "archive_sha256": "c17f877d780609f5128153649c00cbb934503d81ddde6d396a400c5fe1add4e1",
+  "records": 9504,
+  "events": 41826707,
+  "blocked_matches": 2352,
+  "primary_sp_counts": [
+    7672,
+    6515
+  ],
+  "primary_ev_counts": [
+    19050,
+    18529
+  ],
+  "primary_delta_hz": [
+    -0.3347800925925926,
+    -0.6030092592592592,
+    -0.6083333333333333,
+    17.989583333333332
+  ],
+  "s1_sp_delta_hz": -0.35908564814814814,
+  "primary_votes": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0,
+    "joint": 0,
+    "reversal": 0,
+    "mediation": 0,
+    "blocked_equal": 12
+  },
+  "grid_passes": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 2,
+    "joint": 0,
+    "reversal": 0,
+    "mediation": 0,
+    "blocked_equal": 49
+  },
+  "verdict": "FAIL"
+}
