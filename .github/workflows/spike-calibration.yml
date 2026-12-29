@@ -1,0 +1,25 @@
+name: Spike calibration
+on:
+  pull_request:
+    paths: ['research/calibration/**', '.github/workflows/spike-calibration.yml']
+  push:
+    branches: [main, review/spike-calibration]
+    paths: ['research/calibration/**', '.github/workflows/spike-calibration.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.22.3'
+      - run: node --test research/calibration/test.mjs
+      - run: node research/calibration/audit.mjs > "$RUNNER_TEMP/diagnosis.json"
+      - run: node research/calibration/run.mjs --check
+      - run: python3 research/calibration/verify.py
+      - run: node research/calibration/raster.mjs | diff - research/calibration/raster.svg

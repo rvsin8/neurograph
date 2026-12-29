@@ -4,6 +4,10 @@
 
 NG-Allen-3 used the remaining ten donors in a separately authorized, preregistered study. All 54 catalog ranks are now allocated. No new fits, window changes, replacements or reuse as unseen test data. [Study closeout](research/transfer/README.md).
 
+## Development calibration closed
+
+[The bounded calibration experiment](research/calibration/README.md) failed its joint screen. Keep its predictor separate from the live circuit. A future study would need a separately authorized cohort, calibration currents that bracket the onset of firing and repeated fluctuating targets, with identical calibration access and a prespecified shift control. No donor substitutions or retuning to these forecasts.
+
 ## Historical instruction after NG-Allen-2
 
 **Stop fitting.** One prospective test completed, zero outcome-driven reruns. Do not change windows, recruit replacement cells, rescale the criteria or select a model on these 16 donors. Keep ranks 45–54 unused. Preserve the original M1 bundle separately.

@@ -1,5 +1,7 @@
 # Closed hypotheses
 
+- **Within-cell step interpolation.** Two calibration steps and an adaptive threshold failed the count and three timing gates. All seven active 70 pA targets were missed. Count improvements did not establish timing skill. [Plan and replay](research/calibration/README.md). No post-score fit.
+
 - **NG-Allen-3.** Timing was measurable on a stronger fluctuating stimulus. The model missed four active windows entirely. Count MAE was 18.75 versus 1.50 between repeats. The post hoc deterministic count floor equaled the target of five. Only the voltage allowance against the earlier restricted fit passed. The new cohort cannot isolate the effect of amplitude. [Evidence and limits](research/transfer/README.md).
 
 - **Original circuit.** Only 18/56 physiology comparisons agreed. The original 0.197 mV numerical mismatch was traced to nominal versus jittered parameters. Keep that failure and the separate correction in [the numerical record](SIMULATOR_COMPARISON.md). The direct-projection and fitted-gain limitations remain in [the experiment log](EXPERIMENT_LOG.md).

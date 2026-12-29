@@ -4,6 +4,8 @@ A model of a small piece of cortex that you can watch, disturb and measure in th
 
 **Explore a burst.** Run the evoked response, then drag the timeline to 120 ms. The arrow buttons beside the spike counts jump between recorded event times. E and I count all excitatory and inhibitory spikes in the preceding 5 ms, including the current step. Open **Model → Stimulus transfer** for the paired donor recordings. [Interface guide and checks](docs/interface.md)
 
+**[Why 54 predictions for 919 recorded spikes?](research/calibration/README.md)** Only 15 matched within 5 ms. A development-only experiment reduced count and voltage errors through cell calibration. Adaptive timing F1 was 0.105 versus 0.101 after timing shifts. The model failed the screen and stays outside the live network. [See the spike trains](research/calibration/raster.svg)
+
 **NG-Allen-3 · The same noise twice** · [Report and intervals](research/transfer/README.md) · [Paired spike viewer](public/transfer.html) · [Protocol](research/transfer/PROTOCOL.md) · [Independent replication kit for studies 1 and 2](research/replication/README.md)
 
 **A stronger stimulus made timing measurable. The model still failed.** Eight of ten fresh mice had repeat Noise 2 sweeps. All eight fired on both presentations. Timing F1 was 0.741 between repeats and 0.144 for the restricted model, versus 0.138 after shifting its spikes. The model emitted 192 spikes against 480 recorded. One of ten criteria passed. Run `bash research/transfer/check.sh` offline. [Research readiness](RESEARCH_STATE.md) is 9/10. Independent human replication is outstanding.
