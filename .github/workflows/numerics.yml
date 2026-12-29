@@ -33,3 +33,17 @@ jobs:
         run: bash research/fidelity/reproduce.sh check
       - name: Rebuild source-linked dashboard and figures offline
         run: bash research/fidelity/reproduce.sh render
+      - name: Verify the repeat-stimulus test and render all pairs offline
+        run: bash research/transfer/check.sh
+      - name: Verify the replication overlay
+        run: cd research/replication && sha256sum -c SHA256SUMS
+      - name: Check out the exact human review target separately
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 5287ee0fa3f7949df34c42ebfff9d1b2e30dd51a
+          path: frozen-allen
+          persist-credentials: false
+      - name: Exercise the pinned reference profile without claiming human review
+        if: github.event_name == 'pull_request'
+        run: python research/replication/run.py --source frozen-allen --out "$RUNNER_TEMP/allen-reference"

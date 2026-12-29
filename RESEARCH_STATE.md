@@ -1,5 +1,13 @@
 # NeuroGraph research state · 28 December 2026
 
+**9/10 for research use. NG-Allen-3 closed.** [Report](research/transfer/README.md) · [Viewer](public/transfer.html) · [Study lock](research/transfer/LOCK.sha256) · [Human replication kit](research/replication/README.md).
+
+Carry forward the eight documented points below. The ninth is adequate active stimulus transfer coverage under the specified minimum of eight mice. Ten new donors were committed, two lacked Noise 2, and eight supplied two valid active windows each. The inputs matched exactly within mouse. An independent native reader verified all 16 windows and a separate solver verified 64 predictions, the donor intervals and the failed decision. Nine of ten model criteria failed. Evidence coverage is distinct from model accuracy, statistical power, GPU testing and publication.
+
+Only a dated, independent researcher replication of the two earlier studies with discrepancies addressed can close the last point. The runner, example receipt and automated verification supply no human assessment. No external report received. Ranks 45–54 were untouched in NG-Allen-2 and are now consumed by the distinct NG-Allen-3 authorization. All three studies stay frozen.
+
+## Historical checkpoint · NG-Allen-2
+
 **NG-Allen-2 closed with a negative result.** [Report](research/fidelity/NeuroGraph-Joint-Fidelity.pdf) · [Replay and audit history](research/fidelity/README.md) · [Claims](CLAIMS_LEDGER.md) · [Failures](FAILED_HYPOTHESES.md) · [Next action](NEXT_ACTION.md).
 
 The verified main base was 549cec0ad268f0890cfb7eca4ee7b78115a615ae. The separate archived M1 study listed local tip 044bad7174a65ce58d4655006c0ccb6d2b012820. It was examined as an independent synthetic study. No circuit edits or additional grid runs. The versioned protocol at 0bd4ca7 preceded fitting. The evaluation ran from 8ae2f1a and its frozen evidence is at c563738566ab2168ae2902012dfe60230910174d.
