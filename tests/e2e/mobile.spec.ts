@@ -82,3 +82,21 @@ test('held-out recordings fit a phone and keep all comparison controls reachable
   await dialog.getByRole('button', { name: 'Close held-out responses' }).tap();
   await expect(dialog).toHaveCount(0);
 });
+
+test('five-digit time and spike controls fit the smallest phone after a long free run', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await open(page);
+  await read(page, ({ store }) => {
+    store.getState().openExperiment(null);
+    const s = store.getState();
+    s.playback!.skipTo(100010);
+    s.sync();
+    s.seek(100010);
+  });
+  await expect(page.locator('.clock-time')).toHaveText('10001.0');
+  await expect(page.getByRole('button', { name: 'Next spike' })).toBeInViewport({ ratio: 1 });
+  const bar = page.locator('.dock-bar');
+  expect(await bar.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+  await page.getByRole('button', { name: 'Previous spike' }).tap();
+  await expect(page.getByRole('button', { name: 'Next spike' })).toBeEnabled();
+});

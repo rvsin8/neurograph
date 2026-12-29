@@ -196,6 +196,13 @@
   .transport .icon-button { width:29px; }
   .spike-transport button { width:30px; }
   .spike-window strong { font-size:13px; gap:5px; }
+  .clock-time { font-size:18px; min-width:0; }
+  .spike-transport { gap:3px; }
+}
+@media (max-width:359px) {
+  .spike-caption { display:none; }
+  .clock { margin-left:0; }
+  .clock-time { font-size:17px; }
 }
 @media (max-height:520px) {
   .side, .setup { bottom:calc(170px + max(2px,env(safe-area-inset-bottom))); border-radius:0; max-width:100%; }

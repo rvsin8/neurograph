@@ -52,7 +52,7 @@ export function SpikeTransport() {
   return <div className="spike-transport" role="group" aria-label="Recorded spike navigation">
     <button aria-label="Previous spike" title="Previous recorded spike" disabled={!s.previous} onClick={()=>visit(-1)}><Icon name="back"/></button>
     <div className="spike-window" title="Spikes across the whole circuit in the preceding 5 ms, including this step">
-      <span>Spikes · 5 ms</span>
+      <span><span className="spike-caption">Spikes · </span>5 ms</span>
       <strong><span aria-label={s.e+' excitatory spikes'}>E {s.e}</span><span aria-label={s.i+' inhibitory spikes'}>I {s.i}</span></strong>
     </div>
     <button aria-label="Next spike" title="Next recorded spike" disabled={!s.next} onClick={()=>visit(1)}><Icon name="back"/></button>

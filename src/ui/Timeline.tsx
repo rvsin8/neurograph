@@ -235,17 +235,23 @@ function draw({ g, w, h }: Surface, { a, span }: { a: number; span: number }, cu
   g.fillStyle = 'rgba(236,232,223,0.5)';
   if (headX > 0) g.fillRect(Math.max(0, X(session.tail)), bottom, Math.min(w, headX) - Math.max(0, X(session.tail)), 1);
   const every = span * DT > 320 ? 100 : 50;
-  const crowded = ((every / DT) * w) / span < 58;
-  for (let t = Math.ceil((a * DT) / every) * every; t <= b * DT + 1e-6; t += every) {
+  // Reserve the last tick and its unit first. Measure the actual digits so
+  // long free runs and narrow screens cannot fuse adjacent time labels.
+  const lastTick = Math.floor((b * DT + 1e-6) / every) * every;
+  let available = w;
+  g.textAlign = 'left';
+  for (let t = lastTick; t >= a * DT - 1e-6; t -= every) {
     const x = X(t / DT);
     g.fillStyle = 'rgba(236,232,223,0.35)';
     g.fillRect(Math.min(w - 1, Math.round(x)), bottom, 1, 4);
     g.fillStyle = TEXT.secondary;
-    g.textAlign = x < 14 ? 'left' : x > w - 24 ? 'right' : 'center';
-    // The unit stands at the last tick. It needs the room of the label before it on a narrow screen.
-    const after = Math.floor((b * DT + 1e-6 - t) / every);
-    if (after === 1 && crowded) continue;
-    g.fillText(after === 0 ? `${t} ms` : `${t}`, Math.min(w, Math.max(0, x)), h - 3);
+    const label = t === lastTick ? `${t} ms` : String(t);
+    const width = g.measureText(label).width;
+    const anchor = x < 14 ? x : x > w - 24 ? x - width : x - width / 2;
+    const left = Math.max(0, Math.min(w - width, anchor));
+    if (left + width > available + 0.01) continue;
+    g.fillText(label, left, h - 3);
+    available = left - 8;
   }
 
   if (cursor !== null) {
