@@ -22,3 +22,4 @@ jobs:
       - run: node research/calibration/audit.mjs > "$RUNNER_TEMP/diagnosis.json"
       - run: node research/calibration/run.mjs --check
       - run: python3 research/calibration/verify.py
+      - run: node research/calibration/raster.mjs | diff - research/calibration/raster.svg

@@ -6,6 +6,10 @@ Carry forward the eight documented points below. The ninth is adequate active st
 
 Only a dated, independent researcher replication of the two earlier studies with discrepancies addressed can close the last point. The runner, example receipt and automated verification supply no human assessment. No external report received. Ranks 45–54 were untouched in NG-Allen-2 and are now consumed by the distinct NG-Allen-3 authorization. All three studies stay frozen.
 
+## Development follow-up · calibration
+
+[One within-cell experiment](research/calibration/README.md) used 12 previously allocated development mice. The calibrated adaptive model improved count and voltage versus its pooled counterpart. Timing F1 exceeded shifts by 0.004 [−0.024, +0.030]. Four of six gates failed. Keep the predictor experimental. Readiness stays 9/10. The three test cohorts, original circuit and M1 evidence are unchanged.
+
 ## Historical checkpoint · NG-Allen-2
 
 **NG-Allen-2 closed with a negative result.** [Report](research/fidelity/NeuroGraph-Joint-Fidelity.pdf) · [Replay and audit history](research/fidelity/README.md) · [Claims](CLAIMS_LEDGER.md) · [Failures](FAILED_HYPOTHESES.md) · [Next action](NEXT_ACTION.md).

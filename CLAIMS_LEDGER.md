@@ -2,6 +2,9 @@
 
 | Claim | Status and boundary | Evidence |
 |---|---|---|
+| The fitted LIF located 54 recorded spikes | False. There were 54 emissions, 15 matches within 5 ms, 39 false positives and 904 missed events. | [Trace replay](research/calibration/audit.mjs) |
+| Within-cell calibration reduced adaptive count and voltage errors | Descriptive development result on 12 mice. Count MAE fell from 15.04 to 7.96 and RMSE from 12.47 to 6.76 mV. | [Paired results](research/calibration/results.json) |
+| Adaptive thresholds rescued precise timing | Failed. Active F1 0.105 versus 0.101 after shifts. Nine active commands elicited no prediction. | [Plan](research/calibration/PLAN.md) · [Forecasts](research/calibration/raster.svg) |
 | A different stimulus provided enough active repeats to evaluate timing | Supported at the registered minimum. Eight mice with two active windows each. Two missing Noise 2 protocols. No substitutions. | [Protocol](research/transfer/PROTOCOL.md) · [Manifest](research/transfer/signals.json.gz) |
 | Joint restricted LTS predicted those repeated responses adequately | Failed 9/10 criteria. F1 0.144, shifted 0.138, repeat 0.741. F1 minus shift interval includes zero. No population superiority. | [All scores](research/transfer/result.json) · [Reconstruction](research/transfer/check.json) |
 | A researcher independently replicated the original two studies | Pending. Automated checks and a prepared form cannot establish independence. | [Kit](research/replication/README.md) · [Blank report](research/replication/REPORT.md) |
