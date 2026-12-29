@@ -1,0 +1,3645 @@
+{
+  "activeMice": 10,
+  "activeSweeps": 14,
+  "recorded": 264,
+  "summary": {
+    "published": {
+      "f1": 0,
+      "shifted": 0,
+      "excess": 0,
+      "first5": 0,
+      "count": 13.083333333,
+      "rmse": 10.397134071,
+      "emitted": 0,
+      "matched": 0,
+      "missedActive": 14,
+      "falseActive": 0
+    },
+    "poolOld": {
+      "f1": 0,
+      "shifted": 0,
+      "excess": 0,
+      "first5": 0,
+      "count": 13.083333333,
+      "rmse": 10.716685549,
+      "emitted": 0,
+      "matched": 0,
+      "missedActive": 14,
+      "falseActive": 0
+    },
+    "cellOld": {
+      "f1": 0.05847633,
+      "shifted": 0.067435639,
+      "excess": -0.00895931,
+      "first5": 0.05,
+      "count": 9.833333333,
+      "rmse": 7.452042118,
+      "emitted": 75,
+      "matched": 35,
+      "missedActive": 11,
+      "falseActive": 0
+    },
+    "poolLIF": {
+      "f1": 0.04782231,
+      "shifted": 0.071377037,
+      "excess": -0.023554727,
+      "first5": 0,
+      "count": 14.5,
+      "rmse": 9.678839901,
+      "emitted": 158,
+      "matched": 18,
+      "missedActive": 7,
+      "falseActive": 2
+    },
+    "cellLIF": {
+      "f1": 0.097365218,
+      "shifted": 0.102365244,
+      "excess": -0.005000025,
+      "first5": 0.05,
+      "count": 7.333333333,
+      "rmse": 8.08231712,
+      "emitted": 112,
+      "matched": 48,
+      "missedActive": 9,
+      "falseActive": 0
+    },
+    "poolAdaptive": {
+      "f1": 0.086133569,
+      "shifted": 0.063694499,
+      "excess": 0.02243907,
+      "first5": 0.3,
+      "count": 15.041666667,
+      "rmse": 12.470371147,
+      "emitted": 168,
+      "matched": 21,
+      "missedActive": 3,
+      "falseActive": 4
+    },
+    "cellAdaptive": {
+      "f1": 0.105148341,
+      "shifted": 0.100833117,
+      "excess": 0.004315223,
+      "first5": 0.25,
+      "count": 7.958333333,
+      "rmse": 6.762598338,
+      "emitted": 137,
+      "matched": 57,
+      "missedActive": 9,
+      "falseActive": 0
+    }
+  },
+  "shifts": {
+    "published": {
+      "n": 10,
+      "mean": 0,
+      "low": 0,
+      "high": 0
+    },
+    "poolOld": {
+      "n": 10,
+      "mean": 0,
+      "low": 0,
+      "high": 0
+    },
+    "cellOld": {
+      "n": 10,
+      "mean": -0.00895931,
+      "low": -0.022257796,
+      "high": 0.000489746
+    },
+    "poolLIF": {
+      "n": 10,
+      "mean": -0.023554727,
+      "low": -0.054111969,
+      "high": 0.005379553
+    },
+    "cellLIF": {
+      "n": 10,
+      "mean": -0.005000025,
+      "low": -0.022685539,
+      "high": 0.013909317
+    },
+    "poolAdaptive": {
+      "n": 10,
+      "mean": 0.02243907,
+      "low": -0.011785598,
+      "high": 0.061519793
+    },
+    "cellAdaptive": {
+      "n": 10,
+      "mean": 0.004315223,
+      "low": -0.023707665,
+      "high": 0.029792153
+    }
+  },
+  "contrasts": {
+    "cellAdaptive-poolAdaptive": {
+      "f1": {
+        "n": 10,
+        "mean": 0.019014771,
+        "low": -0.057151974,
+        "high": 0.1006811
+      },
+      "count": {
+        "n": 12,
+        "mean": -7.083333333,
+        "low": -10.5,
+        "high": -3.541666667
+      },
+      "rmse": {
+        "n": 12,
+        "mean": -5.707772809,
+        "low": -8.585839565,
+        "high": -3.038594458
+      },
+      "excess": {
+        "n": 10,
+        "mean": -0.018123846,
+        "low": -0.058631103,
+        "high": 0.021342968
+      },
+      "first5": {
+        "n": 10,
+        "mean": -0.05,
+        "low": -0.3,
+        "high": 0.15
+      }
+    },
+    "cellAdaptive-cellLIF": {
+      "f1": {
+        "n": 10,
+        "mean": 0.007783122,
+        "low": -0.061081402,
+        "high": 0.069801724
+      },
+      "count": {
+        "n": 12,
+        "mean": 0.625,
+        "low": -3.25,
+        "high": 5.25
+      },
+      "rmse": {
+        "n": 12,
+        "mean": -1.319718781,
+        "low": -3.249834879,
+        "high": 0.320427775
+      },
+      "excess": {
+        "n": 10,
+        "mean": 0.009315249,
+        "low": -0.034253883,
+        "high": 0.044647712
+      },
+      "first5": {
+        "n": 10,
+        "mean": 0.2,
+        "low": 0,
+        "high": 0.5
+      }
+    },
+    "cellAdaptive-cellOld": {
+      "f1": {
+        "n": 10,
+        "mean": 0.046672011,
+        "low": 0.013903743,
+        "high": 0.081922937
+      },
+      "count": {
+        "n": 12,
+        "mean": -1.875,
+        "low": -4.875,
+        "high": 0.541666667
+      },
+      "rmse": {
+        "n": 12,
+        "mean": -0.68944378,
+        "low": -1.938753329,
+        "high": 0.396589275
+      },
+      "excess": {
+        "n": 10,
+        "mean": 0.013274533,
+        "low": -0.018134464,
+        "high": 0.04386398
+      },
+      "first5": {
+        "n": 10,
+        "mean": 0.2,
+        "low": 0,
+        "high": 0.5
+      }
+    },
+    "cellLIF-poolLIF": {
+      "f1": {
+        "n": 10,
+        "mean": 0.049542909,
+        "low": -0.01100713,
+        "high": 0.119997454
+      },
+      "count": {
+        "n": 12,
+        "mean": -7.166666667,
+        "low": -11.083333333,
+        "high": -3.458333333
+      },
+      "rmse": {
+        "n": 12,
+        "mean": -1.596522781,
+        "low": -3.982468088,
+        "high": 0.641105973
+      },
+      "excess": {
+        "n": 10,
+        "mean": 0.018554702,
+        "low": -0.013257786,
+        "high": 0.052451711
+      },
+      "first5": {
+        "n": 10,
+        "mean": 0.05,
+        "low": 0,
+        "high": 0.15
+      }
+    },
+    "cellLIF-cellOld": {
+      "f1": {
+        "n": 10,
+        "mean": 0.038888889,
+        "low": 0,
+        "high": 0.088888889
+      },
+      "count": {
+        "n": 12,
+        "mean": -2.5,
+        "low": -6.5,
+        "high": 0
+      },
+      "rmse": {
+        "n": 12,
+        "mean": 0.630275001,
+        "low": -0.320790083,
+        "high": 2.230534317
+      },
+      "excess": {
+        "n": 10,
+        "mean": 0.003959284,
+        "low": -0.009420546,
+        "high": 0.020281234
+      },
+      "first5": {
+        "n": 10,
+        "mean": 0,
+        "low": 0,
+        "high": 0
+      }
+    },
+    "poolLIF-poolOld": {
+      "f1": {
+        "n": 10,
+        "mean": 0.04782231,
+        "low": 0.018977591,
+        "high": 0.078804563
+      },
+      "count": {
+        "n": 12,
+        "mean": 1.416666667,
+        "low": -2,
+        "high": 5.041666667
+      },
+      "rmse": {
+        "n": 12,
+        "mean": -1.037845648,
+        "low": -3.675939239,
+        "high": 1.721219469
+      },
+      "excess": {
+        "n": 10,
+        "mean": -0.023554727,
+        "low": -0.054111969,
+        "high": 0.005379553
+      },
+      "first5": {
+        "n": 10,
+        "mean": 0,
+        "low": 0,
+        "high": 0
+      }
+    },
+    "cellOld-poolOld": {
+      "f1": {
+        "n": 10,
+        "mean": 0.05847633,
+        "low": 0,
+        "high": 0.13928441
+      },
+      "count": {
+        "n": 12,
+        "mean": -3.25,
+        "low": -7.333333333,
+        "high": 0
+      },
+      "rmse": {
+        "n": 12,
+        "mean": -3.264643431,
+        "low": -5.361597776,
+        "high": -1.697831649
+      },
+      "excess": {
+        "n": 10,
+        "mean": -0.00895931,
+        "low": -0.022257796,
+        "high": 0.000489746
+      },
+      "first5": {
+        "n": 10,
+        "mean": 0.05,
+        "low": 0,
+        "high": 0.15
+      }
+    },
+    "poolAdaptive-poolLIF": {
+      "f1": {
+        "n": 10,
+        "mean": 0.038311259,
+        "low": -0.009139534,
+        "high": 0.090119181
+      },
+      "count": {
+        "n": 12,
+        "mean": 0.541666667,
+        "low": -0.833333333,
+        "high": 1.916666667
+      },
+      "rmse": {
+        "n": 12,
+        "mean": 2.791531246,
+        "low": 1.639581744,
+        "high": 3.897157172
+      },
+      "excess": {
+        "n": 10,
+        "mean": 0.045993797,
+        "low": -0.011923083,
+        "high": 0.104022425
+      },
+      "first5": {
+        "n": 10,
+        "mean": 0.3,
+        "low": 0,
+        "high": 0.6
+      }
+    }
+  },
+  "gates": {
+    "coverage": true,
+    "vsPool": false,
+    "vsLIF": false,
+    "vsShift": false,
+    "count": false,
+    "voltage": true
+  },
+  "advance": false,
+  "donors": [
+    {
+      "donor": 475849740,
+      "arms": {
+        "published": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 1.5,
+          "rmse": 3.313894021
+        },
+        "poolOld": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 1.5,
+          "rmse": 3.647572634
+        },
+        "cellOld": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 1.5,
+          "rmse": 3.647572634
+        },
+        "poolLIF": {
+          "f1": 0,
+          "shifted": 0.053613054,
+          "excess": -0.053613054,
+          "first5": 0,
+          "count": 10,
+          "rmse": 7.751554542
+        },
+        "cellLIF": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 1.5,
+          "rmse": 3.647572634
+        },
+        "poolAdaptive": {
+          "f1": 0.064516129,
+          "shifted": 0.05408928,
+          "excess": 0.010426849,
+          "first5": 1,
+          "count": 12.5,
+          "rmse": 11.465105817
+        },
+        "cellAdaptive": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 1.5,
+          "rmse": 3.88698943
+        }
+      }
+    },
+    {
+      "donor": 476487145,
+      "arms": {
+        "published": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 21,
+          "rmse": 10.098328079
+        },
+        "poolOld": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 21,
+          "rmse": 10.590001041
+        },
+        "cellOld": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 21,
+          "rmse": 8.523960457
+        },
+        "poolLIF": {
+          "f1": 0.047619048,
+          "shifted": 0.070947571,
+          "excess": -0.023328523,
+          "first5": 0,
+          "count": 16.5,
+          "rmse": 9.062893128
+        },
+        "cellLIF": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 21,
+          "rmse": 8.523960457
+        },
+        "poolAdaptive": {
+          "f1": 0.055555556,
+          "shifted": 0.027216611,
+          "excess": 0.028338945,
+          "first5": 0,
+          "count": 19.5,
+          "rmse": 8.763747976
+        },
+        "cellAdaptive": {
+          "f1": 0.116666667,
+          "shifted": 0.148821549,
+          "excess": -0.032154882,
+          "first5": 0,
+          "count": 7.5,
+          "rmse": 10.8967073
+        }
+      }
+    },
+    {
+      "donor": 531017852,
+      "arms": {
+        "published": {
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null,
+          "count": 0,
+          "rmse": 3.232810687
+        },
+        "poolOld": {
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null,
+          "count": 0,
+          "rmse": 1.758523394
+        },
+        "cellOld": {
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null,
+          "count": 0,
+          "rmse": 0.64403825
+        },
+        "poolLIF": {
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null,
+          "count": 11.5,
+          "rmse": 9.181170854
+        },
+        "cellLIF": {
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null,
+          "count": 0,
+          "rmse": 0.64403825
+        },
+        "poolAdaptive": {
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null,
+          "count": 14,
+          "rmse": 14.724867496
+        },
+        "cellAdaptive": {
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null,
+          "count": 0,
+          "rmse": 0.64403825
+        }
+      }
+    },
+    {
+      "donor": 489768888,
+      "arms": {
+        "published": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 13.5,
+          "rmse": 15.046018598
+        },
+        "poolOld": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 13.5,
+          "rmse": 15.95733922
+        },
+        "cellOld": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 13.5,
+          "rmse": 14.599609656
+        },
+        "poolLIF": {
+          "f1": 0.121212121,
+          "shifted": 0.064891338,
+          "excess": 0.056320784,
+          "first5": 0,
+          "count": 9,
+          "rmse": 11.503299599
+        },
+        "cellLIF": {
+          "f1": 0.166666667,
+          "shifted": 0.102453102,
+          "excess": 0.064213564,
+          "first5": 0,
+          "count": 4.5,
+          "rmse": 14.293548166
+        },
+        "poolAdaptive": {
+          "f1": 0.03125,
+          "shifted": 0.075441919,
+          "excess": -0.044191919,
+          "first5": 0,
+          "count": 8,
+          "rmse": 15.511655086
+        },
+        "cellAdaptive": {
+          "f1": 0.039215686,
+          "shifted": 0.128342246,
+          "excess": -0.08912656,
+          "first5": 0,
+          "count": 3,
+          "rmse": 11.575859756
+        }
+      }
+    },
+    {
+      "donor": 325632924,
+      "arms": {
+        "published": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 33,
+          "rmse": 19.003957079
+        },
+        "poolOld": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 33,
+          "rmse": 19.68616843
+        },
+        "cellOld": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 33,
+          "rmse": 7.047556354
+        },
+        "poolLIF": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 33,
+          "rmse": 12.820463352
+        },
+        "cellLIF": {
+          "f1": 0.222222222,
+          "shifted": 0.25701459,
+          "excess": -0.034792368,
+          "first5": 0,
+          "count": 12,
+          "rmse": 15.881390171
+        },
+        "poolAdaptive": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 33,
+          "rmse": 16.396816379
+        },
+        "cellAdaptive": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 33,
+          "rmse": 7.047556354
+        }
+      }
+    },
+    {
+      "donor": 473879701,
+      "arms": {
+        "published": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 6,
+          "rmse": 17.80047767
+        },
+        "poolOld": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 6,
+          "rmse": 18.527865856
+        },
+        "cellOld": {
+          "f1": 0,
+          "shifted": 0.065268065,
+          "excess": -0.065268065,
+          "first5": 0,
+          "count": 1,
+          "rmse": 14.968378561
+        },
+        "poolLIF": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 6,
+          "rmse": 11.642371395
+        },
+        "cellLIF": {
+          "f1": 0,
+          "shifted": 0.055096419,
+          "excess": -0.055096419,
+          "first5": 0,
+          "count": 1,
+          "rmse": 15.406895227
+        },
+        "poolAdaptive": {
+          "f1": 0,
+          "shifted": 0.04040404,
+          "excess": -0.04040404,
+          "first5": 0,
+          "count": 3,
+          "rmse": 14.013549199
+        },
+        "cellAdaptive": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 6,
+          "rmse": 9.200780142
+        }
+      }
+    },
+    {
+      "donor": 475849744,
+      "arms": {
+        "published": {
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null,
+          "count": 0,
+          "rmse": 5.958794518
+        },
+        "poolOld": {
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null,
+          "count": 0,
+          "rmse": 4.604096224
+        },
+        "cellOld": {
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null,
+          "count": 0,
+          "rmse": 1.458174737
+        },
+        "poolLIF": {
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null,
+          "count": 11.5,
+          "rmse": 10.931654064
+        },
+        "cellLIF": {
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null,
+          "count": 0,
+          "rmse": 1.458174737
+        },
+        "poolAdaptive": {
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null,
+          "count": 14,
+          "rmse": 17.024942274
+        },
+        "cellAdaptive": {
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null,
+          "count": 0,
+          "rmse": 1.458174737
+        }
+      }
+    },
+    {
+      "donor": 500966318,
+      "arms": {
+        "published": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 5.5,
+          "rmse": 4.718752734
+        },
+        "poolOld": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 5.5,
+          "rmse": 5.394931973
+        },
+        "cellOld": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 5.5,
+          "rmse": 5.394931973
+        },
+        "poolLIF": {
+          "f1": 0.058823529,
+          "shifted": 0.146761735,
+          "excess": -0.087938206,
+          "first5": 0,
+          "count": 6,
+          "rmse": 7.643358538
+        },
+        "cellLIF": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 5.5,
+          "rmse": 3.952427628
+        },
+        "poolAdaptive": {
+          "f1": 0.266666667,
+          "shifted": 0.136700337,
+          "excess": 0.12996633,
+          "first5": 1,
+          "count": 5.5,
+          "rmse": 6.89545352
+        },
+        "cellAdaptive": {
+          "f1": 0.153846154,
+          "shifted": 0.123543124,
+          "excess": 0.03030303,
+          "first5": 1,
+          "count": 2,
+          "rmse": 6.108672264
+        }
+      }
+    },
+    {
+      "donor": 478055660,
+      "arms": {
+        "published": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 25.5,
+          "rmse": 13.627936409
+        },
+        "poolOld": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 25.5,
+          "rmse": 14.455836583
+        },
+        "cellOld": {
+          "f1": 0.180722892,
+          "shifted": 0.207496653,
+          "excess": -0.026773762,
+          "first5": 0.5,
+          "count": 5.5,
+          "rmse": 11.772170708
+        },
+        "poolLIF": {
+          "f1": 0.076923077,
+          "shifted": 0.074397824,
+          "excess": 0.002525253,
+          "first5": 0,
+          "count": 21,
+          "rmse": 10.561551723
+        },
+        "cellLIF": {
+          "f1": 0.180722892,
+          "shifted": 0.207496653,
+          "excess": -0.026773762,
+          "first5": 0.5,
+          "count": 5.5,
+          "rmse": 11.772170708
+        },
+        "poolAdaptive": {
+          "f1": 0.058823529,
+          "shifted": 0.089576694,
+          "excess": -0.030753164,
+          "first5": 0,
+          "count": 20,
+          "rmse": 14.122584393
+        },
+        "cellAdaptive": {
+          "f1": 0.277108434,
+          "shifted": 0.206644761,
+          "excess": 0.070463673,
+          "first5": 0.5,
+          "count": 5.5,
+          "rmse": 9.727189651
+        }
+      }
+    },
+    {
+      "donor": 490257182,
+      "arms": {
+        "published": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 11,
+          "rmse": 10.303152853
+        },
+        "poolOld": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 11,
+          "rmse": 10.94809351
+        },
+        "cellOld": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 11,
+          "rmse": 5.17192756
+        },
+        "poolLIF": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 11,
+          "rmse": 5.17192756
+        },
+        "cellLIF": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 11,
+          "rmse": 5.211442928
+        },
+        "poolAdaptive": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 11,
+          "rmse": 7.824741941
+        },
+        "cellAdaptive": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 11,
+          "rmse": 4.620048523
+        }
+      }
+    },
+    {
+      "donor": 473879713,
+      "arms": {
+        "published": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 35.5,
+          "rmse": 13.019414532
+        },
+        "poolOld": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 35.5,
+          "rmse": 13.480977763
+        },
+        "cellOld": {
+          "f1": 0.404040404,
+          "shifted": 0.401591674,
+          "excess": 0.00244873,
+          "first5": 0,
+          "count": 21.5,
+          "rmse": 9.396083317
+        },
+        "poolLIF": {
+          "f1": 0.137931034,
+          "shifted": 0.262394055,
+          "excess": -0.124463021,
+          "first5": 0,
+          "count": 27.5,
+          "rmse": 11.662716072
+        },
+        "cellLIF": {
+          "f1": 0.404040404,
+          "shifted": 0.401591674,
+          "excess": 0.00244873,
+          "first5": 0,
+          "count": 21.5,
+          "rmse": 9.396083317
+        },
+        "poolAdaptive": {
+          "f1": 0.2,
+          "shifted": 0.159343434,
+          "excess": 0.040656566,
+          "first5": 1,
+          "count": 32.5,
+          "rmse": 13.62553108
+        },
+        "cellAdaptive": {
+          "f1": 0.464646465,
+          "shifted": 0.400979492,
+          "excess": 0.063666973,
+          "first5": 1,
+          "count": 21.5,
+          "rmse": 10.66115421
+        }
+      }
+    },
+    {
+      "donor": 484776063,
+      "arms": {
+        "published": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 4.5,
+          "rmse": 8.642071672
+        },
+        "poolOld": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 4.5,
+          "rmse": 9.548819959
+        },
+        "cellOld": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 4.5,
+          "rmse": 6.800101212
+        },
+        "poolLIF": {
+          "f1": 0.035714286,
+          "shifted": 0.040764791,
+          "excess": -0.005050505,
+          "first5": 0,
+          "count": 11,
+          "rmse": 8.213117984
+        },
+        "cellLIF": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 4.5,
+          "rmse": 6.800101212
+        },
+        "poolAdaptive": {
+          "f1": 0.18452381,
+          "shifted": 0.054172679,
+          "excess": 0.13035113,
+          "first5": 0,
+          "count": 7.5,
+          "rmse": 9.275458602
+        },
+        "cellAdaptive": {
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0,
+          "count": 4.5,
+          "rmse": 5.324009443
+        }
+      }
+    }
+  ],
+  "calibrations": [
+    {
+      "donor": 475849740,
+      "sweeps": [
+        18,
+        33
+      ],
+      "indices": {
+        "poolOld": 49,
+        "cellOld": 49,
+        "poolLIF": 474,
+        "cellLIF": 49,
+        "poolAdaptive": 48,
+        "cellAdaptive": 454
+      }
+    },
+    {
+      "donor": 476487145,
+      "sweeps": [
+        23,
+        36
+      ],
+      "indices": {
+        "poolOld": 49,
+        "cellOld": 244,
+        "poolLIF": 69,
+        "cellLIF": 244,
+        "poolAdaptive": 388,
+        "cellAdaptive": 204
+      }
+    },
+    {
+      "donor": 531017852,
+      "sweeps": [
+        23,
+        38
+      ],
+      "indices": {
+        "poolOld": 49,
+        "cellOld": 169,
+        "poolLIF": 474,
+        "cellLIF": 169,
+        "poolAdaptive": 48,
+        "cellAdaptive": 169
+      }
+    },
+    {
+      "donor": 489768888,
+      "sweeps": [
+        23,
+        37
+      ],
+      "indices": {
+        "poolOld": 49,
+        "cellOld": 499,
+        "poolLIF": 69,
+        "cellLIF": 298,
+        "poolAdaptive": 220,
+        "cellAdaptive": 384
+      }
+    },
+    {
+      "donor": 325632924,
+      "sweeps": [
+        21,
+        34
+      ],
+      "indices": {
+        "poolOld": 49,
+        "cellOld": 144,
+        "poolLIF": 69,
+        "cellLIF": 468,
+        "poolAdaptive": 388,
+        "cellAdaptive": 144
+      }
+    },
+    {
+      "donor": 473879701,
+      "sweeps": [
+        25,
+        36
+      ],
+      "indices": {
+        "poolOld": 49,
+        "cellOld": 243,
+        "poolLIF": 474,
+        "cellLIF": 189,
+        "poolAdaptive": 321,
+        "cellAdaptive": 168
+      }
+    },
+    {
+      "donor": 475849744,
+      "sweeps": [
+        23,
+        38
+      ],
+      "indices": {
+        "poolOld": 49,
+        "cellOld": 268,
+        "poolLIF": 474,
+        "cellLIF": 268,
+        "poolAdaptive": 48,
+        "cellAdaptive": 268
+      }
+    },
+    {
+      "donor": 500966318,
+      "sweeps": [
+        29,
+        44
+      ],
+      "indices": {
+        "poolOld": 49,
+        "cellOld": 49,
+        "poolLIF": 474,
+        "cellLIF": 94,
+        "poolAdaptive": 321,
+        "cellAdaptive": 166
+      }
+    },
+    {
+      "donor": 478055660,
+      "sweeps": [
+        19,
+        32
+      ],
+      "indices": {
+        "poolOld": 49,
+        "cellOld": 354,
+        "poolLIF": 69,
+        "cellLIF": 354,
+        "poolAdaptive": 220,
+        "cellAdaptive": 264
+      }
+    },
+    {
+      "donor": 490257182,
+      "sweeps": [
+        19,
+        30
+      ],
+      "indices": {
+        "poolOld": 49,
+        "cellOld": 474,
+        "poolLIF": 474,
+        "cellLIF": 24,
+        "poolAdaptive": 388,
+        "cellAdaptive": 258
+      }
+    },
+    {
+      "donor": 473879713,
+      "sweeps": [
+        22,
+        37
+      ],
+      "indices": {
+        "poolOld": 49,
+        "cellOld": 174,
+        "poolLIF": 69,
+        "cellLIF": 174,
+        "poolAdaptive": 220,
+        "cellAdaptive": 48
+      }
+    },
+    {
+      "donor": 484776063,
+      "sweeps": [
+        20,
+        33
+      ],
+      "indices": {
+        "poolOld": 49,
+        "cellOld": 274,
+        "poolLIF": 474,
+        "cellLIF": 274,
+        "poolAdaptive": 321,
+        "cellAdaptive": 424
+      }
+    }
+  ],
+  "rows": [
+    {
+      "donor": 475849740,
+      "sweep": 25,
+      "pA": 70,
+      "recorded": 0,
+      "arms": {
+        "published": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 1.919792926,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "poolOld": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 2.237317376,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "cellOld": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 2.237317376,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "poolLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 5.176496566,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "cellLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 2.237317376,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "poolAdaptive": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 9.740864618,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "cellAdaptive": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 2.413964334,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        }
+      }
+    },
+    {
+      "donor": 475849740,
+      "sweep": 29,
+      "pA": 150,
+      "recorded": 3,
+      "arms": {
+        "published": {
+          "events": [],
+          "hit": 0,
+          "count": 3,
+          "rmse": 4.707995116,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolOld": {
+          "events": [],
+          "hit": 0,
+          "count": 3,
+          "rmse": 5.057827893,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "cellOld": {
+          "events": [],
+          "hit": 0,
+          "count": 3,
+          "rmse": 5.057827893,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolLIF": {
+          "events": [
+            41.4,
+            84.3,
+            127.2,
+            170.1,
+            213,
+            255.9,
+            298.8,
+            341.7,
+            384.6,
+            427.5,
+            470.4,
+            513.3,
+            556.2,
+            599.1,
+            642,
+            684.9,
+            727.8,
+            770.7,
+            813.6,
+            856.5,
+            899.4,
+            942.3,
+            985.2
+          ],
+          "hit": 0,
+          "count": 20,
+          "rmse": 10.326612518,
+          "f1": 0,
+          "shifted": 0.053613054,
+          "excess": -0.053613054,
+          "first5": 0
+        },
+        "cellLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 3,
+          "rmse": 5.057827893,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolAdaptive": {
+          "events": [
+            11,
+            26.8,
+            46.2,
+            69.5,
+            96.7,
+            127.5,
+            161.3,
+            197.2,
+            234.5,
+            272.7,
+            311.3,
+            350.2,
+            389.2,
+            428.3,
+            467.5,
+            506.7,
+            545.9,
+            585.1,
+            624.3,
+            663.5,
+            702.7,
+            741.9,
+            781.1,
+            820.3,
+            859.5,
+            898.7,
+            937.9,
+            977.1
+          ],
+          "hit": 1,
+          "count": 25,
+          "rmse": 13.189347016,
+          "f1": 0.064516129,
+          "shifted": 0.05408928,
+          "excess": 0.010426849,
+          "first5": 1
+        },
+        "cellAdaptive": {
+          "events": [],
+          "hit": 0,
+          "count": 3,
+          "rmse": 5.360014525,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        }
+      }
+    },
+    {
+      "donor": 476487145,
+      "sweep": 30,
+      "pA": 70,
+      "recorded": 9,
+      "arms": {
+        "published": {
+          "events": [],
+          "hit": 0,
+          "count": 9,
+          "rmse": 10.460184242,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolOld": {
+          "events": [],
+          "hit": 0,
+          "count": 9,
+          "rmse": 11.032992449,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "cellOld": {
+          "events": [],
+          "hit": 0,
+          "count": 9,
+          "rmse": 6.804517918,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 9,
+          "rmse": 6.090977943,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "cellLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 9,
+          "rmse": 6.804517918,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolAdaptive": {
+          "events": [],
+          "hit": 0,
+          "count": 9,
+          "rmse": 8.216770588,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "cellAdaptive": {
+          "events": [],
+          "hit": 0,
+          "count": 9,
+          "rmse": 5.956712167,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        }
+      }
+    },
+    {
+      "donor": 476487145,
+      "sweep": 33,
+      "pA": 130,
+      "recorded": 33,
+      "arms": {
+        "published": {
+          "events": [],
+          "hit": 0,
+          "count": 33,
+          "rmse": 9.736471916,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolOld": {
+          "events": [],
+          "hit": 0,
+          "count": 33,
+          "rmse": 10.147009633,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "cellOld": {
+          "events": [],
+          "hit": 0,
+          "count": 33,
+          "rmse": 10.243402995,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolLIF": {
+          "events": [
+            100.2,
+            201.2,
+            302.2,
+            403.2,
+            504.2,
+            605.2,
+            706.2,
+            807.2,
+            908.2
+          ],
+          "hit": 2,
+          "count": 24,
+          "rmse": 12.034808314,
+          "f1": 0.095238095,
+          "shifted": 0.141895142,
+          "excess": -0.046657047,
+          "first5": 0
+        },
+        "cellLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 33,
+          "rmse": 10.243402995,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolAdaptive": {
+          "events": [
+            32.2,
+            403.4,
+            791.9
+          ],
+          "hit": 2,
+          "count": 30,
+          "rmse": 9.310725364,
+          "f1": 0.111111111,
+          "shifted": 0.054433221,
+          "excess": 0.05667789,
+          "first5": 0
+        },
+        "cellAdaptive": {
+          "events": [
+            27,
+            62.4,
+            98.4,
+            134.5,
+            170.6,
+            206.7,
+            242.8,
+            278.9,
+            315,
+            351.1,
+            387.2,
+            423.3,
+            459.4,
+            495.5,
+            531.6,
+            567.7,
+            603.8,
+            639.9,
+            676,
+            712.1,
+            748.2,
+            784.3,
+            820.4,
+            856.5,
+            892.6,
+            928.7,
+            964.8
+          ],
+          "hit": 7,
+          "count": 6,
+          "rmse": 15.836702433,
+          "f1": 0.233333333,
+          "shifted": 0.297643098,
+          "excess": -0.064309764,
+          "first5": 0
+        }
+      }
+    },
+    {
+      "donor": 531017852,
+      "sweep": 30,
+      "pA": 70,
+      "recorded": 0,
+      "arms": {
+        "published": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 2.291281092,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "poolOld": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 1.375417412,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "cellOld": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 0.663616883,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "poolLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 8.747590735,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "cellLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 0.663616883,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "poolAdaptive": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 13.326218065,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "cellAdaptive": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 0.663616883,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        }
+      }
+    },
+    {
+      "donor": 531017852,
+      "sweep": 34,
+      "pA": 150,
+      "recorded": 0,
+      "arms": {
+        "published": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 4.174340282,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "poolOld": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 2.141629377,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "cellOld": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 0.624459617,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "poolLIF": {
+          "events": [
+            41.4,
+            84.3,
+            127.2,
+            170.1,
+            213,
+            255.9,
+            298.8,
+            341.7,
+            384.6,
+            427.5,
+            470.4,
+            513.3,
+            556.2,
+            599.1,
+            642,
+            684.9,
+            727.8,
+            770.7,
+            813.6,
+            856.5,
+            899.4,
+            942.3,
+            985.2
+          ],
+          "hit": 0,
+          "count": 23,
+          "rmse": 9.614750973,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "cellLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 0.624459617,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "poolAdaptive": {
+          "events": [
+            11,
+            26.8,
+            46.2,
+            69.5,
+            96.7,
+            127.5,
+            161.3,
+            197.2,
+            234.5,
+            272.7,
+            311.3,
+            350.2,
+            389.2,
+            428.3,
+            467.5,
+            506.7,
+            545.9,
+            585.1,
+            624.3,
+            663.5,
+            702.7,
+            741.9,
+            781.1,
+            820.3,
+            859.5,
+            898.7,
+            937.9,
+            977.1
+          ],
+          "hit": 0,
+          "count": 28,
+          "rmse": 16.123516926,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "cellAdaptive": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 0.624459617,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        }
+      }
+    },
+    {
+      "donor": 489768888,
+      "sweep": 30,
+      "pA": 70,
+      "recorded": 3,
+      "arms": {
+        "published": {
+          "events": [],
+          "hit": 0,
+          "count": 3,
+          "rmse": 14.086066602,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolOld": {
+          "events": [],
+          "hit": 0,
+          "count": 3,
+          "rmse": 14.79667397,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "cellOld": {
+          "events": [],
+          "hit": 0,
+          "count": 3,
+          "rmse": 13.785712033,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 3,
+          "rmse": 7.559509711,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "cellLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 3,
+          "rmse": 10.079105726,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolAdaptive": {
+          "events": [
+            19.2,
+            473.6,
+            961.4
+          ],
+          "hit": 0,
+          "count": 0,
+          "rmse": 13.960090762,
+          "f1": 0,
+          "shifted": 0.03030303,
+          "excess": -0.03030303,
+          "first5": 0
+        },
+        "cellAdaptive": {
+          "events": [],
+          "hit": 0,
+          "count": 3,
+          "rmse": 6.213606423,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        }
+      }
+    },
+    {
+      "donor": 489768888,
+      "sweep": 33,
+      "pA": 130,
+      "recorded": 24,
+      "arms": {
+        "published": {
+          "events": [],
+          "hit": 0,
+          "count": 24,
+          "rmse": 16.005970594,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolOld": {
+          "events": [],
+          "hit": 0,
+          "count": 24,
+          "rmse": 17.118004471,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "cellOld": {
+          "events": [],
+          "hit": 0,
+          "count": 24,
+          "rmse": 15.413507279,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolLIF": {
+          "events": [
+            100.2,
+            201.2,
+            302.2,
+            403.2,
+            504.2,
+            605.2,
+            706.2,
+            807.2,
+            908.2
+          ],
+          "hit": 4,
+          "count": 15,
+          "rmse": 15.447089487,
+          "f1": 0.242424242,
+          "shifted": 0.129782675,
+          "excess": 0.112641567,
+          "first5": 0
+        },
+        "cellLIF": {
+          "events": [
+            52,
+            106.6,
+            161.2,
+            215.8,
+            270.4,
+            325,
+            379.6,
+            434.2,
+            488.8,
+            543.4,
+            598,
+            652.6,
+            707.2,
+            761.8,
+            816.4,
+            871,
+            925.6,
+            980.2
+          ],
+          "hit": 7,
+          "count": 6,
+          "rmse": 18.507990606,
+          "f1": 0.333333333,
+          "shifted": 0.204906205,
+          "excess": 0.128427128,
+          "first5": 0
+        },
+        "poolAdaptive": {
+          "events": [
+            6.1,
+            32.4,
+            169.4,
+            327.4,
+            485.3,
+            643.3,
+            801.2,
+            959.2
+          ],
+          "hit": 1,
+          "count": 16,
+          "rmse": 17.063219411,
+          "f1": 0.0625,
+          "shifted": 0.120580808,
+          "excess": -0.058080808,
+          "first5": 0
+        },
+        "cellAdaptive": {
+          "events": [
+            17.3,
+            42,
+            70.9,
+            103.4,
+            138.6,
+            175.4,
+            213,
+            251.1,
+            289.3,
+            327.6,
+            366,
+            404.4,
+            442.8,
+            481.2,
+            519.6,
+            558,
+            596.4,
+            634.8,
+            673.2,
+            711.6,
+            750,
+            788.4,
+            826.8,
+            865.2,
+            903.6,
+            942,
+            980.4
+          ],
+          "hit": 2,
+          "count": 3,
+          "rmse": 16.93811309,
+          "f1": 0.078431373,
+          "shifted": 0.256684492,
+          "excess": -0.178253119,
+          "first5": 0
+        }
+      }
+    },
+    {
+      "donor": 325632924,
+      "sweep": 29,
+      "pA": 70,
+      "recorded": 33,
+      "arms": {
+        "published": {
+          "events": [],
+          "hit": 0,
+          "count": 33,
+          "rmse": 19.003957079,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolOld": {
+          "events": [],
+          "hit": 0,
+          "count": 33,
+          "rmse": 19.68616843,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "cellOld": {
+          "events": [],
+          "hit": 0,
+          "count": 33,
+          "rmse": 7.047556354,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 33,
+          "rmse": 12.820463352,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "cellLIF": {
+          "events": [
+            45.1,
+            92,
+            138.9,
+            185.8,
+            232.7,
+            279.6,
+            326.5,
+            373.4,
+            420.3,
+            467.2,
+            514.1,
+            561,
+            607.9,
+            654.8,
+            701.7,
+            748.6,
+            795.5,
+            842.4,
+            889.3,
+            936.2,
+            983.1
+          ],
+          "hit": 6,
+          "count": 12,
+          "rmse": 15.881390171,
+          "f1": 0.222222222,
+          "shifted": 0.25701459,
+          "excess": -0.034792368,
+          "first5": 0
+        },
+        "poolAdaptive": {
+          "events": [],
+          "hit": 0,
+          "count": 33,
+          "rmse": 16.396816379,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "cellAdaptive": {
+          "events": [],
+          "hit": 0,
+          "count": 33,
+          "rmse": 7.047556354,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        }
+      }
+    },
+    {
+      "donor": 473879701,
+      "sweep": 32,
+      "pA": 70,
+      "recorded": 6,
+      "arms": {
+        "published": {
+          "events": [],
+          "hit": 0,
+          "count": 6,
+          "rmse": 17.80047767,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolOld": {
+          "events": [],
+          "hit": 0,
+          "count": 6,
+          "rmse": 18.527865856,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "cellOld": {
+          "events": [
+            129.3,
+            258.5,
+            387.7,
+            516.9,
+            646.1,
+            775.3,
+            904.5
+          ],
+          "hit": 0,
+          "count": 1,
+          "rmse": 14.968378561,
+          "f1": 0,
+          "shifted": 0.065268065,
+          "excess": -0.065268065,
+          "first5": 0
+        },
+        "poolLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 6,
+          "rmse": 11.642371395,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "cellLIF": {
+          "events": [
+            175.7,
+            368.5,
+            561.3,
+            754.1,
+            946.9
+          ],
+          "hit": 0,
+          "count": 1,
+          "rmse": 15.406895227,
+          "f1": 0,
+          "shifted": 0.055096419,
+          "excess": -0.055096419,
+          "first5": 0
+        },
+        "poolAdaptive": {
+          "events": [
+            66.9,
+            371.9,
+            710.5
+          ],
+          "hit": 0,
+          "count": 3,
+          "rmse": 14.013549199,
+          "f1": 0,
+          "shifted": 0.04040404,
+          "excess": -0.04040404,
+          "first5": 0
+        },
+        "cellAdaptive": {
+          "events": [],
+          "hit": 0,
+          "count": 6,
+          "rmse": 9.200780142,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        }
+      }
+    },
+    {
+      "donor": 475849744,
+      "sweep": 30,
+      "pA": 70,
+      "recorded": 0,
+      "arms": {
+        "published": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 4.260270399,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "poolOld": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 3.417605458,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "cellOld": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 1.415429116,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "poolLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 10.793664497,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "cellLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 1.415429116,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "poolAdaptive": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 15.36482304,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "cellAdaptive": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 1.415429116,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        }
+      }
+    },
+    {
+      "donor": 475849744,
+      "sweep": 34,
+      "pA": 150,
+      "recorded": 0,
+      "arms": {
+        "published": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 7.657318637,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "poolOld": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 5.79058699,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "cellOld": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 1.500920358,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "poolLIF": {
+          "events": [
+            41.4,
+            84.3,
+            127.2,
+            170.1,
+            213,
+            255.9,
+            298.8,
+            341.7,
+            384.6,
+            427.5,
+            470.4,
+            513.3,
+            556.2,
+            599.1,
+            642,
+            684.9,
+            727.8,
+            770.7,
+            813.6,
+            856.5,
+            899.4,
+            942.3,
+            985.2
+          ],
+          "hit": 0,
+          "count": 23,
+          "rmse": 11.069643632,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "cellLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 1.500920358,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "poolAdaptive": {
+          "events": [
+            11,
+            26.8,
+            46.2,
+            69.5,
+            96.7,
+            127.5,
+            161.3,
+            197.2,
+            234.5,
+            272.7,
+            311.3,
+            350.2,
+            389.2,
+            428.3,
+            467.5,
+            506.7,
+            545.9,
+            585.1,
+            624.3,
+            663.5,
+            702.7,
+            741.9,
+            781.1,
+            820.3,
+            859.5,
+            898.7,
+            937.9,
+            977.1
+          ],
+          "hit": 0,
+          "count": 28,
+          "rmse": 18.685061508,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "cellAdaptive": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 1.500920358,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        }
+      }
+    },
+    {
+      "donor": 500966318,
+      "sweep": 36,
+      "pA": 70,
+      "recorded": 0,
+      "arms": {
+        "published": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 3.262201903,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "poolOld": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 3.776632481,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "cellOld": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 3.776632481,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "poolLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 3.645621003,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "cellLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 2.677762389,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "poolAdaptive": {
+          "events": [
+            66.9,
+            371.9,
+            710.5
+          ],
+          "hit": 0,
+          "count": 3,
+          "rmse": 2.978929079,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "cellAdaptive": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 1.792479088,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        }
+      }
+    },
+    {
+      "donor": 500966318,
+      "sweep": 40,
+      "pA": 150,
+      "recorded": 11,
+      "arms": {
+        "published": {
+          "events": [],
+          "hit": 0,
+          "count": 11,
+          "rmse": 6.175303565,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolOld": {
+          "events": [],
+          "hit": 0,
+          "count": 11,
+          "rmse": 7.013231466,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "cellOld": {
+          "events": [],
+          "hit": 0,
+          "count": 11,
+          "rmse": 7.013231466,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolLIF": {
+          "events": [
+            41.4,
+            84.3,
+            127.2,
+            170.1,
+            213,
+            255.9,
+            298.8,
+            341.7,
+            384.6,
+            427.5,
+            470.4,
+            513.3,
+            556.2,
+            599.1,
+            642,
+            684.9,
+            727.8,
+            770.7,
+            813.6,
+            856.5,
+            899.4,
+            942.3,
+            985.2
+          ],
+          "hit": 1,
+          "count": 12,
+          "rmse": 11.641096074,
+          "f1": 0.058823529,
+          "shifted": 0.146761735,
+          "excess": -0.087938206,
+          "first5": 0
+        },
+        "cellLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 11,
+          "rmse": 5.227092866,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolAdaptive": {
+          "events": [
+            14.3,
+            36.8,
+            67.6,
+            106.6,
+            152.7,
+            203.8,
+            258,
+            313.8,
+            370.4,
+            427.4,
+            484.6,
+            541.9,
+            599.2,
+            656.6,
+            713.9,
+            771.3,
+            828.7,
+            886.1,
+            943.4
+          ],
+          "hit": 4,
+          "count": 8,
+          "rmse": 10.81197796,
+          "f1": 0.266666667,
+          "shifted": 0.136700337,
+          "excess": 0.12996633,
+          "first5": 1
+        },
+        "cellAdaptive": {
+          "events": [
+            11.3,
+            35.8,
+            80.5,
+            148.2,
+            223,
+            298.4,
+            373.9,
+            449.4,
+            524.9,
+            600.4,
+            675.8,
+            751.3,
+            826.8,
+            902.3,
+            977.8
+          ],
+          "hit": 2,
+          "count": 4,
+          "rmse": 10.424865441,
+          "f1": 0.153846154,
+          "shifted": 0.123543124,
+          "excess": 0.03030303,
+          "first5": 1
+        }
+      }
+    },
+    {
+      "donor": 478055660,
+      "sweep": 26,
+      "pA": 70,
+      "recorded": 8,
+      "arms": {
+        "published": {
+          "events": [],
+          "hit": 0,
+          "count": 8,
+          "rmse": 14.523957262,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolOld": {
+          "events": [],
+          "hit": 0,
+          "count": 8,
+          "rmse": 15.21950929,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "cellOld": {
+          "events": [],
+          "hit": 0,
+          "count": 8,
+          "rmse": 4.208874653,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 8,
+          "rmse": 8.159282271,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "cellLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 8,
+          "rmse": 4.208874653,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolAdaptive": {
+          "events": [
+            19.2,
+            473.6,
+            961.4
+          ],
+          "hit": 0,
+          "count": 5,
+          "rmse": 14.420455711,
+          "f1": 0,
+          "shifted": 0.044077135,
+          "excess": -0.044077135,
+          "first5": 0
+        },
+        "cellAdaptive": {
+          "events": [],
+          "hit": 0,
+          "count": 8,
+          "rmse": 4.74589405,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        }
+      }
+    },
+    {
+      "donor": 478055660,
+      "sweep": 29,
+      "pA": 130,
+      "recorded": 43,
+      "arms": {
+        "published": {
+          "events": [],
+          "hit": 0,
+          "count": 43,
+          "rmse": 12.731915556,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolOld": {
+          "events": [],
+          "hit": 0,
+          "count": 43,
+          "rmse": 13.692163876,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "cellOld": {
+          "events": [
+            22,
+            46.9,
+            71.8,
+            96.7,
+            121.6,
+            146.5,
+            171.4,
+            196.3,
+            221.2,
+            246.1,
+            271,
+            295.9,
+            320.8,
+            345.7,
+            370.6,
+            395.5,
+            420.4,
+            445.3,
+            470.2,
+            495.1,
+            520,
+            544.9,
+            569.8,
+            594.7,
+            619.6,
+            644.5,
+            669.4,
+            694.3,
+            719.2,
+            744.1,
+            769,
+            793.9,
+            818.8,
+            843.7,
+            868.6,
+            893.5,
+            918.4,
+            943.3,
+            968.2,
+            993.1
+          ],
+          "hit": 15,
+          "count": 3,
+          "rmse": 19.335466764,
+          "f1": 0.361445783,
+          "shifted": 0.414993307,
+          "excess": -0.053547523,
+          "first5": 1
+        },
+        "poolLIF": {
+          "events": [
+            100.2,
+            201.2,
+            302.2,
+            403.2,
+            504.2,
+            605.2,
+            706.2,
+            807.2,
+            908.2
+          ],
+          "hit": 4,
+          "count": 34,
+          "rmse": 12.963821176,
+          "f1": 0.153846154,
+          "shifted": 0.148795649,
+          "excess": 0.005050505,
+          "first5": 0
+        },
+        "cellLIF": {
+          "events": [
+            22,
+            46.9,
+            71.8,
+            96.7,
+            121.6,
+            146.5,
+            171.4,
+            196.3,
+            221.2,
+            246.1,
+            271,
+            295.9,
+            320.8,
+            345.7,
+            370.6,
+            395.5,
+            420.4,
+            445.3,
+            470.2,
+            495.1,
+            520,
+            544.9,
+            569.8,
+            594.7,
+            619.6,
+            644.5,
+            669.4,
+            694.3,
+            719.2,
+            744.1,
+            769,
+            793.9,
+            818.8,
+            843.7,
+            868.6,
+            893.5,
+            918.4,
+            943.3,
+            968.2,
+            993.1
+          ],
+          "hit": 15,
+          "count": 3,
+          "rmse": 19.335466764,
+          "f1": 0.361445783,
+          "shifted": 0.414993307,
+          "excess": -0.053547523,
+          "first5": 1
+        },
+        "poolAdaptive": {
+          "events": [
+            6.1,
+            32.4,
+            169.4,
+            327.4,
+            485.3,
+            643.3,
+            801.2,
+            959.2
+          ],
+          "hit": 3,
+          "count": 35,
+          "rmse": 13.824713076,
+          "f1": 0.117647059,
+          "shifted": 0.135076253,
+          "excess": -0.017429194,
+          "first5": 0
+        },
+        "cellAdaptive": {
+          "events": [
+            17.4,
+            37.5,
+            58.9,
+            81.3,
+            104.5,
+            128.3,
+            152.5,
+            177,
+            201.8,
+            226.7,
+            251.7,
+            276.8,
+            301.9,
+            327.1,
+            352.3,
+            377.5,
+            402.7,
+            427.9,
+            453.1,
+            478.4,
+            503.7,
+            528.9,
+            554.2,
+            579.5,
+            604.7,
+            630,
+            655.3,
+            680.5,
+            705.8,
+            731.1,
+            756.3,
+            781.6,
+            806.9,
+            832.1,
+            857.4,
+            882.7,
+            907.9,
+            933.2,
+            958.5,
+            983.7
+          ],
+          "hit": 23,
+          "count": 3,
+          "rmse": 14.708485252,
+          "f1": 0.554216867,
+          "shifted": 0.413289522,
+          "excess": 0.140927346,
+          "first5": 1
+        }
+      }
+    },
+    {
+      "donor": 490257182,
+      "sweep": 26,
+      "pA": 70,
+      "recorded": 11,
+      "arms": {
+        "published": {
+          "events": [],
+          "hit": 0,
+          "count": 11,
+          "rmse": 10.303152853,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolOld": {
+          "events": [],
+          "hit": 0,
+          "count": 11,
+          "rmse": 10.94809351,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "cellOld": {
+          "events": [],
+          "hit": 0,
+          "count": 11,
+          "rmse": 5.17192756,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 11,
+          "rmse": 5.17192756,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "cellLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 11,
+          "rmse": 5.211442928,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolAdaptive": {
+          "events": [],
+          "hit": 0,
+          "count": 11,
+          "rmse": 7.824741941,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "cellAdaptive": {
+          "events": [],
+          "hit": 0,
+          "count": 11,
+          "rmse": 4.620048523,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        }
+      }
+    },
+    {
+      "donor": 473879713,
+      "sweep": 29,
+      "pA": 70,
+      "recorded": 0,
+      "arms": {
+        "published": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 17.255876873,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "poolOld": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 17.887562018,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "cellOld": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 4.424097628,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "poolLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 10.43810224,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "cellLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 4.424097628,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "poolAdaptive": {
+          "events": [
+            19.2,
+            473.6,
+            961.4
+          ],
+          "hit": 0,
+          "count": 3,
+          "rmse": 17.032887547,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        },
+        "cellAdaptive": {
+          "events": [],
+          "hit": 0,
+          "count": 0,
+          "rmse": 5.960772488,
+          "f1": null,
+          "shifted": null,
+          "excess": null,
+          "first5": null
+        }
+      }
+    },
+    {
+      "donor": 473879713,
+      "sweep": 33,
+      "pA": 150,
+      "recorded": 71,
+      "arms": {
+        "published": {
+          "events": [],
+          "hit": 0,
+          "count": 71,
+          "rmse": 8.78295219,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolOld": {
+          "events": [],
+          "hit": 0,
+          "count": 71,
+          "rmse": 9.074393507,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "cellOld": {
+          "events": [
+            32.3,
+            67.4,
+            102.5,
+            137.6,
+            172.7,
+            207.8,
+            242.9,
+            278,
+            313.1,
+            348.2,
+            383.3,
+            418.4,
+            453.5,
+            488.6,
+            523.7,
+            558.8,
+            593.9,
+            629,
+            664.1,
+            699.2,
+            734.3,
+            769.4,
+            804.5,
+            839.6,
+            874.7,
+            909.8,
+            944.9,
+            980
+          ],
+          "hit": 20,
+          "count": 43,
+          "rmse": 14.368069007,
+          "f1": 0.404040404,
+          "shifted": 0.401591674,
+          "excess": 0.00244873,
+          "first5": 0
+        },
+        "poolLIF": {
+          "events": [
+            59.8,
+            120.6,
+            181.4,
+            242.2,
+            303,
+            363.8,
+            424.6,
+            485.4,
+            546.2,
+            607,
+            667.8,
+            728.6,
+            789.4,
+            850.2,
+            911,
+            971.8
+          ],
+          "hit": 6,
+          "count": 55,
+          "rmse": 12.887329903,
+          "f1": 0.137931034,
+          "shifted": 0.262394055,
+          "excess": -0.124463021,
+          "first5": 0
+        },
+        "cellLIF": {
+          "events": [
+            32.3,
+            67.4,
+            102.5,
+            137.6,
+            172.7,
+            207.8,
+            242.9,
+            278,
+            313.1,
+            348.2,
+            383.3,
+            418.4,
+            453.5,
+            488.6,
+            523.7,
+            558.8,
+            593.9,
+            629,
+            664.1,
+            699.2,
+            734.3,
+            769.4,
+            804.5,
+            839.6,
+            874.7,
+            909.8,
+            944.9,
+            980
+          ],
+          "hit": 20,
+          "count": 43,
+          "rmse": 14.368069007,
+          "f1": 0.404040404,
+          "shifted": 0.401591674,
+          "excess": 0.00244873,
+          "first5": 0
+        },
+        "poolAdaptive": {
+          "events": [
+            5,
+            23.3,
+            103.9,
+            234.5,
+            365.2,
+            495.9,
+            626.6,
+            757.3,
+            888
+          ],
+          "hit": 8,
+          "count": 62,
+          "rmse": 10.218174612,
+          "f1": 0.2,
+          "shifted": 0.159343434,
+          "excess": 0.040656566,
+          "first5": 1
+        },
+        "cellAdaptive": {
+          "events": [
+            11,
+            26.8,
+            46.2,
+            69.5,
+            96.7,
+            127.5,
+            161.3,
+            197.2,
+            234.5,
+            272.7,
+            311.3,
+            350.2,
+            389.2,
+            428.3,
+            467.5,
+            506.7,
+            545.9,
+            585.1,
+            624.3,
+            663.5,
+            702.7,
+            741.9,
+            781.1,
+            820.3,
+            859.5,
+            898.7,
+            937.9,
+            977.1
+          ],
+          "hit": 23,
+          "count": 43,
+          "rmse": 15.361535932,
+          "f1": 0.464646465,
+          "shifted": 0.400979492,
+          "excess": 0.063666973,
+          "first5": 1
+        }
+      }
+    },
+    {
+      "donor": 484776063,
+      "sweep": 27,
+      "pA": 70,
+      "recorded": 4,
+      "arms": {
+        "published": {
+          "events": [],
+          "hit": 0,
+          "count": 4,
+          "rmse": 10.34705608,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolOld": {
+          "events": [],
+          "hit": 0,
+          "count": 4,
+          "rmse": 11.043313421,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "cellOld": {
+          "events": [],
+          "hit": 0,
+          "count": 4,
+          "rmse": 9.252457011,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 4,
+          "rmse": 4.253127558,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "cellLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 4,
+          "rmse": 9.252457011,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolAdaptive": {
+          "events": [
+            66.9,
+            371.9,
+            710.5
+          ],
+          "hit": 1,
+          "count": 1,
+          "rmse": 6.67384913,
+          "f1": 0.285714286,
+          "shifted": 0.031746032,
+          "excess": 0.253968254,
+          "first5": 0
+        },
+        "cellAdaptive": {
+          "events": [],
+          "hit": 0,
+          "count": 4,
+          "rmse": 8.108354322,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        }
+      }
+    },
+    {
+      "donor": 484776063,
+      "sweep": 31,
+      "pA": 150,
+      "recorded": 5,
+      "arms": {
+        "published": {
+          "events": [],
+          "hit": 0,
+          "count": 5,
+          "rmse": 6.937087263,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolOld": {
+          "events": [],
+          "hit": 0,
+          "count": 5,
+          "rmse": 8.054326496,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "cellOld": {
+          "events": [],
+          "hit": 0,
+          "count": 5,
+          "rmse": 4.347745413,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolLIF": {
+          "events": [
+            41.4,
+            84.3,
+            127.2,
+            170.1,
+            213,
+            255.9,
+            298.8,
+            341.7,
+            384.6,
+            427.5,
+            470.4,
+            513.3,
+            556.2,
+            599.1,
+            642,
+            684.9,
+            727.8,
+            770.7,
+            813.6,
+            856.5,
+            899.4,
+            942.3,
+            985.2
+          ],
+          "hit": 1,
+          "count": 18,
+          "rmse": 12.173108411,
+          "f1": 0.071428571,
+          "shifted": 0.081529582,
+          "excess": -0.01010101,
+          "first5": 0
+        },
+        "cellLIF": {
+          "events": [],
+          "hit": 0,
+          "count": 5,
+          "rmse": 4.347745413,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        },
+        "poolAdaptive": {
+          "events": [
+            14.3,
+            36.8,
+            67.6,
+            106.6,
+            152.7,
+            203.8,
+            258,
+            313.8,
+            370.4,
+            427.4,
+            484.6,
+            541.9,
+            599.2,
+            656.6,
+            713.9,
+            771.3,
+            828.7,
+            886.1,
+            943.4
+          ],
+          "hit": 1,
+          "count": 14,
+          "rmse": 11.877068075,
+          "f1": 0.083333333,
+          "shifted": 0.076599327,
+          "excess": 0.006734007,
+          "first5": 0
+        },
+        "cellAdaptive": {
+          "events": [],
+          "hit": 0,
+          "count": 5,
+          "rmse": 2.539664563,
+          "f1": 0,
+          "shifted": 0,
+          "excess": 0,
+          "first5": 0
+        }
+      }
+    }
+  ]
+}

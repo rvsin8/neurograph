@@ -1,7 +1,9 @@
 name: Spike calibration
 on:
+  pull_request:
+    paths: ['research/calibration/**', '.github/workflows/spike-calibration.yml']
   push:
-    branches: [review/spike-calibration]
+    branches: [main, review/spike-calibration]
     paths: ['research/calibration/**', '.github/workflows/spike-calibration.yml']
 permissions:
   contents: read
@@ -18,5 +20,5 @@ jobs:
           node-version: '24.22.3'
       - run: node --test research/calibration/test.mjs
       - run: node research/calibration/audit.mjs > "$RUNNER_TEMP/diagnosis.json"
-      - run: node research/calibration/run.mjs > "$RUNNER_TEMP/results.json"
-      - run: fold -w 2000 "$RUNNER_TEMP/results.json" | sed 's/^/SCORES /'
+      - run: node research/calibration/run.mjs --check
+      - run: python3 research/calibration/verify.py

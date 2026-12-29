@@ -40,6 +40,7 @@ export function fit(pairs) {
         for (let i = 0; i < pairs.length; i++) {
           const other = mean(loss.filter((_, j) => j !== i));
           for (const [scope, value] of [['pool', other], ['cell', loss[i]]]) {
+            if (value === null) continue;
             const key = scope + (adaptive ? 'Adaptive' : objective === 'joint' ? 'LIF' : 'Old');
             if (!winners[i][key] || value < winners[i][key].value) {
               winners[i][key] = { index, value };
@@ -90,7 +91,7 @@ export function interval(xs) {
     draws.push(total / xs.length);
   }
   draws.sort((a, b) => a - b);
-  return { n: xs.length, mean: mean(xs), low: draws[249], high: draws[974] };
+  return { n: xs.length, mean: mean(xs), low: draws[249], high: draws[9749] };
 }
 
 export function summarize(rows) {

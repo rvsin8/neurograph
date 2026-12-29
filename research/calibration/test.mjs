@@ -1,3 +1,4 @@
+import { calibrateCell } from './cell.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { predict, candidate, matches, score, shiftedF1 } from './model.mjs';
@@ -44,6 +45,8 @@ test('inclusive one-to-one timing and active denominators', () => {
   assert.equal(shiftedF1([20], []), 0);
   assert.equal(shiftedF1([5], [995]), 1 / 99);
   assert.equal(interval([0.5]).low, 0.5);
+  // A 50:50 binary sample of two has 25% mass at each endpoint.
+  assert.deepEqual(interval([0, 1]), { n: 2, mean: 0.5, low: 0, high: 1 });
 });
 
 test('manifest is complete, selection depends only on commands and rejects test splits', () => {
@@ -66,4 +69,15 @@ test('manifest is complete, selection depends only on commands and rejects test 
   assert.throws(() => predict(neuron, constant(NaN)), RangeError);
   assert.throws(() => predict(neuron, []), RangeError);
   assert.throws(() => predict({ ...neuron, hold: -1 }, constant(0)), RangeError);
+});
+
+test('standalone cell API returns all three fits and accepts only a distinct drive', () => {
+  const { pairs, targets } = partition(development());
+  const interpolate = calibrateCell(...pairs[0]);
+  const result = interpolate(targets[0][0].current);
+  assert.deepEqual(Object.keys(result).sort(), ['cellAdaptive', 'cellLIF', 'cellOld']);
+  assert.deepEqual(result.cellAdaptive.model, candidate(454, true));
+  assert.throws(() => interpolate(pairs[0][1].current), /intermediate/);
+  assert.throws(() => interpolate(targets[0][0]), /Square/);
+  assert.throws(() => calibrateCell(pairs[0][0], { ...pairs[0][1], events: [4, 3] }), /ordered/);
 });
