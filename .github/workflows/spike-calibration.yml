@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12.14'
-      - run: python -m pip install --only-binary=:all: numpy==2.5.5 h5py==3.16.0
+      - run: python -m pip install numpy==2.5.5 h5py==3.16.0
       - name: Recover 45 development sweeps from the Allen Cell Types Database
         run: |
           set -euo pipefail
