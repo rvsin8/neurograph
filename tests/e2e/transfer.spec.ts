@@ -1,5 +1,10 @@
 import { test, expect } from '@playwright/test';
-import study from '../../research/transfer/result.json';
+import { readFileSync } from 'node:fs';
+
+type WindowScore = { actual: number; arms: Record<string, { count: number }> };
+const study: { rows: WindowScore[] } = JSON.parse(
+  readFileSync(new URL('../../research/transfer/result.json', import.meta.url), 'utf8'),
+);
 
 for (const width of [390, 1440]) {
   test('Noise 2 paired viewer at width ' + width, async ({ page }) => {
