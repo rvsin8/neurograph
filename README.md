@@ -1,5 +1,9 @@
 # NeuroGraph
 
+![Geometric branching neural illustration](docs/project-cover.jpeg)
+
+*Illustrative project cover; not microscopy or measured neuroscience data.*
+
 A model of a small piece of cortex that you can watch, disturb and measure in the browser. 94 neurons with full branches, 1,614 synapses, and a spiking simulation that drives every light on screen.
 
 **Explore a burst.** Run the evoked response, then drag the timeline to 120 ms. The arrow buttons beside the spike counts jump between recorded event times. E and I count all excitatory and inhibitory spikes in the preceding 5 ms, including the current step. Open **Model → Stimulus transfer** for the paired donor recordings. [Interface guide and checks](docs/interface.md)
