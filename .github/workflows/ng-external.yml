@@ -1,0 +1,39 @@
+name: NG external donor transfer
+on:
+  push:
+    branches: ['research/ng-unseen-20261230']
+    paths: ['research/external/RUN.lock']
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check study lock and environment
+        working-directory: research/external
+        run: |
+          sha256sum -c RUN.lock
+          python -m pip install numpy==2.3.5 scipy==1.17.0 h5py==3.14.0
+          python freeze.py verify
+      - name: Forecast then score
+        working-directory: research/external
+        run: python study.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: external-receipt
+          path: research/external/receipt/*.json
+          if-no-files-found: ignore
+          retention-days: 14
