@@ -1,8 +1,8 @@
 # NeuroGraph
 
-![Geometric branching neural illustration](docs/project-cover.jpeg)
+![Ancient Taxila stone relief of carved human figures](docs/project-cover.jpeg)
 
-*Illustrative project cover; not microscopy or measured neuroscience data.*
+*Historical cover art: [False Gable Border Relief: Worshippers in Princely Costumes, 2nd–4th century, Taxila (Gandhara), The Metropolitan Museum of Art, 13.96.33](https://www.metmuseum.org/art/collection/search/38792). Public domain (CC0); original museum photograph proportionally resized on a white matte. Not a project result.*
 
 A model of a small piece of cortex that you can watch, disturb and measure in the browser. 94 neurons with full branches, 1,614 synapses, and a spiking simulation that drives every light on screen.
 
