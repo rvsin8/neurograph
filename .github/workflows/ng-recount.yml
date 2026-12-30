@@ -1,0 +1,39 @@
+name: Recount sealed NG donor forecasts
+on:
+  push:
+    branches: ['research/ng-unseen-20261230']
+    paths: ['.github/workflows/ng-recount.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recount:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52713444615
+          name: external-receipt
+          path: research/external/receipt
+      - name: Score sealed forecasts only
+        working-directory: research/external
+        run: |
+          sha256sum -c RUN.lock
+          python -m pip install numpy==2.3.5 scipy==1.17.0 h5py==3.14.0
+          python receipt_report.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-transfer-report
+          path: research/external/receipt/*.json
+          retention-days: 30
